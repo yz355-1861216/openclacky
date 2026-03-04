@@ -40,14 +40,14 @@ class LicensesController < ApplicationController
       created_licenses << license
     end
     
-    redirect_to license_plan_path(@license_plan), notice: "Successfully generated #{created_licenses.count} license key(s)."
+    redirect_to license_plan_path(@license_plan), notice: t('licenses.flash.created', count: created_licenses.count)
   rescue => e
     redirect_to license_plan_path(@license_plan), alert: "Failed to generate licenses: #{e.message}"
   end
 
   def destroy
     @license.destroy
-    redirect_to licenses_path, notice: 'License revoked successfully.'
+    redirect_to licenses_path, notice: t('licenses.flash.revoked')
   end
 
   private

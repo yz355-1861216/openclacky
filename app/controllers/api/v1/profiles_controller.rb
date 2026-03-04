@@ -21,7 +21,7 @@ class Api::V1::ProfilesController < Api::BaseController
           name: current_user.name,
           email: current_user.email
         },
-        message: "Profile updated successfully"
+        message: I18n.t('api.profiles.update_success')
       }, status: :ok
     else
       render json: {
@@ -34,14 +34,14 @@ class Api::V1::ProfilesController < Api::BaseController
   def update_password
     unless current_user.authenticate(params[:current_password])
       render json: {
-        error: "Current password is incorrect"
+        error: I18n.t('api.profiles.password_incorrect')
       }, status: :unprocessable_entity
       return
     end
 
     if current_user.update(password_params)
       render json: {
-        message: "Password updated successfully"
+        message: I18n.t('api.profiles.password_update_success')
       }, status: :ok
     else
       render json: {

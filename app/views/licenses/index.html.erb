@@ -1,10 +1,10 @@
-<% content_for :title, "All Licenses" %>
+<% content_for :title, t('licenses.index.title') %>
 
 <div class="container-wide section-spacing">
   <div class="flex items-center justify-between mb-8">
     <div>
-      <h1 class="text-4xl font-heading font-bold text-primary mb-2">All Licenses</h1>
-      <p class="text-secondary">Manage all generated license keys across all plans</p>
+      <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= t('licenses.index.title') %></h1>
+      <p class="text-secondary"><%= t('licenses.index.description') %></p>
     </div>
   </div>
 
@@ -16,7 +16,7 @@
           <%= lucide_icon "key", class: "w-6 h-6" %>
         </div>
         <div>
-          <p class="text-sm text-muted mb-1">Total</p>
+          <p class="text-sm text-muted mb-1"><%= t('licenses.index.total') %></p>
           <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:total] %></p>
         </div>
       </div>
@@ -28,7 +28,7 @@
           <%= lucide_icon "inbox", class: "w-6 h-6 text-gray-600" %>
         </div>
         <div>
-          <p class="text-sm text-muted mb-1">Unused</p>
+          <p class="text-sm text-muted mb-1"><%= t('licenses.index.unused') %></p>
           <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:unused] %></p>
         </div>
       </div>
@@ -40,7 +40,7 @@
           <%= lucide_icon "check-circle", class: "w-6 h-6 text-green-600" %>
         </div>
         <div>
-          <p class="text-sm text-muted mb-1">Active</p>
+          <p class="text-sm text-muted mb-1"><%= t('licenses.index.active') %></p>
           <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:active] %></p>
         </div>
       </div>
@@ -52,7 +52,7 @@
           <%= lucide_icon "x-circle", class: "w-6 h-6 text-red-600" %>
         </div>
         <div>
-          <p class="text-sm text-muted mb-1">Expired</p>
+          <p class="text-sm text-muted mb-1"><%= t('licenses.index.expired') %></p>
           <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:expired] %></p>
         </div>
       </div>
@@ -66,13 +66,13 @@
         <table class="w-full">
           <thead class="bg-surface-elevated border-b border-border">
             <tr class="text-left">
-              <th class="px-6 py-3 text-sm font-semibold text-primary">License Key</th>
-              <th class="px-6 py-3 text-sm font-semibold text-primary">Plan</th>
-              <th class="px-6 py-3 text-sm font-semibold text-primary">Status</th>
-              <th class="px-6 py-3 text-sm font-semibold text-primary">Devices</th>
-              <th class="px-6 py-3 text-sm font-semibold text-primary">Activated</th>
-              <th class="px-6 py-3 text-sm font-semibold text-primary">Expires</th>
-              <th class="px-6 py-3 text-sm font-semibold text-primary">Actions</th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary"><%= t('licenses.index.license_key') %></th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary"><%= t('licenses.index.plan') %></th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary"><%= t('licenses.index.status') %></th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary"><%= t('licenses.index.devices') %></th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary"><%= t('licenses.index.activated') %></th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary"><%= t('licenses.index.expires') %></th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary"><%= t('licenses.index.actions') %></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border">
@@ -118,13 +118,13 @@
       <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-primary/10 flex items-center justify-center">
         <%= lucide_icon "key", class: "w-12 h-12 text-primary" %>
       </div>
-      <h3 class="text-2xl font-heading font-bold text-primary mb-3">No Licenses Yet</h3>
+      <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('licenses.index.no_licenses_title') %></h3>
       <p class="text-secondary mb-6 max-w-md mx-auto">
-        Create a license plan and generate keys to get started.
+        <%= t('licenses.index.no_licenses_description') %>
       </p>
       <%= link_to license_plans_path, class: "btn-gradient" do %>
         <%= lucide_icon "file-text", class: "w-5 h-5 mr-2" %>
-        View License Plans
+        <%= t('licenses.index.view_plans') %>
       <% end %>
     </div>
   <% end %>

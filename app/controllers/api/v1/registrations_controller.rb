@@ -13,7 +13,7 @@ class Api::V1::RegistrationsController < Api::BaseController
           email: @user.email
         },
         session_token: @session.id,
-        message: "Signed up successfully"
+        message: I18n.t('api.registrations.signup_success')
       }, status: :created
     else
       render json: {

@@ -46,6 +46,21 @@ en:
 
   # === Footer ===
   footer:
+    brand_description: "Create monetizable AI skills and distribute them as white-labeled products. Protected with enterprise-grade encryption and license management."
+    product_title: "Product"
+    company_title: "Company"
+    newsletter_title: "Subscribe to Newsletter"
+    newsletter_description: "Get the latest features and creator stories in your inbox"
+    email_placeholder: "your@email.com"
+    subscribe: "Subscribe"
+    all_rights_reserved: "All rights reserved"
+    privacy_policy: "Privacy Policy"
+    terms_of_service: "Terms of Service"
+    pricing: "Pricing"
+    about: "About"
+    blog: "Blog"
+    support: "Support"
+    contact: "Contact"
     stay_updated: "Stay Updated"
     newsletter_description: "Get the latest features and creator stories in your inbox"
     email_placeholder: "your@email.com"
@@ -73,6 +88,9 @@ en:
       enterprise_encryption: "Enterprise encryption"
     
     features:
+      section_title_part1: "Everything You Need to"
+      section_title_part2: "Monetize AI Skills"
+      section_description: "From creation to distribution, we handle the complexity so you can focus on innovation"
       title: "Everything You Need to"
       title_highlight: "Monetize AI Skills"
       subtitle: "From creation to distribution, we handle the complexity so you can focus on innovation"
@@ -96,6 +114,9 @@ en:
         description: "Distribute to Windows, macOS, and Linux. One skill, multiple platforms. Reach every user."
     
     how_it_works:
+      section_title_part1: "Four Steps"
+      section_title_part2: "to Launch"
+      section_description: "From idea to income in minutes, not months"
       title_highlight: "Four Steps"
       title_suffix: "to Launch"
       subtitle: "From idea to income in minutes, not months"
@@ -113,6 +134,9 @@ en:
         description: "Generate licenses and distribute to customers worldwide"
     
     testimonials:
+      section_title_part1: "Loved by"
+      section_title_part2: "Creators Worldwide"
+      section_description: "See what our community is building with OpenClacky"
       title: "Loved by"
       title_highlight: "Creators Worldwide"
       title_suffix: ""
@@ -121,16 +145,23 @@ en:
         quote: "OpenClacky transformed how I monetize my AI expertise. I went from consultant to product creator in days, not months."
         name: "Michael Chen"
         role: "AI Consultant"
+        title: "AI Consultant"
       testimonial2:
         quote: "The encryption gives me confidence to sell my prompts. Clients get value while my IP stays protected. Win-win."
         name: "Sarah Johnson"
         role: "Prompt Engineer"
+        title: "Prompt Engineer"
       testimonial3:
         quote: "White-labeling let me create my own AI product line. My clients think I built the entire platform from scratch!"
         name: "David Rodriguez"
         role: "Agency Owner"
+        title: "Agency Owner"
     
     cta:
+      title_part1: "Ready to Build Your"
+      title_part2: "AI Empire?"
+      description: "Join thousands of creators turning AI skills into profitable products"
+      features: "No credit card required • 5-minute setup • Cancel anytime"
       title: "Ready to Build Your"
       title_highlight: "AI Empire?"
       subtitle: "Join thousands of creators turning AI skills into profitable products"
@@ -147,6 +178,9 @@ en:
       button: "Become a Creator"
     
     workflow:
+      section_title_part1: "The Complete"
+      section_title_part2: "Creator Workflow"
+      section_description: "From idea to income in four simple steps - no technical knowledge required"
       title: "The Complete"
       title_highlight: "Creator Workflow"
       subtitle: "From idea to income in four simple steps - no technical knowledge required"
@@ -176,6 +210,9 @@ en:
         feature3: "Device limits and activation tracking"
     
     use_cases:
+      section_title_part1: "Perfect For"
+      section_title_part2: "Every Creator"
+      section_description: "Whether you're an individual or an organization, OpenClacky scales with you"
       title: "Perfect For"
       title_highlight: "Every Creator"
       subtitle: "Whether you're an individual or an organization, OpenClacky scales with you"
@@ -189,6 +226,10 @@ en:
         benefit: "Enhance learning outcomes"
     
     cta:
+      title_part1: "Start Building Your"
+      title_part2: "Creator Business"
+      description: "Join the next generation of AI creators. No technical skills required."
+      features: "Free to start • No credit card needed • Launch in minutes"
       title: "Start Building Your"
       title_highlight: "Creator Business"
       subtitle: "Join the next generation of AI creators. No technical skills required."
@@ -390,6 +431,68 @@ en:
       created: "License plan created successfully."
       updated: "License plan updated successfully."
       deleted: "License plan deleted successfully."
+
+  # === Licenses ===
+  licenses:
+    index:
+      title: "All Licenses"
+      description: "Manage all generated license keys across all plans"
+      total: "Total"
+      unused: "Unused"
+      active: "Active"
+      expired: "Expired"
+      license_key: "License Key"
+      plan: "Plan"
+      status: "Status"
+      devices: "Devices"
+      activated: "Activated"
+      expires: "Expires"
+      actions: "Actions"
+      no_licenses_title: "No Licenses Yet"
+      no_licenses_description: "Create a license plan and generate keys to get started."
+      view_plans: "View License Plans"
+    new:
+      title: "Generate License Keys"
+      for_plan: "For:"
+      back: "Back to License Plan"
+      generation_settings: "Generation Settings"
+      number_of_keys: "Number of Keys"
+      keys_range_help: "Generate 1-100 license keys at once"
+      plan_details: "Plan Details:"
+      device_seats: "Device Seats"
+      validity: "Validity"
+      validity_days: "{{days}} days"
+      included_skills: "Included Skills"
+      generate_keys: "Generate Keys"
+      cancel: "Cancel"
+    show:
+      title: "License Details"
+      back: "Back to All Licenses"
+      revoke: "Revoke License"
+      revoke_confirm: "Revoke this license? This cannot be undone."
+      revoke_confirm_short: "Are you sure?"
+      license_info: "License Information"
+      license_plan: "License Plan"
+      status: "Status"
+      device_limit: "Device Limit"
+      devices_count: "{{count}} devices"
+      activated_devices: "Activated Devices"
+      activated_at: "Activated At"
+      expires_at: "Expires At"
+      activated_devices_title: "Activated Devices"
+      no_devices: "No devices activated yet"
+      activated_label: "Activated"
+      last_seen: "Last seen"
+      plan_info: "License Plan"
+      plan_name: "Plan Name"
+      plan_type: "Plan Type"
+      included_skills_count: "Included Skills"
+      actions_title: "Actions"
+      view_plan: "View License Plan"
+      revoke_license: "Revoke License"
+    flash:
+      created: "Successfully generated {{count}} license keys."
+      revoked: "License revoked."
 
   # === Skills ===
   skills:
@@ -655,36 +758,175 @@ en:
 
   # === Admin ===
   admin:
+    # Dashboard
     dashboard:
-      title: "Admin Dashboard"
-      total_users: "Total Users"
-      total_skills: "Total Skills"
-      total_licenses: "Total Licenses"
-      recent_activities: "Recent Activities"
-    
+      index:
+        title: "Admin Dashboard"
+        description: "System overview and quick actions"
+        total_administrators: "Total Administrators"
+        quick_actions: "Quick Actions"
+        new_admin: "New Admin"
+        view_all_logs: "View All Logs"
+        change_password: "Change Password"
+        recent_admin_actions: "Recent Admin Actions"
+        view_all: "View all →"
+        no_recent_actions: "No recent admin actions"
+        ago: "ago"
+        security_warning: "Security Warning"
+        critical_warning: "⚠️ Critical: You must change your default password immediately!"
+        default_password_message: "Your admin panel is currently using the default password, which means anyone can access your system. This poses a serious security risk. Change your password now to protect your data."
+        remind_later: "Remind Me Later"
+        change_password_now: "Change Password Now"
+
+    # Sessions (Admin Login)
+    sessions:
+      new:
+        title: "Admin Login"
+        first_login_hint: "First time login credentials:"
+        username: "Username"
+        password: "Password"
+        username_placeholder: "Enter your username"
+        password_placeholder: "Enter your password"
+        sign_in: "Sign In"
+      flash:
+        wrong_credentials: "Username or password is wrong"
+        too_many_attempts: "Too many login attempts. Please wait a moment and try again."
+
+    # Users Management
     users:
-      title: "User Management"
-      email: "Email"
-      created_at: "Created At"
-      last_sign_in: "Last Sign In"
-    
+      index:
+        title: "Users"
+        today: "Today"
+        this_month: "This Month"
+        active_users: "Active Users"
+        total_users: "Total Users"
+        new_users_today: "New users today"
+        new_users_this_month: "New users this month"
+        active_last_7_days: "Active in last 7 days"
+        all_registered: "All registered users"
+        search_placeholder: "Search by name or email"
+        all: "All"
+        verified: "Verified"
+        unverified: "Unverified"
+        filter: "Filter"
+        id: "ID"
+        name: "Name"
+        email: "Email"
+        verified_status: "Verified"
+        created: "Created"
+        actions: "Actions"
+        view: "View"
+        verified_badge: "Verified"
+        unverified_badge: "Unverified"
+        no_users: "No users found."
+      show:
+        title: "User Details"
+        back: "Back to Users"
+        basic_info: "Basic Information"
+        name: "Name"
+        email: "Email"
+        verified: "Verified"
+        created_at: "Registered At"
+        last_sign_in: "Last Sign In"
+        never: "Never"
+
+    # Administrators Management
     administrators:
-      title: "Administrators"
-      email: "Email"
-      role: "Role"
-    
-    oplogs:
-      title: "Operation Logs"
-      operator: "Operator"
-      action: "Action"
-      resource: "Resource"
-      created_at: "Created At"
-    
-    sign_in:
-      title: "Admin Sign In"
-      email: "Email"
-      password: "Password"
-      submit: "Sign In"
+      index:
+        title: "Administrators Management"
+        new_administrator: "New Administrator"
+        id: "ID"
+        name: "Name"
+        role: "Role"
+        created_at: "Created At"
+        actions: "Actions"
+        cannot_delete_self: "Cannot delete yourself"
+        confirm_delete: "Are you sure you want to delete this administrator?"
+        no_administrators_title: "No administrators"
+        no_administrators_description: "Get started by creating a new administrator."
+      new:
+        title: "Create Administrator"
+        back: "Back to Administrators"
+      edit:
+        title: "Edit Administrator"
+        back: "Back to Administrator"
+      show:
+        title: "Administrator Details"
+        back: "Back to Administrators"
+        basic_info: "Basic Information"
+        name: "Name"
+        role: "Role"
+        created_at: "Created At"
+        edit: "Edit"
+        delete: "Delete"
+        confirm_delete: "Are you sure you want to delete this administrator?"
+      form:
+        name: "Username"
+        name_placeholder: "Enter username"
+        name_help: "Username used for login"
+        password: "Password"
+        password_placeholder: "Enter password"
+        password_help: "At least 6 characters"
+        password_confirmation: "Confirm Password"
+        password_confirmation_placeholder: "Enter password again"
+        role: "Role"
+        role_super_admin: "Super Admin"
+        role_admin: "Regular Admin"
+        role_help: "Super admin has full access"
+        save: "Save"
+      flash:
+        created: "Administrator created successfully."
+        updated: "Administrator updated successfully."
+        deleted: "Administrator deleted successfully."
+        create_failed: "Failed to create administrator."
+        update_failed: "Failed to update administrator."
+        delete_failed: "Failed to delete administrator."
+
+    # Admin Operation Logs
+    admin_oplogs:
+      index:
+        title: "Operation Logs"
+        all_actions: "All Actions"
+        all_administrators: "All Administrators"
+        filter: "Filter"
+        clear: "Clear"
+        id: "ID"
+        administrator: "Administrator"
+        action: "Action"
+        resource: "Resource"
+        ip: "IP"
+        time: "Time"
+        actions: "Actions"
+        no_logs_title: "No Operation Logs"
+        no_logs_description: "There are no operation logs to display."
+      show:
+        title: "Operation Log Details"
+        back: "Back to Logs"
+        log_details: "Log Details"
+        administrator: "Administrator"
+        action: "Action"
+        resource_type: "Resource Type"
+        resource_id: "Resource ID"
+        ip_address: "IP Address"
+        user_agent: "User Agent"
+        changes: "Changes"
+        created_at: "Created At"
+
+    # Account (Password Change)
+    account:
+      edit:
+        title: "Change Password"
+        back: "Back to Dashboard"
+        current_password: "Current Password"
+        current_password_placeholder: "Enter current password"
+        new_password: "New Password"
+        new_password_placeholder: "Enter new password"
+        new_password_confirmation: "Confirm New Password"
+        new_password_confirmation_placeholder: "Enter new password again"
+        save: "Update Password"
+      flash:
+        updated: "Password changed successfully."
+        update_failed: "Failed to change password."
 
   # === Flash Messages ===
   flash:
@@ -701,7 +943,74 @@ en:
     internal_server_error: "Internal Server Error"
     unprocessable_entity: "Unprocessable Entity"
 
-  # === Validations ===
+  # === Email Templates ===
+  emails:
+    password_reset:
+      subject: "Reset your password"
+      title: "Password Reset"
+      greeting: "Hey there,"
+      body: "Can't remember your password for <strong>%{email}</strong>? That's OK, it happens. Just hit the link below to set a new one."
+      button: "Reset my password"
+      alert: "If you did not request a password reset you can safely ignore this email, it expires in 20 minutes. Only someone with access to this email account can reset your password."
+      footer: "Have questions or need help? Just reply to this email and our support team will help you sort it out."
+    email_verification:
+      subject: "Verify your email"
+      title: "Email Verification"
+      greeting: "Hey there,"
+      body: "This is to confirm that <strong>%{email}</strong> is the email you want to use on your account. If you ever lose your password, that's where we'll email a reset link."
+      alert: "You must hit the link below to confirm that you received this email."
+      button: "Yes, use this email for my account"
+      footer: "Have questions or need help? Just reply to this email and our support team will help you sort it out."
+    invitation:
+      subject: "Invitation instructions"
+      title: "You're Invited!"
+      greeting: "Hey there,"
+      body: "Someone has invited you to the application, you can accept it through the link below."
+      button: "Accept invitation"
+      note: "If you don't want to accept the invitation, please ignore this email. Your account won't be created until you access the link above and set your password."
+      footer: "Have questions or need help? Just reply to this email and our support team will help you sort it out."
+
+  # === API Responses ===
+  api:
+    health:
+      status: "ok"
+      message: "API is running"
+    licenses:
+      activate:
+        missing_params: "Missing license_key or device_id"
+        invalid_status: "License is %{status}"
+        device_limit_reached: "Device limit reached"
+        success: "License activated successfully"
+        error: "Activation failed"
+      check_version:
+        missing_params: "Missing license_key or device_id"
+        device_not_activated: "Device not activated"
+        success: "Version check successful"
+        error: "Version check failed"
+      invalid_license: "Invalid license key"
+    profiles:
+      show_success: "Profile retrieved successfully"
+      update_success: "Profile updated successfully"
+      update_error: "Update failed"
+      password_incorrect: "Current password is incorrect"
+      password_update_success: "Password updated successfully"
+      password_update_error: "Password update failed"
+    sessions:
+      login_success: "Signed in successfully"
+      login_error: "That email or password is incorrect"
+      logout_success: "Signed out successfully"
+      no_active_session: "No active session found"
+    registrations:
+      signup_success: "Signed up successfully"
+      signup_error: "Sign up failed"
+    errors:
+      internal_server_error: "Internal server error"
+      unauthorized: "Unauthorized"
+      forbidden: "Forbidden"
+      not_found: "Not found"
+      bad_request: "Bad request"
+      unprocessable_entity: "Unprocessable entity"
+
   activerecord:
     errors:
       messages:
@@ -713,25 +1022,76 @@ en:
         confirmation: "doesn't match confirmation"
         not_a_number: "is not a number"
         greater_than: "must be greater than %{count}"
+        greater_than_or_equal_to: "must be greater than or equal to %{count}"
         less_than: "must be less than %{count}"
+        less_than_or_equal_to: "must be less than or equal to %{count}"
+        equal_to: "must be equal to %{count}"
         inclusion: "is not included in the list"
         exclusion: "is reserved"
+        required: "must exist"
+        present: "must be blank"
+        empty: "can't be empty"
+        wrong_length: "is the wrong length (should be %{count} characters)"
+        not_an_integer: "must be an integer"
+        odd: "must be odd"
+        even: "must be even"
     attributes:
       user:
+        name: "Name"
         email: "Email"
         password: "Password"
         password_confirmation: "Password confirmation"
+        verified: "Verified"
+        provider: "Provider"
+        uid: "UID"
+      administrator:
+        name: "Username"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+        role: "Role"
+        first_login: "First login"
       skill:
         name: "Name"
         description: "Description"
-        content: "Content"
+        version: "Version"
+        status: "Status"
+        encrypted: "Encrypted"
+        source_data: "Source data"
+        user_id: "User"
       distribution:
         name: "Name"
-        brand_name: "Brand name"
+        package_name: "Package name"
+        product_name: "Product name"
+        brand_logo_url: "Brand logo"
+        support_email: "Support email"
+        support_url: "Support URL"
+        config: "Configuration"
+        user_id: "User"
       license_plan:
         name: "Name"
-        price: "Price"
-        duration: "Duration"
+        description: "Description"
+        plan_type: "Plan type"
+        validity_days: "Validity days"
+        seats: "Seats"
+        skill_ids: "Skill IDs"
+        user_id: "User"
       license:
-        license_key: "License key"
-        plan_id: "Plan"
+        key: "License key"
+        status: "Status"
+        device_limit: "Device limit"
+        activated_at: "Activated at"
+        expires_at: "Expires at"
+        license_plan_id: "License plan"
+      activated_device:
+        device_id: "Device ID"
+        device_info: "Device info"
+        activated_at: "Activated at"
+        last_seen_at: "Last seen at"
+        license_id: "License"
+      admin_oplog:
+        administrator_id: "Administrator"
+        action: "Action"
+        resource_type: "Resource type"
+        resource_id: "Resource ID"
+        ip_address: "IP address"
+        user_agent: "User agent"

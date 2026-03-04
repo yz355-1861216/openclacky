@@ -18,7 +18,7 @@ class Api::V1::LicensesController < ApplicationController
     unless params[:license_key].present? && params[:device_id].present?
       return render json: { 
         status: 'error', 
-        message: 'Missing license_key or device_id' 
+        message: I18n.t('api.licenses.activate.missing_params') 
       }, status: :bad_request
     end
 
@@ -26,7 +26,7 @@ class Api::V1::LicensesController < ApplicationController
     unless @license.status == 'unused' || @license.status == 'active'
       return render json: {
         status: 'error',
-        message: "License is #{@license.status}"
+        message: I18n.t('api.licenses.activate.invalid_status', status: @license.status)
       }, status: :forbidden
     end
 
@@ -35,7 +35,7 @@ class Api::V1::LicensesController < ApplicationController
       if @license.activated_devices.count >= @license.device_limit
         return render json: {
           status: 'error',
-          message: 'Device limit reached'
+          message: I18n.t('api.licenses.activate.device_limit_reached')
         }, status: :forbidden
       end
     end
@@ -75,7 +75,7 @@ class Api::V1::LicensesController < ApplicationController
 
     render json: {
       status: 'success',
-      message: 'License activated successfully',
+      message: I18n.t('api.licenses.activate.success'),
       data: {
         license_key: @license.key,
         status: @license.status,
@@ -110,7 +110,7 @@ class Api::V1::LicensesController < ApplicationController
     unless params[:license_key].present? && params[:device_id].present?
       return render json: {
         status: 'error',
-        message: 'Missing license_key or device_id'
+        message: I18n.t('api.licenses.check_version.missing_params')
       }, status: :bad_request
     end
 
@@ -119,7 +119,7 @@ class Api::V1::LicensesController < ApplicationController
     unless device
       return render json: {
         status: 'error',
-        message: 'Device not activated'
+        message: I18n.t('api.licenses.check_version.device_not_activated')
       }, status: :forbidden
     end
 
@@ -166,7 +166,7 @@ class Api::V1::LicensesController < ApplicationController
     unless @license
       render json: {
         status: 'error',
-        message: 'Invalid license key'
+        message: I18n.t('api.licenses.invalid_license')
       }, status: :not_found
     end
   end

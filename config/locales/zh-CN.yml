@@ -46,6 +46,21 @@
 
   # === Footer ===
   footer:
+    brand_description: "打造可货币化的AI技能并发布为白标产品。使用企业级加密和许可证管理进行保护。"
+    product_title: "产品"
+    company_title: "公司"
+    newsletter_title: "订阅通讯"
+    newsletter_description: "通过邮件获取最新功能和创作者故事"
+    email_placeholder: "your@email.com"
+    subscribe: "订阅"
+    all_rights_reserved: "保留所有权利"
+    privacy_policy: "隐私政策"
+    terms_of_service: "服务条款"
+    pricing: "价格"
+    about: "关于"
+    blog: "博客"
+    support: "支持"
+    contact: "联系我们"
     stay_updated: "保持更新"
     newsletter_description: "通过邮件获取最新功能和创作者故事"
     email_placeholder: "your@email.com"
@@ -73,6 +88,9 @@
       enterprise_encryption: "企业级加密"
     
     features:
+      section_title_part1: "一切您需要的"
+      section_title_part2: "AI技能变现工具"
+      section_description: "从创建到分发，我们处理复杂性，您专注创新"
       title: "一切您需要的"
       title_highlight: "AI技能变现工具"
       subtitle: "从创建到分发，我们处理复杂性，您专注创新"
@@ -96,6 +114,9 @@
         description: "分发到Windows、macOS和Linux。一个技能，多个平台。触达每个用户。"
     
     how_it_works:
+      section_title_part1: "四个步骤"
+      section_title_part2: "即可上线"
+      section_description: "从想法到收入，分钟而非月份"
       title_highlight: "四个步骤"
       title_suffix: "即可上线"
       subtitle: "从想法到收入，分钟而非月份"
@@ -113,6 +134,9 @@
         description: "生成许可证并分发给全球客户"
     
     testimonials:
+      section_title_part1: "深受"
+      section_title_part2: "全球创作者喜爱"
+      section_description: "看看我们的社区用OpenClacky构建了什么"
       title: "深受"
       title_highlight: "全球创作者"
       title_suffix: "喜爱"
@@ -121,16 +145,23 @@
         quote: "OpenClacky改变了我变现AI专业知识的方式。我从顾问变成产品创作者只用了几天，而不是几个月。"
         name: "Michael Chen"
         role: "AI顾问"
+        title: "AI顾问"
       testimonial2:
         quote: "加密功能让我可以放心出售我的提示词。客户获得价值，而我的知识产权受到保护。这是双赢。"
         name: "Sarah Johnson"
         role: "提示工程师"
+        title: "提示工程师"
       testimonial3:
         quote: "白标功能让我创建了自己的AI产品线。我的客户认为我从头构建了整个平台！"
         name: "David Rodriguez"
         role: "机构所有者"
+        title: "机构所有者"
     
     cta:
+      title_part1: "准备好构建您的"
+      title_part2: "AI帝国？"
+      description: "加入数千名将AI技能转化为盈利产品的创作者"
+      features: "无需信用卡 • 5分钟设置 • 随时取消"
       title: "准备好构建您的"
       title_highlight: "AI帝国？"
       subtitle: "加入数千名将AI技能转化为盈利产品的创作者"
@@ -147,6 +178,9 @@
       button: "成为创作者"
     
     workflow:
+      section_title_part1: "完整的"
+      section_title_part2: "创作者工作流"
+      section_description: "从想法到收入四个简单步骤——无需技术知识"
       title: "完整的"
       title_highlight: "创作者工作流"
       subtitle: "从想法到收入四个简单步骤——无需技术知识"
@@ -176,6 +210,9 @@
         feature3: "设备限制和激活跟踪"
     
     use_cases:
+      section_title_part1: "完美适合"
+      section_title_part2: "每个创作者"
+      section_description: "无论您是个人还是组织，OpenClacky与您一起扩展"
       title: "完美适合"
       title_highlight: "每个创作者"
       subtitle: "无论您是个人还是组织，OpenClacky与您一起扩展"
@@ -189,6 +226,10 @@
         benefit: "提升学习成果"
     
     cta:
+      title_part1: "开始构建您的"
+      title_part2: "创作者业务"
+      description: "加入下一代AI创作者。无需技术技能。"
+      features: "免费开始 • 无需信用卡 • 几分钟上线"
       title: "开始构建您的"
       title_highlight: "创作者业务"
       subtitle: "加入下一代AI创作者。无需技术技能。"
@@ -390,6 +431,68 @@
       created: "许可证计划创建成功。"
       updated: "许可证计划更新成功。"
       deleted: "许可证计划删除成功。"
+
+  # === Licenses ===
+  licenses:
+    index:
+      title: "所有许可证"
+      description: "管理所有计划中生成的许可证密钥"
+      total: "总数"
+      unused: "未使用"
+      active: "活跃"
+      expired: "已过期"
+      license_key: "许可证密钥"
+      plan: "计划"
+      status: "状态"
+      devices: "设备"
+      activated: "已激活"
+      expires: "过期时间"
+      actions: "操作"
+      no_licenses_title: "还没有许可证"
+      no_licenses_description: "创建许可证计划并生成密钥以开始使用。"
+      view_plans: "查看许可证计划"
+    new:
+      title: "生成许可证密钥"
+      for_plan: "计划："
+      back: "返回许可证计划"
+      generation_settings: "生成设置"
+      number_of_keys: "密钥数量"
+      keys_range_help: "一次生成 1-100 个许可证密钥"
+      plan_details: "计划详情："
+      device_seats: "设备座位"
+      validity: "有效期"
+      validity_days: "{{days}} 天"
+      included_skills: "包含的技能"
+      generate_keys: "生成密钥"
+      cancel: "取消"
+    show:
+      title: "许可证详情"
+      back: "返回所有许可证"
+      revoke: "撤销许可证"
+      revoke_confirm: "撤销此许可证？此操作无法撤销。"
+      revoke_confirm_short: "确定吗？"
+      license_info: "许可证信息"
+      license_plan: "许可证计划"
+      status: "状态"
+      device_limit: "设备限制"
+      devices_count: "{{count}} 设备"
+      activated_devices: "已激活设备"
+      activated_at: "激活时间"
+      expires_at: "过期时间"
+      activated_devices_title: "已激活设备"
+      no_devices: "还没有激活设备"
+      activated_label: "激活时间"
+      last_seen: "最后在线"
+      plan_info: "许可证计划"
+      plan_name: "计划名称"
+      plan_type: "计划类型"
+      included_skills_count: "包含的技能"
+      actions_title: "操作"
+      view_plan: "查看许可证计划"
+      revoke_license: "撤销许可证"
+    flash:
+      created: "成功生成 {{count}} 个许可证密钥。"
+      revoked: "许可证已撤销。"
 
   # === Skills ===
   skills:
@@ -655,36 +758,175 @@
 
   # === Admin ===
   admin:
+    # Dashboard
     dashboard:
-      title: "管理后台"
-      total_users: "总用户数"
-      total_skills: "总技能数"
-      total_licenses: "总许可证数"
-      recent_activities: "最近活动"
-    
+      index:
+        title: "后台管理"
+        description: "系统概览和快捷操作"
+        total_administrators: "管理员总数"
+        quick_actions: "快捷操作"
+        new_admin: "新建管理员"
+        view_all_logs: "查看所有日志"
+        change_password: "修改密码"
+        recent_admin_actions: "最近管理员操作"
+        view_all: "查看全部 →"
+        no_recent_actions: "暂无最近管理员操作"
+        ago: "前"
+        security_warning: "安全警告"
+        critical_warning: "⚠️ 重要：您必须立即修改默认密码！"
+        default_password_message: "您的后台管理面板当前使用默认密码，这意味着任何人都可以访问您的系统。这构成严重的安全风险。请立即修改密码以保护您的数据。"
+        remind_later: "稍后提醒"
+        change_password_now: "立即修改密码"
+
+    # Sessions (Admin Login)
+    sessions:
+      new:
+        title: "管理员登录"
+        first_login_hint: "首次登录凭据："
+        username: "用户名"
+        password: "密码"
+        username_placeholder: "输入您的用户名"
+        password_placeholder: "输入您的密码"
+        sign_in: "登录"
+      flash:
+        wrong_credentials: "用户名或密码错误"
+        too_many_attempts: "登录尝试次数过多。请稍等片刻后重试。"
+
+    # Users Management
     users:
-      title: "用户管理"
-      email: "邮箱"
-      created_at: "创建时间"
-      last_sign_in: "最后登录"
-    
+      index:
+        title: "用户管理"
+        today: "今日"
+        this_month: "本月"
+        active_users: "活跃用户"
+        total_users: "总用户"
+        new_users_today: "今日新用户"
+        new_users_this_month: "本月新用户"
+        active_last_7_days: "最近7天活跃"
+        all_registered: "所有注册用户"
+        search_placeholder: "搜索姓名或邮箱"
+        all: "全部"
+        verified: "已验证"
+        unverified: "未验证"
+        filter: "筛选"
+        id: "ID"
+        name: "姓名"
+        email: "邮箱"
+        verified_status: "验证状态"
+        created: "创建时间"
+        actions: "操作"
+        view: "查看"
+        verified_badge: "已验证"
+        unverified_badge: "未验证"
+        no_users: "未找到用户。"
+      show:
+        title: "用户详情"
+        back: "返回用户列表"
+        basic_info: "基本信息"
+        name: "姓名"
+        email: "邮箱"
+        verified: "验证状态"
+        created_at: "注册时间"
+        last_sign_in: "最近登录"
+        never: "从未"
+
+    # Administrators Management
     administrators:
-      title: "管理员"
-      email: "邮箱"
-      role: "角色"
-    
-    oplogs:
-      title: "操作日志"
-      operator: "操作者"
-      action: "操作"
-      resource: "资源"
-      created_at: "时间"
-    
-    sign_in:
-      title: "管理员登录"
-      email: "邮箱"
-      password: "密码"
-      submit: "登录"
+      index:
+        title: "管理员管理"
+        new_administrator: "新建管理员"
+        id: "ID"
+        name: "姓名"
+        role: "角色"
+        created_at: "创建时间"
+        actions: "操作"
+        cannot_delete_self: "无法删除自己"
+        confirm_delete: "确定要删除此管理员吗？"
+        no_administrators_title: "暂无管理员"
+        no_administrators_description: "创建新管理员以开始。"
+      new:
+        title: "创建管理员"
+        back: "返回管理员列表"
+      edit:
+        title: "编辑管理员"
+        back: "返回管理员"
+      show:
+        title: "管理员详情"
+        back: "返回管理员列表"
+        basic_info: "基本信息"
+        name: "姓名"
+        role: "角色"
+        created_at: "创建时间"
+        edit: "编辑"
+        delete: "删除"
+        confirm_delete: "确定要删除此管理员吗？"
+      form:
+        name: "用户名"
+        name_placeholder: "输入用户名"
+        name_help: "用于登录的用户名"
+        password: "密码"
+        password_placeholder: "输入密码"
+        password_help: "至少6个字符"
+        password_confirmation: "确认密码"
+        password_confirmation_placeholder: "再次输入密码"
+        role: "角色"
+        role_super_admin: "超级管理员"
+        role_admin: "普通管理员"
+        role_help: "超级管理员拥有全部权限"
+        save: "保存"
+      flash:
+        created: "管理员创建成功。"
+        updated: "管理员更新成功。"
+        deleted: "管理员删除成功。"
+        create_failed: "管理员创建失败。"
+        update_failed: "管理员更新失败。"
+        delete_failed: "管理员删除失败。"
+
+    # Admin Operation Logs
+    admin_oplogs:
+      index:
+        title: "操作日志"
+        all_actions: "所有操作"
+        all_administrators: "所有管理员"
+        filter: "筛选"
+        clear: "清除"
+        id: "ID"
+        administrator: "管理员"
+        action: "操作"
+        resource: "资源"
+        ip: "IP地址"
+        time: "时间"
+        actions: "操作"
+        no_logs_title: "暂无操作日志"
+        no_logs_description: "当前没有操作日志可显示。"
+      show:
+        title: "操作日志详情"
+        back: "返回日志列表"
+        log_details: "日志详情"
+        administrator: "管理员"
+        action: "操作"
+        resource_type: "资源类型"
+        resource_id: "资源ID"
+        ip_address: "IP地址"
+        user_agent: "浏览器"
+        changes: "变更内容"
+        created_at: "创建时间"
+
+    # Account (Password Change)
+    account:
+      edit:
+        title: "修改密码"
+        back: "返回控制台"
+        current_password: "当前密码"
+        current_password_placeholder: "输入当前密码"
+        new_password: "新密码"
+        new_password_placeholder: "输入新密码"
+        new_password_confirmation: "确认新密码"
+        new_password_confirmation_placeholder: "再次输入新密码"
+        save: "更新密码"
+      flash:
+        updated: "密码修改成功。"
+        update_failed: "密码修改失败。"
 
   # === Flash Messages ===
   flash:
@@ -701,7 +943,74 @@
     internal_server_error: "服务器内部错误"
     unprocessable_entity: "无法处理"
 
-  # === Validations ===
+  # === Email Templates ===
+  emails:
+    password_reset:
+      subject: "重置密码"
+      title: "密码重置"
+      greeting: "您好，"
+      body: "忘记了 <strong>%{email}</strong> 的密码？没关系，这种事常有发生。只需点击下方链接即可设置新密码。"
+      button: "重置我的密码"
+      alert: "如果您没有请求重置密码，可以安全地忽略此邮件，它将在20分钟后过期。只有能访问此邮箱的人才能重置您的密码。"
+      footer: "有疑问或需要帮助？直接回复此邮件，我们的支持团队将帮您解决。"
+    email_verification:
+      subject: "验证您的邮箱"
+      title: "邮箱验证"
+      greeting: "您好，"
+      body: "这是为了确认 <strong>%{email}</strong> 是您要用于账户的邮箱。如果您丢失了密码，我们将向该邮箱发送重置链接。"
+      alert: "您必须点击下方链接以确认您收到了此邮件。"
+      button: "是的，将此邮箱用于我的账户"
+      footer: "有疑问或需要帮助？直接回复此邮件，我们的支持团队将帮您解决。"
+    invitation:
+      subject: "邀请指引"
+      title: "您被邀请了！"
+      greeting: "您好，"
+      body: "有人邀请您加入应用，您可以通过下面的链接接受它。"
+      button: "接受邀请"
+      note: "如果您不想接受邀请，请忽略此邮件。在您访问上方链接并设置密码之前，您的账户不会被创建。"
+      footer: "有疑问或需要帮助？直接回复此邮件，我们的支持团队将帮您解决。"
+
+  # === API Responses ===
+  api:
+    health:
+      status: "正常"
+      message: "API 正在运行"
+    licenses:
+      activate:
+        missing_params: "缺少 license_key 或 device_id"
+        invalid_status: "许可证状态为 %{status}"
+        device_limit_reached: "设备数量已达上限"
+        success: "许可证激活成功"
+        error: "激活失败"
+      check_version:
+        missing_params: "缺少 license_key 或 device_id"
+        device_not_activated: "设备未激活"
+        success: "版本检查成功"
+        error: "版本检查失败"
+      invalid_license: "无效的许可证密钥"
+    profiles:
+      show_success: "获取个人资料成功"
+      update_success: "个人资料更新成功"
+      update_error: "更新失败"
+      password_incorrect: "当前密码不正确"
+      password_update_success: "密码更新成功"
+      password_update_error: "密码更新失败"
+    sessions:
+      login_success: "登录成功"
+      login_error: "邮箱或密码不正确"
+      logout_success: "退出登录成功"
+      no_active_session: "未找到活动会话"
+    registrations:
+      signup_success: "注册成功"
+      signup_error: "注册失败"
+    errors:
+      internal_server_error: "服务器内部错误"
+      unauthorized: "未授权"
+      forbidden: "禁止访问"
+      not_found: "未找到"
+      bad_request: "请求参数错误"
+      unprocessable_entity: "无法处理的实体"
+
   activerecord:
     errors:
       messages:
@@ -713,25 +1022,76 @@
         confirmation: "与确认不匹配"
         not_a_number: "不是数字"
         greater_than: "必须大于%{count}"
+        greater_than_or_equal_to: "必须大于或等于%{count}"
         less_than: "必须小于%{count}"
+        less_than_or_equal_to: "必须小于或等于%{count}"
+        equal_to: "必须等于%{count}"
         inclusion: "不在列表中"
         exclusion: "是保留字"
+        required: "必须存在"
+        present: "必须为空"
+        empty: "不能为空"
+        wrong_length: "长度错误（应为%{count}个字符）"
+        not_an_integer: "必须为整数"
+        odd: "必须为奇数"
+        even: "必须为偶数"
     attributes:
       user:
+        name: "姓名"
         email: "邮箱"
         password: "密码"
         password_confirmation: "密码确认"
+        verified: "验证状态"
+        provider: "登录方式"
+        uid: "用户ID"
+      administrator:
+        name: "用户名"
+        password: "密码"
+        password_confirmation: "密码确认"
+        role: "角色"
+        first_login: "首次登录"
       skill:
         name: "名称"
         description: "描述"
-        content: "内容"
+        version: "版本"
+        status: "状态"
+        encrypted: "加密状态"
+        source_data: "配置数据"
+        user_id: "用户"
       distribution:
         name: "名称"
-        brand_name: "品牌名称"
+        package_name: "包名"
+        product_name: "产品名称"
+        brand_logo_url: "品牌Logo"
+        support_email: "支持邮箱"
+        support_url: "支持URL"
+        config: "配置"
+        user_id: "用户"
       license_plan:
         name: "名称"
-        price: "价格"
-        duration: "有效期"
+        description: "描述"
+        plan_type: "计划类型"
+        validity_days: "有效天数"
+        seats: "座位数"
+        skill_ids: "技能ID"
+        user_id: "用户"
       license:
-        license_key: "许可密钥"
-        plan_id: "方案"
+        key: "许可证密钥"
+        status: "状态"
+        device_limit: "设备限制"
+        activated_at: "激活时间"
+        expires_at: "过期时间"
+        license_plan_id: "许可计划"
+      activated_device:
+        device_id: "设备ID"
+        device_info: "设备信息"
+        activated_at: "激活时间"
+        last_seen_at: "最后见时间"
+        license_id: "许可证"
+      admin_oplog:
+        administrator_id: "管理员"
+        action: "操作"
+        resource_type: "资源类型"
+        resource_id: "资源ID"
+        ip_address: "IP地址"
+        user_agent: "浏览器"

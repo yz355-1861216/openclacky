@@ -11,11 +11,11 @@ class Api::V1::SessionsController < Api::BaseController
           email: user.email
         },
         session_token: @session.id,
-        message: "Signed in successfully"
+        message: I18n.t('api.sessions.login_success')
       }, status: :ok
     else
       render json: {
-        error: "That email or password is incorrect"
+        error: I18n.t('api.sessions.login_error')
       }, status: :unauthorized
     end
   end
@@ -24,9 +24,9 @@ class Api::V1::SessionsController < Api::BaseController
     @session = Current.session
     if @session
       @session.destroy!
-      render json: { message: "Signed out successfully" }, status: :ok
+      render json: { message: I18n.t('api.sessions.logout_success') }, status: :ok
     else
-      render json: { error: "No active session found" }, status: :unauthorized
+      render json: { error: I18n.t('api.sessions.no_active_session') }, status: :unauthorized
     end
   end
 end
