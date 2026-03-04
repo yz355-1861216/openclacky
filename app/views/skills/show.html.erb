@@ -1,0 +1,177 @@
+<% content_for :title, @skill.name %>
+
+<div class="container-content py-8">
+  <div class="mb-8">
+    <%= link_to skills_path, class: "inline-flex items-center text-secondary hover:text-primary transition-colors mb-4" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4 mr-2" %>
+      <%= t('skills.show.back') %>
+    <% end %>
+    
+    <div class="flex items-start justify-between">
+      <div class="flex-1">
+        <h1 class="text-4xl font-heading font-bold text-primary mb-3"><%= @skill.name %></h1>
+        <div class="flex items-center gap-3">
+          <% case @skill.status %>
+          <% when 'draft' %>
+            <span class="badge-warning"><%= t('skills.form.status_options.draft') %></span>
+          <% when 'protected' %>
+            <span class="badge-info"><%= t('skills.form.status_options.protected') %></span>
+          <% when 'published' %>
+            <span class="badge-success"><%= t('skills.form.status_options.published') %></span>
+          <% end %>
+          <% if @skill.encrypted? %>
+            <span class="badge-info flex items-center gap-1">
+              <%= lucide_icon "lock", class: "w-3 h-3" %>
+              <%= t('skills.show.encrypted') %>
+            </span>
+          <% end %>
+          <span class="text-muted text-sm"><%= t('skills.show.version', version: @skill.version) %></span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <%= link_to edit_skill_path(@skill), class: "btn-outline" do %>
+          <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
+          <%= t('skills.show.edit') %>
+        <% end %>
+        <% if @skill.can_encrypt? %>
+          <%= button_to encrypt_skill_path(@skill), method: :post, class: "btn-primary" do %>
+            <%= lucide_icon "shield-check", class: "w-4 h-4 mr-2" %>
+            <%= t('skills.show.encrypt') %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Main Content -->
+    <div class="lg:col-span-2 space-y-6">
+      <!-- Description -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.show.sections.description') %></h2>
+        </div>
+        <div class="card-body">
+          <% if @skill.description.present? %>
+            <p class="text-secondary whitespace-pre-wrap"><%= @skill.description %></p>
+          <% else %>
+            <p class="text-muted italic"><%= t('skills.list.no_description') %></p>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Source Configuration -->
+      <div class="card">
+        <div class="card-header flex items-center justify-between">
+          <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.show.sections.configuration') %></h2>
+          <% if @skill.encrypted? %>
+            <span class="badge-warning flex items-center gap-1">
+              <%= lucide_icon "eye-off", class: "w-3 h-3" %>
+              <%= t('skills.show.alerts.protected_content') %>
+            </span>
+          <% end %>
+        </div>
+        <div class="card-body">
+          <% if @skill.encrypted? %>
+            <div class="alert-info">
+              <%= lucide_icon "lock", class: "w-5 h-5 inline-block mr-2" %>
+              <%= t('skills.show.alerts.configuration_encrypted') %>
+            </div>
+          <% else %>
+            <pre class="bg-surface-elevated p-4 rounded-lg overflow-x-auto font-mono text-sm text-secondary"><%= JSON.pretty_generate(@skill.source_data || {}) %></pre>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Version History -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.show.sections.version_history') %></h2>
+        </div>
+        <div class="card-body">
+          <% if @skill.skill_versions.any? %>
+            <div class="space-y-4">
+              <% @skill.skill_versions.order(published_at: :desc).each do |version| %>
+                <div class="flex items-start gap-4 pb-4 border-b border-border last:border-0 last:pb-0">
+                  <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <%= lucide_icon "package", class: "w-5 h-5 text-primary" %>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="font-heading font-semibold text-primary"><%= t('skills.show.version', version: version.version) %></span>
+                      <span class="text-xs text-muted"><%= version.published_at&.strftime("%b %d, %Y") %></span>
+                    </div>
+                    <p class="text-sm text-secondary"><%= version.release_notes || t('skills.show.version_info.no_release_notes') %></p>
+                    <p class="text-xs text-muted mt-1"><%= t('skills.show.version_info.checksum') %>: <%= version.checksum&.first(16) %>...</p>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <p class="text-muted text-center py-8"><%= t('skills.show.version_info.no_versions') %></p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="space-y-6">
+      <!-- Info Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="text-lg font-heading font-semibold text-primary"><%= t('skills.show.sections.information') %></h2>
+        </div>
+        <div class="card-body space-y-4">
+          <div>
+            <p class="text-xs text-muted uppercase tracking-wide mb-1"><%= t('skills.show.info.created') %></p>
+            <p class="text-sm text-primary font-medium"><%= @skill.created_at.strftime("%b %d, %Y at %I:%M %p") %></p>
+          </div>
+          <div>
+            <p class="text-xs text-muted uppercase tracking-wide mb-1"><%= t('skills.show.info.updated') %></p>
+            <p class="text-sm text-primary font-medium"><%= @skill.updated_at.strftime("%b %d, %Y at %I:%M %p") %></p>
+          </div>
+          <div>
+            <p class="text-xs text-muted uppercase tracking-wide mb-1"><%= t('skills.show.info.versions') %></p>
+            <p class="text-sm text-primary font-medium"><%= @skill.skill_versions.count %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="text-lg font-heading font-semibold text-primary"><%= t('skills.show.sections.actions') %></h2>
+        </div>
+        <div class="card-body space-y-3">
+          <%= link_to edit_skill_path(@skill), class: "btn-outline w-full justify-center" do %>
+            <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
+            <%= t('skills.show.edit_skill') %>
+          <% end %>
+          
+          <% if @skill.can_encrypt? %>
+            <%= button_to encrypt_skill_path(@skill), method: :post, class: "btn-primary w-full justify-center" do %>
+              <%= lucide_icon "shield-check", class: "w-4 h-4 mr-2" %>
+              <%= t('skills.show.encrypt_protect') %>
+            <% end %>
+          <% end %>
+
+          <%= button_to skill_path(@skill), 
+                        method: :delete, 
+                        data: { turbo_confirm: t('skills.show.delete_confirm') },
+                        class: "btn-danger w-full justify-center" do %>
+            <%= lucide_icon "trash-2", class: "w-4 h-4 mr-2" %>
+            <%= t('skills.show.delete_skill') %>
+          <% end %>
+        </div>
+      </div>
+
+      <% unless @skill.encrypted? %>
+        <!-- Encryption Info -->
+        <div class="alert-warning">
+          <%= lucide_icon "alert-triangle", class: "w-5 h-5 inline-block mr-2" %>
+          <strong><%= t('skills.show.alerts.not_protected') %></strong> <%= t('skills.show.alerts.not_protected_message') %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

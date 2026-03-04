@@ -1,0 +1,316 @@
+<% content_for :title, t('download.meta_title') %>
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-hero overflow-hidden section-spacing">
+  <div class="container-wide">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-primary">
+        <%= lucide_icon "download", class: "w-10 h-10 text-surface" %>
+      </div>
+      <h1 class="text-5xl md:text-6xl font-heading font-bold text-primary mb-6 leading-tight">
+        <%= t('download.hero.title_part1') %> <span class="text-gradient"><%= t('common.app_name') %></span>
+      </h1>
+      <p class="text-xl text-secondary mb-8 leading-relaxed">
+        <%= t('download.hero.description') %>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Download Buttons Section -->
+<section class="py-12 bg-surface">
+  <div class="container-narrow">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Windows -->
+      <div class="card-hover p-8 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
+          <%= lucide_icon "monitor", class: "w-8 h-8 text-primary" %>
+        </div>
+        <h3 class="text-xl font-heading font-bold text-primary mb-2">Windows</h3>
+        <p class="text-sm text-muted mb-4"><%= t('download.platforms.windows.requirement') %></p>
+        <a href="#" class="btn-gradient w-full justify-center">
+          <%= lucide_icon "download", class: "w-4 h-4 mr-2" %>
+          <%= t('download.platforms.windows.button') %>
+        </a>
+        <p class="text-xs text-muted mt-2"><%= t('download.platforms.version_info', version: '1.0.0', size: '85 MB') %></p>
+      </div>
+
+      <!-- macOS -->
+      <div class="card-hover p-8 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
+          <%= lucide_icon "apple", class: "w-8 h-8 text-primary" %>
+        </div>
+        <h3 class="text-xl font-heading font-bold text-primary mb-2">macOS</h3>
+        <p class="text-sm text-muted mb-4"><%= t('download.platforms.macos.requirement') %></p>
+        <a href="#" class="btn-gradient w-full justify-center">
+          <%= lucide_icon "download", class: "w-4 h-4 mr-2" %>
+          <%= t('download.platforms.macos.button') %>
+        </a>
+        <p class="text-xs text-muted mt-2"><%= t('download.platforms.version_info', version: '1.0.0', size: '92 MB') %></p>
+      </div>
+
+      <!-- Linux -->
+      <div class="card-hover p-8 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
+          <%= lucide_icon "terminal", class: "w-8 h-8 text-primary" %>
+        </div>
+        <h3 class="text-xl font-heading font-bold text-primary mb-2">Linux</h3>
+        <p class="text-sm text-muted mb-4"><%= t('download.platforms.linux.requirement') %></p>
+        <a href="#" class="btn-gradient w-full justify-center">
+          <%= lucide_icon "download", class: "w-4 h-4 mr-2" %>
+          <%= t('download.platforms.linux.button') %>
+        </a>
+        <p class="text-xs text-muted mt-2"><%= t('download.platforms.version_info', version: '1.0.0', size: '88 MB') %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- System Requirements -->
+<section class="section-spacing bg-surface-elevated">
+  <div class="container-content">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <h2 class="text-4xl font-heading font-bold text-primary mb-4">
+        <%= t('download.system_requirements.title') %>
+      </h2>
+      <p class="text-lg text-secondary">
+        <%= t('download.system_requirements.description') %>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Windows Requirements -->
+      <div class="card p-6">
+        <h3 class="text-xl font-heading font-semibold text-primary mb-4 flex items-center gap-2">
+          <%= lucide_icon "monitor", class: "w-5 h-5" %>
+          Windows
+        </h3>
+        <ul class="space-y-2 text-secondary">
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.windows.req1') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.windows.req2') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.windows.req3') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.windows.req4') %></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- macOS Requirements -->
+      <div class="card p-6">
+        <h3 class="text-xl font-heading font-semibold text-primary mb-4 flex items-center gap-2">
+          <%= lucide_icon "apple", class: "w-5 h-5" %>
+          macOS
+        </h3>
+        <ul class="space-y-2 text-secondary">
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.macos.req1') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.macos.req2') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.macos.req3') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.macos.req4') %></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Linux Requirements -->
+      <div class="card p-6">
+        <h3 class="text-xl font-heading font-semibold text-primary mb-4 flex items-center gap-2">
+          <%= lucide_icon "terminal", class: "w-5 h-5" %>
+          Linux
+        </h3>
+        <ul class="space-y-2 text-secondary">
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.linux.req1') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.linux.req2') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.linux.req3') %></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <%= lucide_icon "check", class: "w-4 h-4 text-success flex-shrink-0 mt-1" %>
+            <span><%= t('download.system_requirements.linux.req4') %></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Changelog Section -->
+<section class="section-spacing bg-surface">
+  <div class="container-content">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <h2 class="text-4xl font-heading font-bold text-primary mb-4">
+        <%= t('download.changelog.title') %>
+      </h2>
+      <p class="text-lg text-secondary">
+        <%= t('download.changelog.description') %>
+      </p>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-8">
+      <!-- Version 1.0.0 -->
+      <div class="card">
+        <div class="card-header flex items-center justify-between">
+          <div>
+            <h3 class="text-2xl font-heading font-bold text-primary"><%= t('download.changelog.version', version: '1.0.0') %></h3>
+            <p class="text-sm text-muted"><%= t('download.changelog.released_on', date: 'March 4, 2026') %></p>
+          </div>
+          <span class="badge-success"><%= t('download.changelog.latest') %></span>
+        </div>
+        <div class="card-body space-y-4">
+          <div>
+            <h4 class="font-heading font-semibold text-primary mb-2 flex items-center gap-2">
+              <%= lucide_icon "sparkles", class: "w-4 h-4 text-success" %>
+              <%= t('download.changelog.new_features') %>
+            </h4>
+            <ul class="space-y-2 text-secondary ml-6">
+              <li class="flex items-start gap-2">
+                <span class="text-muted">•</span>
+                <span><%= t('download.changelog.features.feature1') %></span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-muted">•</span>
+                <span><%= t('download.changelog.features.feature2') %></span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-muted">•</span>
+                <span><%= t('download.changelog.features.feature3') %></span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-muted">•</span>
+                <span><%= t('download.changelog.features.feature4') %></span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-muted">•</span>
+                <span><%= t('download.changelog.features.feature5') %></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Installation Guide -->
+<section class="section-spacing bg-surface-elevated">
+  <div class="container-content">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <h2 class="text-4xl font-heading font-bold text-primary mb-4">
+        <%= t('download.quick_start.title') %>
+      </h2>
+      <p class="text-lg text-secondary">
+        <%= t('download.quick_start.description') %>
+      </p>
+    </div>
+
+    <div class="max-w-2xl mx-auto space-y-6">
+      <!-- Step 1 -->
+      <div class="card">
+        <div class="card-body flex gap-6">
+          <div class="w-12 h-12 flex-shrink-0 rounded-lg bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center">
+            1
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-heading font-semibold text-primary mb-2"><%= t('download.quick_start.step1.title') %></h3>
+            <p class="text-secondary">
+              <%= t('download.quick_start.step1.description') %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card">
+        <div class="card-body flex gap-6">
+          <div class="w-12 h-12 flex-shrink-0 rounded-lg bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center">
+            2
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-heading font-semibold text-primary mb-2"><%= t('download.quick_start.step2.title') %></h3>
+            <p class="text-secondary">
+              <%= t('download.quick_start.step2.description') %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card">
+        <div class="card-body flex gap-6">
+          <div class="w-12 h-12 flex-shrink-0 rounded-lg bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center">
+            3
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-heading font-semibold text-primary mb-2"><%= t('download.quick_start.step3.title') %></h3>
+            <p class="text-secondary">
+              <%= t('download.quick_start.step3.description') %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card">
+        <div class="card-body flex gap-6">
+          <div class="w-12 h-12 flex-shrink-0 rounded-lg bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center">
+            4
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-heading font-semibold text-primary mb-2"><%= t('download.quick_start.step4.title') %></h3>
+            <p class="text-secondary">
+              <%= t('download.quick_start.step4.description') %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Support CTA -->
+<section class="section-spacing bg-gradient-hero">
+  <div class="container-narrow text-center">
+    <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
+      <%= t('download.support.title') %>
+    </h2>
+    <p class="text-xl text-secondary mb-8">
+      <%= t('download.support.description') %>
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#" class="btn-outline text-lg px-8 py-4">
+        <%= lucide_icon "book-open", class: "w-5 h-5 mr-2" %>
+        <%= t('download.support.documentation') %>
+      </a>
+      <a href="#" class="btn-gradient text-lg px-8 py-4">
+        <%= lucide_icon "message-circle", class: "w-5 h-5 mr-2" %>
+        <%= t('download.support.get_support') %>
+      </a>
+    </div>
+  </div>
+</section>

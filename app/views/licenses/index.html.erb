@@ -1,0 +1,131 @@
+<% content_for :title, "All Licenses" %>
+
+<div class="container-wide section-spacing">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-4xl font-heading font-bold text-primary mb-2">All Licenses</h1>
+      <p class="text-secondary">Manage all generated license keys across all plans</p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="feature-icon">
+          <%= lucide_icon "key", class: "w-6 h-6" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1">Total</p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:total] %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center">
+          <%= lucide_icon "inbox", class: "w-6 h-6 text-gray-600" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1">Unused</p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:unused] %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
+          <%= lucide_icon "check-circle", class: "w-6 h-6 text-green-600" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1">Active</p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:active] %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center">
+          <%= lucide_icon "x-circle", class: "w-6 h-6 text-red-600" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1">Expired</p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:expired] %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Licenses List -->
+  <% if @licenses.any? %>
+    <div class="card">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-surface-elevated border-b border-border">
+            <tr class="text-left">
+              <th class="px-6 py-3 text-sm font-semibold text-primary">License Key</th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary">Plan</th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary">Status</th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary">Devices</th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary">Activated</th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary">Expires</th>
+              <th class="px-6 py-3 text-sm font-semibold text-primary">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <% @licenses.each do |license| %>
+              <tr class="hover:bg-surface-elevated transition-colors">
+                <td class="px-6 py-4">
+                  <span class="font-mono text-sm text-primary font-semibold"><%= license.key %></span>
+                </td>
+                <td class="px-6 py-4">
+                  <%= link_to license.license_plan.name, license_plan_path(license.license_plan), class: "text-sm text-secondary hover:text-primary transition-colors" %>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="badge-sm badge-<%= license.status %>"><%= license.status.titleize %></span>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="text-sm text-secondary"><%= license.activated_devices.count %>/<%= license.device_limit %></span>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="text-sm text-secondary">
+                    <%= license.activated_at ? license.activated_at.strftime("%b %d, %Y") : '-' %>
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="text-sm text-secondary">
+                    <%= license.expires_at ? license.expires_at.strftime("%b %d, %Y") : '-' %>
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <%= link_to license_path(license), class: "btn-outline-sm" do %>
+                    <%= lucide_icon "eye", class: "w-4 h-4" %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <%= paginate @licenses if @licenses.respond_to?(:current_page) %>
+  <% else %>
+    <div class="text-center py-16">
+      <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-primary/10 flex items-center justify-center">
+        <%= lucide_icon "key", class: "w-12 h-12 text-primary" %>
+      </div>
+      <h3 class="text-2xl font-heading font-bold text-primary mb-3">No Licenses Yet</h3>
+      <p class="text-secondary mb-6 max-w-md mx-auto">
+        Create a license plan and generate keys to get started.
+      </p>
+      <%= link_to license_plans_path, class: "btn-gradient" do %>
+        <%= lucide_icon "file-text", class: "w-5 h-5 mr-2" %>
+        View License Plans
+      <% end %>
+    </div>
+  <% end %>
+</div>

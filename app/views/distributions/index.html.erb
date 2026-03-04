@@ -1,0 +1,108 @@
+<% content_for :title, t('distributions.index.title') %>
+
+<div class="container-wide section-spacing">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= t('distributions.index.title') %></h1>
+      <p class="text-secondary"><%= t('distributions.index.description') %></p>
+    </div>
+    <%= link_to new_distribution_path, class: "btn-gradient" do %>
+      <%= lucide_icon "plus", class: "w-5 h-5 mr-2" %>
+      <%= t('distributions.index.create') %>
+    <% end %>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="feature-icon">
+          <%= lucide_icon "package", class: "w-6 h-6" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1"><%= t('distributions.index.total') %></p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:total] %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="feature-icon">
+          <%= lucide_icon "box", class: "w-6 h-6" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1"><%= t('distributions.index.with_skills') %></p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:with_skills] %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Distributions List -->
+  <% if @distributions.any? %>
+    <div class="grid grid-cols-1 gap-6">
+      <% @distributions.each do |distribution| %>
+        <div class="card-hover p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex-1">
+              <h3 class="text-2xl font-heading font-bold text-primary mb-2">
+                <%= link_to distribution.name, distribution_path(distribution), class: "hover:text-gradient transition-colors" %>
+              </h3>
+              <p class="text-secondary mb-3"><%= distribution.product_name %></p>
+              <div class="flex flex-wrap gap-3 text-sm">
+                <span class="flex items-center gap-1 text-muted">
+                  <%= lucide_icon "tag", class: "w-4 h-4" %>
+                  <%= t('distributions.index.package') %>: <span class="font-mono text-primary"><%= distribution.package_name %></span>
+                </span>
+                <span class="flex items-center gap-1 text-muted">
+                  <%= lucide_icon "layers", class: "w-4 h-4" %>
+                  <%= t('distributions.index.skills_count') %>: <span class="font-semibold text-primary"><%= distribution.skill_ids.count %></span>
+                </span>
+                <% if distribution.support_contact.present? %>
+                  <span class="flex items-center gap-1 text-muted">
+                    <%= lucide_icon "mail", class: "w-4 h-4" %>
+                    <%= distribution.support_contact %>
+                  </span>
+                <% end %>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <%= link_to distribution_path(distribution), class: "btn-outline-sm" do %>
+                <%= lucide_icon "eye", class: "w-4 h-4" %>
+              <% end %>
+              <%= link_to edit_distribution_path(distribution), class: "btn-outline-sm" do %>
+                <%= lucide_icon "edit", class: "w-4 h-4" %>
+              <% end %>
+            </div>
+          </div>
+
+          <% if distribution.logo_url.present? %>
+            <div class="mt-4 pt-4 border-t border-border">
+              <img src="<%= distribution.logo_url %>" alt="<%= distribution.name %> logo" class="h-12 object-contain">
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <%= paginate @distributions if @distributions.respond_to?(:current_page) %>
+  <% else %>
+    <!-- Empty State -->
+    <div class="text-center py-16">
+      <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-primary/10 flex items-center justify-center">
+        <%= lucide_icon "package", class: "w-12 h-12 text-primary" %>
+      </div>
+      <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('distributions.index.no_distributions_title') %></h3>
+      <p class="text-secondary mb-6 max-w-md mx-auto">
+        <%= t('distributions.index.no_distributions_description') %>
+      </p>
+      <%= link_to new_distribution_path, class: "btn-gradient" do %>
+        <%= lucide_icon "plus", class: "w-5 h-5 mr-2" %>
+        <%= t('distributions.index.create_first') %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

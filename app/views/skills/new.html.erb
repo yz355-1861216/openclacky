@@ -1,0 +1,86 @@
+<% content_for :title, t('skills.new.title') %>
+
+<div class="container-content py-8">
+  <div class="mb-8">
+    <%= link_to skills_path, class: "inline-flex items-center text-secondary hover:text-primary transition-colors mb-4" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4 mr-2" %>
+      <%= t('skills.new.back') %>
+    <% end %>
+    <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= t('skills.new.title') %></h1>
+    <p class="text-secondary text-lg"><%= t('skills.new.description') %></p>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <%= form_with model: @skill, local: true, class: "space-y-6" do |f| %>
+        <div>
+          <%= f.label :name, t('skills.form.name'), class: "form-label" %>
+          <%= f.text_field :name, 
+                           placeholder: t('skills.form.name_placeholder'), 
+                           class: "form-input",
+                           required: true %>
+          <% if @skill.errors[:name].any? %>
+            <p class="form-error"><%= @skill.errors[:name].first %></p>
+          <% end %>
+        </div>
+
+        <div>
+          <%= f.label :description, t('skills.form.description_label'), class: "form-label" %>
+          <%= f.text_area :description, 
+                          rows: 4,
+                          placeholder: t('skills.form.description_placeholder'), 
+                          class: "form-textarea" %>
+          <p class="form-help"><%= t('skills.form.description_help') %></p>
+          <% if @skill.errors[:description].any? %>
+            <p class="form-error"><%= @skill.errors[:description].first %></p>
+          <% end %>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :version, t('skills.form.version'), class: "form-label" %>
+            <%= f.text_field :version, 
+                             placeholder: t('skills.form.version_placeholder'), 
+                             class: "form-input",
+                             required: true %>
+            <p class="form-help"><%= t('skills.form.version_help') %></p>
+            <% if @skill.errors[:version].any? %>
+              <p class="form-error"><%= @skill.errors[:version].first %></p>
+            <% end %>
+          </div>
+
+          <div>
+            <%= f.label :status, t('skills.form.status'), class: "form-label" %>
+            <%= f.select :status, 
+                         [[t('skills.form.status_options.draft'), 'draft'], [t('skills.form.status_options.published'), 'published']], 
+                         {},
+                         class: "form-select" %>
+            <p class="form-help"><%= t('skills.form.status_help_draft') %></p>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :source_data, t('skills.form.source_data'), class: "form-label" %>
+          <%= f.text_area :source_data, 
+                          rows: 12,
+                          placeholder: t('skills.form.source_data_placeholder'), 
+                          class: "form-textarea font-mono text-sm" %>
+          <p class="form-help"><%= t('skills.form.source_data_help') %></p>
+          <% if @skill.errors[:source_data].any? %>
+            <p class="form-error"><%= @skill.errors[:source_data].first %></p>
+          <% end %>
+        </div>
+
+        <div class="alert-info">
+          <%= lucide_icon "info", class: "w-5 h-5 inline-block mr-2" %>
+          <strong><%= t('skills.form.encryption_note') %></strong> <%= t('skills.form.encryption_note_message') %>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <%= f.submit t('skills.form.create_submit'), class: "btn-gradient" %>
+          <%= link_to t('skills.form.cancel'), skills_path, class: "btn-ghost" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

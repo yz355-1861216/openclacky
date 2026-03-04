@@ -1,0 +1,134 @@
+<% content_for :title, t('license_plans.index.title') %>
+
+<div class="container-wide section-spacing">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= t('license_plans.index.title') %></h1>
+      <p class="text-secondary"><%= t('license_plans.index.description') %></p>
+    </div>
+    <%= link_to new_license_plan_path, class: "btn-gradient" do %>
+      <%= lucide_icon "plus", class: "w-5 h-5 mr-2" %>
+      <%= t('license_plans.index.create') %>
+    <% end %>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="feature-icon">
+          <%= lucide_icon "file-text", class: "w-6 h-6" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1"><%= t('license_plans.index.total_plans') %></p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:total] %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="feature-icon">
+          <%= lucide_icon "calendar", class: "w-6 h-6" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1"><%= t('license_plans.index.annual_plans') %></p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:annual] %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <div class="flex items-center gap-4">
+        <div class="feature-icon">
+          <%= lucide_icon "clock", class: "w-6 h-6" %>
+        </div>
+        <div>
+          <p class="text-sm text-muted mb-1"><%= t('license_plans.index.trial_plans') %></p>
+          <p class="text-3xl font-heading font-bold text-primary"><%= @stats[:trial] %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- License Plans List -->
+  <% if @license_plans.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @license_plans.each do |plan| %>
+        <div class="card-hover p-6 flex flex-col">
+          <!-- Header -->
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex-1">
+              <h3 class="text-2xl font-heading font-bold text-primary mb-1">
+                <%= link_to plan.name, license_plan_path(plan), class: "hover:text-gradient transition-colors" %>
+              </h3>
+              <span class="badge-<%= plan.plan_type %>"><%= plan.plan_type.titleize %></span>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="mb-4">
+            <% if plan.price.present? && plan.price > 0 %>
+              <p class="text-4xl font-heading font-bold text-primary">
+                $<%= number_with_precision(plan.price, precision: 2) %>
+                <span class="text-sm text-muted font-normal"><%= t('license_plans.index.per_days', days: plan.validity_days) %></span>
+              </p>
+            <% else %>
+              <p class="text-4xl font-heading font-bold text-primary"><%= t('license_plans.index.free') %></p>
+            <% end %>
+          </div>
+
+          <!-- Details -->
+          <div class="space-y-2 mb-6 flex-1">
+            <div class="flex items-center gap-2 text-sm text-secondary">
+              <%= lucide_icon "users", class: "w-4 h-4" %>
+              <%= plan.seats %> <%= plan.seats == 1 ? t('license_plans.index.seat') : t('license_plans.index.seats') %>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-secondary">
+              <%= lucide_icon "calendar", class: "w-4 h-4" %>
+              <%= plan.validity_days %> <%= t('license_plans.index.days_validity') %>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-secondary">
+              <%= lucide_icon "layers", class: "w-4 h-4" %>
+              <%= plan.skill_ids.count %> <%= plan.skill_ids.count == 1 ? t('license_plans.index.skill') : t('license_plans.index.skills') %>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-secondary">
+              <%= lucide_icon "key", class: "w-4 h-4" %>
+              <%= plan.licenses.count %> <%= plan.licenses.count == 1 ? t('license_plans.index.license_generated') : t('license_plans.index.licenses_generated') %>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-2 pt-4 border-t border-border">
+            <%= link_to license_plan_path(plan), class: "btn-outline-sm flex-1" do %>
+              <%= lucide_icon "eye", class: "w-4 h-4 mr-1" %>
+              <%= t('license_plans.index.view') %>
+            <% end %>
+            <%= link_to edit_license_plan_path(plan), class: "btn-outline-sm flex-1" do %>
+              <%= lucide_icon "edit", class: "w-4 h-4 mr-1" %>
+              <%= t('license_plans.index.edit') %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <%= paginate @license_plans if @license_plans.respond_to?(:current_page) %>
+  <% else %>
+    <!-- Empty State -->
+    <div class="text-center py-16">
+      <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-primary/10 flex items-center justify-center">
+        <%= lucide_icon "file-text", class: "w-12 h-12 text-primary" %>
+      </div>
+      <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('license_plans.index.no_plans_title') %></h3>
+      <p class="text-secondary mb-6 max-w-md mx-auto">
+        <%= t('license_plans.index.no_plans_description') %>
+      </p>
+      <%= link_to new_license_plan_path, class: "btn-gradient" do %>
+        <%= lucide_icon "plus", class: "w-5 h-5 mr-2" %>
+        <%= t('license_plans.index.create_first') %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,43 @@
+<% content_for :title, "Generate License Keys" %>
+
+<div class="container-narrow section-spacing">
+  <div class="mb-8">
+    <%= link_to license_plan_path(@license_plan), class: "text-secondary hover:text-primary transition-colors inline-flex items-center gap-2 mb-4" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      Back to License Plan
+    <% end %>
+    <h1 class="text-4xl font-heading font-bold text-primary mb-2">Generate License Keys</h1>
+    <p class="text-secondary">For: <%= @license_plan.name %></p>
+  </div>
+
+  <div class="card p-8">
+    <%= form_with model: @license, url: licenses_path, class: "space-y-6" do |f| %>
+      <%= f.hidden_field :license_plan_id, value: @license_plan.id %>
+      
+      <div class="space-y-4">
+        <h2 class="text-xl font-heading font-bold text-primary mb-4">Generation Settings</h2>
+        
+        <div class="form-group">
+          <%= label_tag :count, "Number of Keys", class: "form-label required" %>
+          <%= number_field_tag 'license[count]', 1, class: "form-input", min: 1, max: 100, required: true %>
+          <p class="form-help">Generate 1-100 license keys at once</p>
+        </div>
+
+        <!-- Plan Summary -->
+        <div class="p-4 rounded-lg bg-surface-elevated space-y-2">
+          <p class="text-sm font-semibold text-primary mb-2">Plan Details:</p>
+          <div class="text-sm text-secondary space-y-1">
+            <p>• Device Seats: <%= @license_plan.seats %></p>
+            <p>• Validity: <%= @license_plan.validity_days %> days</p>
+            <p>• Included Skills: <%= @license_plan.skill_ids.count %></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-6 border-t border-border">
+        <%= f.submit "Generate Keys", class: "btn-gradient" %>
+        <%= link_to "Cancel", license_plan_path(@license_plan), class: "btn-outline" %>
+      </div>
+    <% end %>
+  </div>
+</div>

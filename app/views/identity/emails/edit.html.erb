@@ -1,0 +1,32 @@
+<div class="container-sm flex items-center justify-center flex-1 py-12">
+  <div class="card w-full">
+    <div class="card-body">
+      <h1 class="text-3xl font-bold text-center text-primary mb-8"><%= t('auth.email_verification.title') %></h1>
+
+      <% if @user.email && !@user.verified? %>
+        <div class="alert-info mb-6">
+          <p class="text-sm"><%= t('auth.email_verification.check_inbox', email: @user.email).html_safe %></p>
+        </div>
+
+        <%= button_to t('auth.email_verification.resend'), identity_email_verification_path, class: "btn-ghost w-full" %>
+      <% else %>
+        <%= form_with model: @user, url: identity_email_path, method: :patch, local: true, class: "space-y-6" do |form| %>
+          <div>
+            <%= form.label :email do %>
+              <%= t('auth.email_verification.new_email') %>
+            <% end %>
+            <%= form.email_field :email, required: true, autofocus: true, autocomplete: "email", placeholder: t('auth.email_verification.new_email_placeholder') %>
+          </div>
+
+          <div class="pt-2">
+            <%= form.submit t('auth.email_verification.save_changes'), class: "btn-primary w-full btn-lg" %>
+          </div>
+        <% end %>
+      <% end %>
+
+      <div class="text-center mt-8">
+        <%= link_to t('auth.email_verification.back_to_profile'), profile_path, class: "text-primary hover:text-primary-dark underline font-medium transition-colors" %>
+      </div>
+    </div>
+  </div>
+</div>

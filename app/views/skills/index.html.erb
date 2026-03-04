@@ -1,0 +1,145 @@
+<% content_for :title, t('skills.index.title') %>
+
+<div class="container-wide py-8">
+  <!-- Header Section -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+    <div>
+      <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= t('skills.index.title') %></h1>
+      <p class="text-secondary text-lg"><%= t('skills.index.description') %></p>
+    </div>
+    <%= link_to new_skill_path, class: "btn-gradient mt-4 md:mt-0" do %>
+      <%= lucide_icon "plus", class: "w-5 h-5 inline-block mr-2" %>
+      <%= t('skills.index.create_new') %>
+    <% end %>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="card-hover p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-muted text-sm font-medium"><%= t('skills.index.stats.total') %></p>
+          <p class="text-3xl font-heading font-bold text-primary mt-2"><%= @stats[:total] %></p>
+        </div>
+        <div class="feature-icon">
+          <%= lucide_icon "layers", class: "w-6 h-6" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-hover p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-muted text-sm font-medium"><%= t('skills.index.stats.draft') %></p>
+          <p class="text-3xl font-heading font-bold text-warning mt-2"><%= @stats[:draft] %></p>
+        </div>
+        <div class="w-12 h-12 rounded-lg bg-warning/10 flex items-center justify-center">
+          <%= lucide_icon "file-edit", class: "w-6 h-6 text-warning" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-hover p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-muted text-sm font-medium"><%= t('skills.index.stats.protected') %></p>
+          <p class="text-3xl font-heading font-bold text-info mt-2"><%= @stats[:protected] %></p>
+        </div>
+        <div class="w-12 h-12 rounded-lg bg-info/10 flex items-center justify-center">
+          <%= lucide_icon "shield-check", class: "w-6 h-6 text-info" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-hover p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-muted text-sm font-medium"><%= t('skills.index.stats.published') %></p>
+          <p class="text-3xl font-heading font-bold text-success mt-2"><%= @stats[:published] %></p>
+        </div>
+        <div class="w-12 h-12 rounded-lg bg-success/10 flex items-center justify-center">
+          <%= lucide_icon "check-circle", class: "w-6 h-6 text-success" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills List -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.index.all_skills') %></h2>
+    </div>
+    <div class="card-body p-0">
+      <% if @skills.any? %>
+        <div class="divide-y divide-border">
+          <% @skills.each do |skill| %>
+            <div class="p-6 hover:bg-surface-elevated transition-colors">
+              <div class="flex items-start justify-between">
+                <div class="flex-1">
+                  <div class="flex items-center gap-3 mb-2">
+                    <%= link_to skill_path(skill), class: "text-xl font-heading font-semibold text-primary hover:text-primary-dark transition-colors" do %>
+                      <%= skill.name %>
+                    <% end %>
+                    <% if skill.encrypted? %>
+                      <span class="badge-info flex items-center gap-1">
+                        <%= lucide_icon "lock", class: "w-3 h-3" %>
+                        <%= t('skills.list.encrypted') %>
+                      </span>
+                    <% end %>
+                    <% case skill.status %>
+                    <% when 'draft' %>
+                      <span class="badge-warning"><%= t('skills.form.status_options.draft') %></span>
+                    <% when 'protected' %>
+                      <span class="badge-info"><%= t('skills.form.status_options.protected') %></span>
+                    <% when 'published' %>
+                      <span class="badge-success"><%= t('skills.form.status_options.published') %></span>
+                    <% end %>
+                  </div>
+                  <p class="text-secondary text-sm mb-3">
+                    <%= skill.description.present? ? truncate(skill.description, length: 150) : t('skills.list.no_description') %>
+                  </p>
+                  <div class="flex items-center gap-4 text-xs text-muted">
+                    <span class="flex items-center gap-1">
+                      <%= lucide_icon "tag", class: "w-3 h-3" %>
+                      <%= t('skills.list.version_prefix') %> <%= skill.version %>
+                    </span>
+                    <span class="flex items-center gap-1">
+                      <%= lucide_icon "calendar", class: "w-3 h-3" %>
+                      <%= skill.created_at.strftime("%b %d, %Y") %>
+                    </span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 ml-4">
+                  <%= link_to skill_path(skill), class: "btn-ghost btn-sm" do %>
+                    <%= lucide_icon "eye", class: "w-4 h-4" %>
+                  <% end %>
+                  <%= link_to edit_skill_path(skill), class: "btn-ghost btn-sm" do %>
+                    <%= lucide_icon "edit", class: "w-4 h-4" %>
+                  <% end %>
+                  <%= button_to skill_path(skill), method: :delete, data: { turbo_confirm: t('skills.list.delete_confirm') }, class: "btn-ghost btn-sm text-danger" do %>
+                    <%= lucide_icon "trash-2", class: "w-4 h-4" %>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <div class="p-6 border-t border-border">
+          <%= paginate @skills %>
+        </div>
+      <% else %>
+        <div class="p-12 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-surface-elevated flex items-center justify-center">
+            <%= lucide_icon "package", class: "w-8 h-8 text-muted" %>
+          </div>
+          <h3 class="text-lg font-heading font-semibold text-primary mb-2"><%= t('skills.index.no_skills_title') %></h3>
+          <p class="text-secondary mb-6"><%= t('skills.index.no_skills_description') %></p>
+          <%= link_to new_skill_path, class: "btn-gradient" do %>
+            <%= lucide_icon "plus", class: "w-5 h-5 inline-block mr-2" %>
+            <%= t('skills.index.create_first') %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

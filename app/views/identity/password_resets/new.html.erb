@@ -1,0 +1,27 @@
+<div class="container-sm flex items-center justify-center flex-1 py-12">
+  <div class="card w-full">
+    <div class="card-body">
+      <h1 class="text-3xl font-bold text-center text-primary mb-8"><%= t('auth.password_reset.title') %></h1>
+
+      <%= form_with model: @user, url: identity_password_reset_path, local: true, class: "space-y-6" do |form| %>
+        <div>
+          <%= form.label :email do %>
+            <%= t('auth.password_reset.email') %>
+          <% end %>
+          <%= form.email_field :email, required: true, autofocus: true, autocomplete: "email", placeholder: t('auth.password_reset.email_placeholder') %>
+          <div class="form-help">
+            <%= t('auth.password_reset.email_help') %>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <%= form.submit t('auth.password_reset.submit'), class: "btn-primary w-full btn-lg" %>
+        </div>
+      <% end %>
+
+      <div class="text-center mt-8">
+        <%= link_to t('auth.password_reset.back_to_sign_in'), sign_in_path, class: "text-primary hover:text-primary-dark underline font-medium transition-colors" %>
+      </div>
+    </div>
+  </div>
+</div>

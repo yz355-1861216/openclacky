@@ -1,0 +1,737 @@
+en:
+  # === Common ===
+  common:
+    app_name: "OpenClacky"
+    language: "Language"
+    english: "English"
+    chinese: "中文"
+    save: "Save"
+    cancel: "Cancel"
+    delete: "Delete"
+    edit: "Edit"
+    back: "Back"
+    show: "Show"
+    create: "Create"
+    update: "Update"
+    confirm: "Confirm"
+    yes: "Yes"
+    no: "No"
+    loading: "Loading..."
+    actions: "Actions"
+    search: "Search"
+    filter: "Filter"
+    export: "Export"
+    import: "Import"
+    download: "Download"
+    upload: "Upload"
+    submit: "Submit"
+    close: "Close"
+
+  # === Navigation ===
+  nav:
+    home: "Home"
+    features: "Features"
+    for_creators: "For Creators"
+    download: "Download"
+    sign_in: "Sign In"
+    sign_up: "Sign Up"
+    get_started: "Get Started"
+    sign_out: "Sign Out"
+    profile: "Profile"
+    dashboard: "Dashboard"
+    my_skills: "My Skills"
+    my_distributions: "My Distributions"
+    my_licenses: "My Licenses"
+    my_license_plans: "My License Plans"
+
+  # === Footer ===
+  footer:
+    stay_updated: "Stay Updated"
+    newsletter_description: "Get the latest features and creator stories in your inbox"
+    email_placeholder: "your@email.com"
+    subscribe: "Subscribe"
+    product: "Product"
+    company: "Company"
+    about: "About"
+    blog: "Blog"
+    support: "Support"
+    contact: "Contact"
+    privacy: "Privacy Policy"
+    terms: "Terms of Service"
+    copyright: "© 2026 OpenClacky. All rights reserved"
+
+  # === Home Page ===
+  home:
+    meta_title: "AI Skills Marketplace for Everyone"
+    hero:
+      title_part1: "Turn Your AI Skills Into"
+      title_part2: "Profitable Products"
+      description: "Create, protect, and distribute AI skills to anyone. No coding required. OpenClacky empowers creators to build their AI skill marketplace with enterprise-grade encryption and licensing."
+      cta_primary: "Start Creating Free"
+      cta_secondary: "See How It Works"
+      no_credit_card: "No credit card required"
+      enterprise_encryption: "Enterprise encryption"
+    
+    features:
+      title: "Everything You Need to"
+      title_highlight: "Monetize AI Skills"
+      subtitle: "From creation to distribution, we handle the complexity so you can focus on innovation"
+      feature1:
+        title: "Create Skills Instantly"
+        description: "Build AI skills with an intuitive interface or through conversation. No coding knowledge required - just describe what you want."
+      feature2:
+        title: "Enterprise Encryption"
+        description: "Protect your intellectual property with military-grade encryption. Your prompts and configurations stay secure."
+      feature3:
+        title: "White-Label Packaging"
+        description: "Brand it as yours. Customize logos, names, and support contacts. Create your own AI product line."
+      feature4:
+        title: "License Management"
+        description: "Generate licenses, manage subscriptions, track activations. Full control over who uses your skills and how."
+      feature5:
+        title: "Auto-Updates"
+        description: "Push updates seamlessly to all users. Version control built-in. Keep your skills fresh and bug-free."
+      feature6:
+        title: "Cross-Platform"
+        description: "Distribute to Windows, macOS, and Linux. One skill, multiple platforms. Reach every user."
+    
+    how_it_works:
+      title_highlight: "Four Steps"
+      title_suffix: "to Launch"
+      subtitle: "From idea to income in minutes, not months"
+      step1:
+        title: "Create Skill"
+        description: "Build your AI skill with our intuitive creator interface or through conversation"
+      step2:
+        title: "Encrypt & Protect"
+        description: "One-click encryption secures your IP with enterprise-grade protection"
+      step3:
+        title: "Brand & Package"
+        description: "Customize with your branding and generate installation packages"
+      step4:
+        title: "Sell & Distribute"
+        description: "Generate licenses and distribute to customers worldwide"
+    
+    testimonials:
+      title: "Loved by"
+      title_highlight: "Creators Worldwide"
+      title_suffix: ""
+      subtitle: "See what our community is building with OpenClacky"
+      testimonial1:
+        quote: "OpenClacky transformed how I monetize my AI expertise. I went from consultant to product creator in days, not months."
+        name: "Michael Chen"
+        role: "AI Consultant"
+      testimonial2:
+        quote: "The encryption gives me confidence to sell my prompts. Clients get value while my IP stays protected. Win-win."
+        name: "Sarah Johnson"
+        role: "Prompt Engineer"
+      testimonial3:
+        quote: "White-labeling let me create my own AI product line. My clients think I built the entire platform from scratch!"
+        name: "David Rodriguez"
+        role: "Agency Owner"
+    
+    cta:
+      title: "Ready to Build Your"
+      title_highlight: "AI Empire?"
+      subtitle: "Join thousands of creators turning AI skills into profitable products"
+      button: "Start Creating for Free"
+      footer_note: "No credit card required • 5-minute setup • Cancel anytime"
+
+  # === Creator Page ===
+  creator:
+    meta_title: "For Creators"
+    hero:
+      title_part1: "Turn Your AI Expertise Into"
+      title_part2: "Passive Income"
+      description: "Package your AI skills, protect your IP, and sell to anyone. OpenClacky gives you the complete toolkit to become an AI product creator."
+      button: "Become a Creator"
+    
+    workflow:
+      title: "The Complete"
+      title_highlight: "Creator Workflow"
+      subtitle: "From idea to income in four simple steps - no technical knowledge required"
+      step1:
+        title: "Create Your Skill"
+        description: "Build AI skills through our intuitive web console or simply describe what you want. Import from existing prompts, local files, or start from scratch. No coding required."
+        feature1: "Conversational skill creation powered by AI"
+        feature2: "Import from files or paste existing prompts"
+        feature3: "Version control and history tracking built-in"
+      step2:
+        title: "Protect Your IP"
+        description: "One-click encryption secures your prompts and configurations with enterprise-grade protection. End users can run your skills but never see your secret sauce."
+        feature1: "Military-grade AES-256 encryption"
+        feature2: "Tamper-proof checksums and digital signatures"
+        feature3: "Runtime decryption - source never exposed"
+      step3:
+        title: "Brand & Package"
+        description: "Create white-labeled distributions with your branding. Customize logos, names, support contacts, and generate installation packages for all platforms."
+        feature1: "Full white-labeling - it's your product"
+        feature2: "Windows, macOS, Linux installers generated"
+        feature3: "Preload multiple skills in one package"
+      step4:
+        title: "Manage & Monetize"
+        description: "Generate license keys, manage subscriptions, track activations, and renew licenses. Full control over who uses your skills and how they pay."
+        feature1: "Unlimited license key generation"
+        feature2: "Annual, trial, or custom license terms"
+        feature3: "Device limits and activation tracking"
+    
+    use_cases:
+      title: "Perfect For"
+      title_highlight: "Every Creator"
+      subtitle: "Whether you're an individual or an organization, OpenClacky scales with you"
+      case1:
+        title: "Independent Consultants"
+        description: "Package your consulting expertise into reusable AI skills. Sell the same solution to multiple clients without repetitive work."
+        benefit: "Turn hours into products"
+      case2:
+        title: "Training Companies"
+        description: "Create AI skill bundles as course materials. Give students working tools, not just theory. White-label as your own product."
+        benefit: "Enhance learning outcomes"
+    
+    cta:
+      title: "Start Building Your"
+      title_highlight: "Creator Business"
+      subtitle: "Join the next generation of AI creators. No technical skills required."
+      button: "Become a Creator"
+      footer_note: "Free to start • No credit card needed • Launch in minutes"
+
+  # === Download Page ===
+  download:
+    meta_title: "Download"
+    hero:
+      title_part1: "Download"
+      title_part2: "OpenClacky"
+      description: "Get started with your AI skills. Available for Windows, macOS, and Linux."
+      version: "Current Version"
+      release_date: "Release Date"
+    
+    system_requirements:
+      title: "System Requirements"
+      windows:
+        title: "Windows"
+        requirement1: "Windows 10 or later"
+        requirement2: "4GB RAM (8GB recommended)"
+        requirement3: "500MB free disk space"
+      macos:
+        title: "macOS"
+        requirement1: "macOS 11 Big Sur or later"
+        requirement2: "4GB RAM (8GB recommended)"
+        requirement3: "500MB free disk space"
+      linux:
+        title: "Linux"
+        requirement1: "Ubuntu 20.04 or equivalent"
+        requirement2: "4GB RAM (8GB recommended)"
+        requirement3: "500MB free disk space"
+    
+    download_buttons:
+      windows: "Download for Windows"
+      macos: "Download for macOS"
+      linux: "Download for Linux"
+
+  # === Distributions ===
+  distributions:
+    index:
+      title: "Distributions"
+      description: "Package and brand your encrypted skills for distribution"
+      create: "Create Distribution"
+      total: "Total Distributions"
+      with_skills: "With Skills"
+      no_distributions_title: "No Distributions Yet"
+      no_distributions_description: "Create your first distribution package to bundle and brand your encrypted skills for distribution to customers."
+      create_first: "Create First Distribution"
+      package: "Package"
+      skills_count: "Skills"
+    new:
+      title: "Create Distribution"
+      description: "Package and brand your encrypted skills for distribution"
+      back: "Back to Distributions"
+    edit:
+      title: "Edit Distribution"
+      back: "Back to Distribution"
+    show:
+      back: "Back to Distributions"
+      edit: "Edit"
+      delete: "Delete"
+      delete_confirm: "Are you sure you want to delete this distribution?"
+      delete_confirm_undone: "Are you sure? This cannot be undone."
+      branding: "Branding Configuration"
+      included_skills: "Included Skills"
+      manage_skills: "Manage Skills"
+      no_skills: "No skills added yet"
+      add_skills: "Add Skills"
+      package_name: "Package Name"
+      logo: "Logo"
+      support_contact: "Support Contact"
+      update_source: "Update Source"
+      encrypted: "Encrypted"
+      version: "Version"
+      package_generation: "Package Generation"
+      generation_ready: "Ready to generate installation packages for Windows, macOS, and Linux."
+      generate_package: "Generate Package"
+      add_skill_warning: "Add at least one skill before generating package"
+      info_title: "Information"
+      created: "Created"
+      updated: "Last Updated"
+      actions: "Actions"
+      edit_distribution: "Edit Distribution"
+      delete_distribution: "Delete Distribution"
+    form:
+      basic_info: "Basic Information"
+      name: "Distribution Name"
+      name_placeholder: "e.g., My AI Skills Package"
+      name_help: "Internal name for this distribution package"
+      product_name: "Product Name"
+      product_name_placeholder: "e.g., Premium AI Assistant"
+      product_name_help: "Customer-facing product name shown in the client app"
+      package_name: "Package Name"
+      package_name_placeholder: "e.g., MyAIPackage"
+      package_name_help: "Technical package identifier (letters and numbers only, must start with letter)"
+      branding: "Branding"
+      logo_url: "Logo URL"
+      logo_url_placeholder: "https://example.com/logo.png"
+      logo_url_help: "URL to your product logo (PNG or SVG recommended)"
+      support_contact_label: "Support Contact"
+      support_contact_placeholder: "support@example.com"
+      support_contact_help: "Email or URL for customer support"
+      update_source_label: "Update Source"
+      update_source_placeholder: "https://api.example.com/updates"
+      update_source_help: "API endpoint for automatic updates (optional)"
+      included_skills: "Included Skills"
+      no_encrypted_skills: "No encrypted skills available"
+      no_encrypted_skills_message: "You need to create and encrypt skills before creating a distribution."
+      no_encrypted_skills_edit: "You need to create and encrypt skills before adding to distribution."
+      create_skill_link: "Create a skill"
+      create_submit: "Create Distribution"
+      update_submit: "Update Distribution"
+      cancel: "Cancel"
+    flash:
+      created: "Distribution created successfully."
+      updated: "Distribution updated successfully."
+      deleted: "Distribution deleted successfully."
+      package_generated: "Package generated successfully!"
+
+  # === License Plans ===
+  license_plans:
+    index:
+      title: "License Plans"
+      description: "Create pricing plans and generate license keys"
+      create: "Create License Plan"
+      total_plans: "Total Plans"
+      annual_plans: "Annual Plans"
+      trial_plans: "Trial Plans"
+      seats: "seats"
+      seat: "seat"
+      days_validity: "days validity"
+      skills: "skills"
+      skill: "skill"
+      licenses_generated: "licenses generated"
+      license_generated: "license generated"
+      view: "View"
+      edit: "Edit"
+      no_plans_title: "No License Plans Yet"
+      no_plans_description: "Create license plans to manage pricing and generate license keys for your customers."
+      create_first: "Create First License Plan"
+      free: "Free"
+      per_days: "/ {{days}} days"
+    new:
+      title: "Create License Plan"
+      description: "Define pricing and terms for your license keys"
+      back: "Back to License Plans"
+    edit:
+      title: "Edit License Plan"
+      back: "Back to License Plan"
+    show:
+      back: "Back to License Plans"
+      edit: "Edit"
+      delete: "Delete"
+      delete_confirm: "Delete this license plan? All licenses will be revoked."
+      plan_details: "Plan Details"
+      price: "Price"
+      free: "Free"
+      device_seats: "Device Seats"
+      validity_period: "Validity Period"
+      validity_days: "{{days}} days"
+      included_skills_count: "Included Skills"
+      license_keys: "Generated License Keys"
+      generate_keys: "Generate Keys"
+      no_licenses_title: "No license keys generated yet"
+      generate_first: "Generate First Key"
+      activated: "Activated"
+      devices: "devices"
+      included_skills: "Included Skills"
+      no_skills: "No skills included"
+      info_title: "Information"
+      total_licenses: "Total Licenses"
+      active_licenses: "Active Licenses"
+      created: "Created"
+      plan_type_suffix: "Plan"
+    form:
+      basic_info: "Basic Information"
+      plan_name: "Plan Name"
+      plan_name_placeholder: "e.g., Professional Annual License"
+      plan_type: "Plan Type"
+      plan_type_annual: "Annual License"
+      plan_type_trial: "Trial License"
+      pricing_terms: "Pricing & Terms"
+      price_usd: "Price (USD)"
+      price_placeholder: "0.00"
+      price_help: "Leave as 0 for free plans"
+      device_seats: "Device Seats"
+      device_seats_help: "Max devices per license"
+      validity_days: "Validity (Days)"
+      validity_days_help: "License duration"
+      included_skills: "Included Skills"
+      no_skills_available: "No encrypted skills available"
+      create_skills_first: "Create skills first"
+      create_submit: "Create License Plan"
+      update_submit: "Update License Plan"
+      cancel: "Cancel"
+    flash:
+      created: "License plan created successfully."
+      updated: "License plan updated successfully."
+      deleted: "License plan deleted successfully."
+
+  # === Skills ===
+  skills:
+    index:
+      title: "My Skills"
+      description: "Create, manage, and distribute your AI skills"
+      create_new: "Create New Skill"
+      all_skills: "All Skills"
+      no_skills_title: "No skills yet"
+      no_skills_description: "Create your first AI skill to get started"
+      create_first: "Create First Skill"
+      stats:
+        total: "Total Skills"
+        draft: "Draft"
+        protected: "Protected"
+        published: "Published"
+    show:
+      back: "Back to Skills"
+      edit: "Edit"
+      encrypt: "Encrypt Skill"
+      encrypt_protect: "Encrypt & Protect"
+      edit_skill: "Edit Skill"
+      delete_skill: "Delete Skill"
+      encrypted: "Encrypted"
+      version: "Version %{version}"
+      delete_confirm: "Are you sure you want to delete this skill? This action cannot be undone."
+      sections:
+        description: "Description"
+        configuration: "Configuration"
+        version_history: "Version History"
+        information: "Information"
+        actions: "Actions"
+      info:
+        created: "Created"
+        updated: "Last Updated"
+        versions: "Versions"
+      alerts:
+        encrypted_warning: "This skill is encrypted. Changes will not affect already distributed versions."
+        protected_content: "Protected Content"
+        configuration_encrypted: "This skill's configuration is encrypted and protected. End users cannot view the source."
+        not_protected: "Not Protected:"
+        not_protected_message: "This skill is not yet encrypted. Encrypt it before distribution to protect your IP."
+      version_info:
+        no_release_notes: "No release notes"
+        no_versions: "No versions published yet"
+        checksum: "Checksum"
+    new:
+      back: "Back to Skills"
+      title: "Create New Skill"
+      description: "Define your AI skill configuration and prompts"
+    edit:
+      back: "Back to Skill"
+      title: "Edit Skill"
+      description: "Update your skill configuration"
+    form:
+      name: "Skill Name"
+      name_placeholder: "e.g., Weekly Report Generator"
+      description_label: "Description"
+      description_placeholder: "Describe what this skill does and how it helps users..."
+      description_help: "A clear description helps users understand the value of your skill"
+      version: "Version"
+      version_placeholder: "1.0.0"
+      version_help: "Use semantic versioning (e.g., 1.0.0)"
+      status: "Status"
+      status_help_draft: "Draft skills are not visible to end users"
+      status_help: "Control visibility of this skill"
+      source_data: "Skill Configuration (JSON)"
+      source_data_placeholder: '{"prompt": "You are a helpful assistant...", "temperature": 0.7, "max_tokens": 2000}'
+      source_data_help: "JSON configuration for your skill including prompts, parameters, and metadata"
+      encryption_note: "Note:"
+      encryption_note_message: "After creating a draft skill, you can encrypt it to protect your intellectual property before distribution."
+      create_submit: "Create Skill"
+      update_submit: "Update Skill"
+      cancel: "Cancel"
+      status_options:
+        draft: "Draft"
+        protected: "Protected"
+        published: "Published"
+    list:
+      encrypted: "Encrypted"
+      no_description: "No description provided"
+      version_prefix: "Version"
+      view: "View"
+      edit: "Edit"
+      delete: "Delete"
+      delete_confirm: "Are you sure you want to delete this skill?"
+    flash:
+      created: "Skill created successfully."
+      updated: "Skill updated successfully."
+      deleted: "Skill deleted successfully."
+      encrypted: "Skill encrypted successfully!"
+      encrypt_failed: "Encryption failed: %{error}"
+      cannot_encrypt: "Skill cannot be encrypted (already encrypted or not in draft status)."
+
+  # === Authentication ===
+  auth:
+    or: "OR"
+    privacy_mode_warning: "Privacy mode detected. Login features may not work. Please open in a new window and try again."
+    
+    oauth:
+      google: "Continue with Google"
+      facebook: "Continue with Facebook"
+      twitter: "Continue with Twitter"
+      github: "Continue with GitHub"
+    
+    sign_in:
+      title: "Sign In"
+      email: "Email"
+      email_placeholder: "Enter your email"
+      password: "Password"
+      password_placeholder: "Enter your password"
+      remember_me: "Remember me"
+      submit: "Sign In"
+      forgot_password: "Forgot your password?"
+      no_account: "Don't have an account?"
+      sign_up_link: "Sign up"
+      success: "Signed in successfully"
+      failure: "Invalid email or password"
+    
+    sign_up:
+      title: "Sign Up"
+      name: "Name"
+      name_placeholder: "Enter your name"
+      email: "Email"
+      email_placeholder: "Enter your email"
+      password: "Password"
+      password_placeholder: "Enter your password"
+      password_confirmation: "Confirm Password"
+      password_confirmation_placeholder: "Re-enter your password"
+      password_hint: "%{count} characters minimum"
+      submit: "Sign Up"
+      have_account: "Already have an account?"
+      sign_in_link: "Sign in"
+      success: "Signed up successfully"
+      failure: "Sign up failed"
+    
+    sign_out:
+      success: "Signed out successfully"
+    
+    password_reset:
+      title: "Reset Password"
+      email: "Email Address"
+      email_placeholder: "Enter your email"
+      email_help: "We'll send you a link to reset your password"
+      submit: "Send password reset email"
+      success: "Password reset email sent"
+      new_password: "New Password"
+      new_password_placeholder: "Enter new password"
+      new_password_confirmation: "Confirm Password"
+      new_password_confirmation_placeholder: "Re-enter new password"
+      reset_button: "Save changes"
+      reset_success: "Password reset successfully"
+      back_to_sign_in: "Back to sign in"
+    
+    email_verification:
+      title: "Verify Email"
+      resend: "Re-send verification email"
+      success: "Verification email sent"
+      verified: "Email verified"
+      check_inbox: "We've sent a verification email to <strong>%{email}</strong>. Please check your inbox and click the verification link."
+      new_email: "New Email Address"
+      new_email_placeholder: "Enter new email address"
+      save_changes: "Save changes"
+      back_to_profile: "Back to profile"
+
+  # === Profile ===
+  profile:
+    title: "Profile"
+    edit_title: "Edit Profile"
+    name: "Name"
+    name_placeholder: "Enter your name"
+    email: "Email"
+    email_placeholder: "Enter your email"
+    email_verification_required: "Email verification required after changes"
+    current_password: "Current password"
+    new_password: "New password"
+    new_password_confirmation: "Confirm new password"
+    save_changes: "Save Changes"
+    cancel: "Cancel"
+    update_profile: "Update Profile"
+    change_password: "Change Password"
+    update_success: "Profile updated successfully"
+    password_update_success: "Password changed successfully"
+
+  # === Invitation ===
+  invitation:
+    title: "Send Invitation"
+    email: "Email Address"
+    email_placeholder: "Enter email address"
+    email_help: "An invitation will be sent to this email address"
+    submit: "Send an invitation"
+    back: "Back"
+    success: "Invitation sent"
+    failure: "Failed to send invitation"
+
+  # === Skills ===
+  skills:
+    title: "Skills"
+    new: "New Skill"
+    edit: "Edit Skill"
+    name: "Name"
+    description: "Description"
+    content: "Content"
+    version: "Version"
+    encrypted: "Encrypted"
+    not_encrypted: "Not Encrypted"
+    encrypt_button: "Encrypt"
+    encrypt_success: "Skill encrypted successfully"
+    create_success: "Skill created successfully"
+    update_success: "Skill updated successfully"
+    delete_success: "Skill deleted successfully"
+    delete_confirm: "Are you sure you want to delete this skill?"
+
+  # === Distributions ===
+  distributions:
+    title: "Distributions"
+    new: "New Distribution"
+    edit: "Edit Distribution"
+    name: "Name"
+    brand_name: "Brand Name"
+    brand_logo: "Brand Logo"
+    support_email: "Support Email"
+    support_url: "Support URL"
+    generate_package: "Generate Package"
+    package_success: "Package generated successfully"
+    create_success: "Distribution created successfully"
+    update_success: "Distribution updated successfully"
+    delete_success: "Distribution deleted successfully"
+
+  # === License Plans ===
+  license_plans:
+    title: "License Plans"
+    new: "New License Plan"
+    edit: "Edit License Plan"
+    name: "Name"
+    description: "Description"
+    price: "Price"
+    duration: "Duration (days)"
+    max_devices: "Max Devices"
+    trial: "Trial"
+    annual: "Annual"
+    custom: "Custom"
+    create_success: "License plan created successfully"
+    update_success: "License plan updated successfully"
+    delete_success: "License plan deleted successfully"
+
+  # === Licenses ===
+  licenses:
+    title: "Licenses"
+    new: "New License"
+    show: "License Details"
+    license_key: "License Key"
+    plan: "Plan"
+    status: "Status"
+    active: "Active"
+    expired: "Expired"
+    revoked: "Revoked"
+    expires_at: "Expires At"
+    activated_devices: "Activated Devices"
+    generate_key: "Generate Key"
+    create_success: "License created successfully"
+    revoke_success: "License revoked"
+
+  # === Admin ===
+  admin:
+    dashboard:
+      title: "Admin Dashboard"
+      total_users: "Total Users"
+      total_skills: "Total Skills"
+      total_licenses: "Total Licenses"
+      recent_activities: "Recent Activities"
+    
+    users:
+      title: "User Management"
+      email: "Email"
+      created_at: "Created At"
+      last_sign_in: "Last Sign In"
+    
+    administrators:
+      title: "Administrators"
+      email: "Email"
+      role: "Role"
+    
+    oplogs:
+      title: "Operation Logs"
+      operator: "Operator"
+      action: "Action"
+      resource: "Resource"
+      created_at: "Created At"
+    
+    sign_in:
+      title: "Admin Sign In"
+      email: "Email"
+      password: "Password"
+      submit: "Sign In"
+
+  # === Flash Messages ===
+  flash:
+    success: "Success"
+    error: "Error"
+    notice: "Notice"
+    alert: "Alert"
+
+  # === Errors ===
+  errors:
+    not_found: "Not Found"
+    unauthorized: "Unauthorized"
+    forbidden: "Forbidden"
+    internal_server_error: "Internal Server Error"
+    unprocessable_entity: "Unprocessable Entity"
+
+  # === Validations ===
+  activerecord:
+    errors:
+      messages:
+        blank: "can't be blank"
+        taken: "has already been taken"
+        too_short: "is too short (minimum is %{count} characters)"
+        too_long: "is too long (maximum is %{count} characters)"
+        invalid: "is invalid"
+        confirmation: "doesn't match confirmation"
+        not_a_number: "is not a number"
+        greater_than: "must be greater than %{count}"
+        less_than: "must be less than %{count}"
+        inclusion: "is not included in the list"
+        exclusion: "is reserved"
+    attributes:
+      user:
+        email: "Email"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+      skill:
+        name: "Name"
+        description: "Description"
+        content: "Content"
+      distribution:
+        name: "Name"
+        brand_name: "Brand name"
+      license_plan:
+        name: "Name"
+        price: "Price"
+        duration: "Duration"
+      license:
+        license_key: "License key"
+        plan_id: "Plan"

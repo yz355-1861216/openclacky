@@ -1,0 +1,138 @@
+<% content_for :title, @license_plan.name %>
+
+<div class="container-wide section-spacing">
+  <div class="mb-8">
+    <%= link_to license_plans_path, class: "text-secondary hover:text-primary transition-colors inline-flex items-center gap-2 mb-4" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('license_plans.show.back') %>
+    <% end %>
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= @license_plan.name %></h1>
+        <span class="badge-<%= @license_plan.plan_type %>"><%= @license_plan.plan_type.titleize %> <%= t('license_plans.show.plan_type_suffix') %></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <%= link_to edit_license_plan_path(@license_plan), class: "btn-outline" do %>
+          <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
+          <%= t('license_plans.show.edit') %>
+        <% end %>
+        <%= button_to license_plan_path(@license_plan), method: :delete, data: { turbo_confirm: t('license_plans.show.delete_confirm') }, class: "btn-danger" do %>
+          <%= lucide_icon "trash-2", class: "w-4 h-4 mr-2" %>
+          <%= t('license_plans.show.delete') %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 space-y-6">
+      <!-- Plan Details Card -->
+      <div class="card p-6">
+        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('license_plans.show.plan_details') %></h2>
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <p class="text-sm text-muted mb-1"><%= t('license_plans.show.price') %></p>
+            <% if @license_plan.price.present? && @license_plan.price > 0 %>
+              <p class="text-2xl font-heading font-bold text-primary">$<%= number_with_precision(@license_plan.price, precision: 2) %></p>
+            <% else %>
+              <p class="text-2xl font-heading font-bold text-primary"><%= t('license_plans.show.free') %></p>
+            <% end %>
+          </div>
+          <div>
+            <p class="text-sm text-muted mb-1"><%= t('license_plans.show.device_seats') %></p>
+            <p class="text-2xl font-heading font-bold text-primary"><%= @license_plan.seats %></p>
+          </div>
+          <div>
+            <p class="text-sm text-muted mb-1"><%= t('license_plans.show.validity_period') %></p>
+            <p class="text-2xl font-heading font-bold text-primary"><%= t('license_plans.show.validity_days', days: @license_plan.validity_days) %></p>
+          </div>
+          <div>
+            <p class="text-sm text-muted mb-1"><%= t('license_plans.show.included_skills_count') %></p>
+            <p class="text-2xl font-heading font-bold text-primary"><%= @license_plan.skill_ids.count %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- License Keys -->
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-heading font-bold text-primary"><%= t('license_plans.show.license_keys') %> (<%= @licenses.total_count %>)</h2>
+          <%= link_to new_license_path(license_plan_id: @license_plan.id), class: "btn-gradient btn-sm", data: { turbo_frame: "_top" } do %>
+            <%= lucide_icon "plus", class: "w-4 h-4 mr-1" %>
+            <%= t('license_plans.show.generate_keys') %>
+          <% end %>
+        </div>
+
+        <% if @licenses.any? %>
+          <div class="space-y-2">
+            <% @licenses.each do |license| %>
+              <div class="p-4 rounded-lg border border-border flex items-center justify-between gap-4">
+                <div class="flex-1">
+                  <div class="font-mono text-primary font-semibold mb-1"><%= license.key %></div>
+                  <div class="flex items-center gap-3 text-xs text-muted">
+                    <span class="badge-sm badge-<%= license.status %>"><%= license.status.titleize %></span>
+                    <% if license.activated_at %>
+                      <span><%= lucide_icon "calendar", class: "w-3 h-3 inline mr-1" %><%= t('license_plans.show.activated') %> <%= license.activated_at.strftime("%b %d, %Y") %></span>
+                    <% end %>
+                    <span><%= lucide_icon "monitor", class: "w-3 h-3 inline mr-1" %><%= license.activated_devices.count %>/<%= license.device_limit %> <%= t('license_plans.show.devices') %></span>
+                  </div>
+                </div>
+                <%= link_to license_path(license), class: "btn-outline-sm" do %>
+                  <%= lucide_icon "eye", class: "w-4 h-4" %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+          <%= paginate @licenses if @licenses.respond_to?(:current_page) %>
+        <% else %>
+          <div class="text-center py-8">
+            <%= lucide_icon "key", class: "w-12 h-12 text-muted mx-auto mb-3" %>
+            <p class="text-secondary mb-3"><%= t('license_plans.show.no_licenses_title') %></p>
+            <%= link_to new_license_path(license_plan_id: @license_plan.id), class: "btn-outline-sm", data: { turbo_frame: "_top" } do %>
+              <%= lucide_icon "plus", class: "w-4 h-4 mr-1" %>
+              <%= t('license_plans.show.generate_first') %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Included Skills -->
+      <div class="card p-6">
+        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('license_plans.show.included_skills') %> (<%= @license_plan.skills.count %>)</h3>
+        <% if @license_plan.skills.any? %>
+          <div class="space-y-2">
+            <% @license_plan.skills.each do |skill| %>
+              <div class="p-3 rounded-lg bg-surface-elevated">
+                <p class="font-heading font-semibold text-primary text-sm"><%= skill.name %></p>
+                <p class="text-xs text-muted">v<%= skill.version %></p>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-sm text-muted"><%= t('license_plans.show.no_skills') %></p>
+        <% end %>
+      </div>
+
+      <!-- Info Card -->
+      <div class="card p-6">
+        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('license_plans.show.info_title') %></h3>
+        <div class="space-y-3 text-sm">
+          <div>
+            <p class="text-muted mb-1"><%= t('license_plans.show.total_licenses') %></p>
+            <p class="text-primary font-semibold"><%= @license_plan.licenses.count %></p>
+          </div>
+          <div>
+            <p class="text-muted mb-1"><%= t('license_plans.show.active_licenses') %></p>
+            <p class="text-primary font-semibold"><%= @license_plan.licenses.where(status: 'active').count %></p>
+          </div>
+          <div>
+            <p class="text-muted mb-1"><%= t('license_plans.show.created') %></p>
+            <p class="text-primary"><%= @license_plan.created_at.strftime("%b %d, %Y") %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+# ActionCable configuration (disabled - no WebSocket functionality)
+# This file exists only to prevent Rails configuration errors
+development:
+  adapter: async
+
+test:
+  adapter: test
+
+production:
+  adapter: async

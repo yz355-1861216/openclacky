@@ -1,0 +1,31 @@
+<div class="container-sm flex items-center justify-center flex-1 py-12">
+  <div class="card w-full">
+    <div class="card-body">
+      <h1 class="text-3xl font-bold text-center text-primary mb-8"><%= t('auth.password_reset.title') %></h1>
+
+      <%= form_with model: @user, url: identity_password_reset_path(token: params[:token]), method: :patch, local: true, class: "space-y-6" do |form| %>
+        <div>
+          <%= form.label :password, required: true do %>
+            <%= t('auth.password_reset.new_password') %>
+          <% end %>
+          <%= form.password_field :password, required: true, autofocus: true, autocomplete: "new-password", placeholder: t('auth.password_reset.new_password_placeholder') %>
+        </div>
+
+        <div>
+          <%= form.label :password_confirmation, required: true do %>
+            <%= t('auth.password_reset.new_password_confirmation') %>
+          <% end %>
+          <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: t('auth.password_reset.new_password_confirmation_placeholder') %>
+        </div>
+
+        <div class="pt-2">
+          <%= form.submit t('auth.password_reset.reset_button'), class: "btn-primary w-full btn-lg" %>
+        </div>
+      <% end %>
+
+      <div class="text-center mt-8">
+        <%= link_to t('auth.password_reset.back_to_sign_in'), sign_in_path, class: "text-primary hover:text-primary-dark underline font-medium transition-colors" %>
+      </div>
+    </div>
+  </div>
+</div>

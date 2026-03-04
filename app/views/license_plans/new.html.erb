@@ -1,0 +1,82 @@
+<% content_for :title, t('license_plans.new.title') %>
+
+<div class="container-narrow section-spacing">
+  <div class="mb-8">
+    <%= link_to license_plans_path, class: "text-secondary hover:text-primary transition-colors inline-flex items-center gap-2 mb-4" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('license_plans.new.back') %>
+    <% end %>
+    <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= t('license_plans.new.title') %></h1>
+    <p class="text-secondary"><%= t('license_plans.new.description') %></p>
+  </div>
+
+  <div class="card p-8">
+    <%= form_with model: @license_plan, class: "space-y-6" do |f| %>
+      <div class="space-y-4">
+        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('license_plans.form.basic_info') %></h2>
+        
+        <div class="form-group">
+          <%= f.label :name, t('license_plans.form.plan_name'), class: "form-label required" %>
+          <%= f.text_field :name, class: "form-input", placeholder: t('license_plans.form.plan_name_placeholder'), required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :plan_type, t('license_plans.form.plan_type'), class: "form-label required" %>
+          <%= f.select :plan_type, [[t('license_plans.form.plan_type_annual'), 'annual'], [t('license_plans.form.plan_type_trial'), 'trial']], {}, class: "form-select", required: true %>
+        </div>
+      </div>
+
+      <div class="space-y-4 pt-6 border-t border-border">
+        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('license_plans.form.pricing_terms') %></h2>
+        
+        <div class="form-group">
+          <%= f.label :price, t('license_plans.form.price_usd'), class: "form-label" %>
+          <%= f.number_field :price, class: "form-input", step: "0.01", min: "0", placeholder: t('license_plans.form.price_placeholder') %>
+          <p class="form-help"><%= t('license_plans.form.price_help') %></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group">
+            <%= f.label :seats, t('license_plans.form.device_seats'), class: "form-label required" %>
+            <%= f.number_field :seats, class: "form-input", min: "1", value: 1, required: true %>
+            <p class="form-help"><%= t('license_plans.form.device_seats_help') %></p>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :validity_days, t('license_plans.form.validity_days'), class: "form-label required" %>
+            <%= f.number_field :validity_days, class: "form-input", min: "1", value: 365, required: true %>
+            <p class="form-help"><%= t('license_plans.form.validity_days_help') %></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4 pt-6 border-t border-border">
+        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('license_plans.form.included_skills') %></h2>
+        
+        <% if @available_skills.any? %>
+          <div class="space-y-2">
+            <% @available_skills.each do |skill| %>
+              <label class="flex items-start gap-3 p-4 rounded-lg border border-border hover:border-primary transition-colors cursor-pointer">
+                <%= check_box_tag 'license_plan[skill_ids][]', skill.id, false, class: "form-checkbox mt-1" %>
+                <div class="flex-1">
+                  <div class="font-heading font-semibold text-primary"><%= skill.name %></div>
+                  <div class="text-sm text-secondary"><%= skill.description %></div>
+                </div>
+              </label>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="alert-warning">
+            <%= lucide_icon "alert-triangle", class: "w-5 h-5 mr-2" %>
+            <%= t('license_plans.form.no_skills_available') %>. <%= link_to t('license_plans.form.create_skills_first'), new_skill_path, class: "text-primary hover:underline" %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="flex items-center gap-3 pt-6 border-t border-border">
+        <%= f.submit t('license_plans.form.create_submit'), class: "btn-gradient" %>
+        <%= link_to t('license_plans.form.cancel'), license_plans_path, class: "btn-outline" %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<% content_for :title, t('distributions.new.title') %>
+
+<div class="container-narrow section-spacing">
+  <div class="mb-8">
+    <%= link_to distributions_path, class: "text-secondary hover:text-primary transition-colors inline-flex items-center gap-2 mb-4" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('distributions.new.back') %>
+    <% end %>
+    <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= t('distributions.new.title') %></h1>
+    <p class="text-secondary"><%= t('distributions.new.description') %></p>
+  </div>
+
+  <div class="card p-8">
+    <%= form_with model: @distribution, class: "space-y-6" do |f| %>
+      <!-- Basic Info -->
+      <div class="space-y-4">
+        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('distributions.form.basic_info') %></h2>
+        
+        <div class="form-group">
+          <%= f.label :name, t('distributions.form.name'), class: "form-label required" %>
+          <%= f.text_field :name, class: "form-input", placeholder: t('distributions.form.name_placeholder'), required: true %>
+          <p class="form-help"><%= t('distributions.form.name_help') %></p>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :product_name, t('distributions.form.product_name'), class: "form-label required" %>
+          <%= f.text_field :product_name, class: "form-input", placeholder: t('distributions.form.product_name_placeholder'), required: true %>
+          <p class="form-help"><%= t('distributions.form.product_name_help') %></p>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :package_name, t('distributions.form.package_name'), class: "form-label required" %>
+          <%= f.text_field :package_name, class: "form-input", placeholder: t('distributions.form.package_name_placeholder'), required: true %>
+          <p class="form-help"><%= t('distributions.form.package_name_help') %></p>
+        </div>
+      </div>
+
+      <!-- Branding -->
+      <div class="space-y-4 pt-6 border-t border-border">
+        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('distributions.form.branding') %></h2>
+        
+        <div class="form-group">
+          <%= f.label :logo_url, t('distributions.form.logo_url'), class: "form-label" %>
+          <%= f.text_field :logo_url, class: "form-input", placeholder: t('distributions.form.logo_url_placeholder') %>
+          <p class="form-help"><%= t('distributions.form.logo_url_help') %></p>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :support_contact, t('distributions.form.support_contact_label'), class: "form-label" %>
+          <%= f.text_field :support_contact, class: "form-input", placeholder: t('distributions.form.support_contact_placeholder') %>
+          <p class="form-help"><%= t('distributions.form.support_contact_help') %></p>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :update_source, t('distributions.form.update_source_label'), class: "form-label" %>
+          <%= f.text_field :update_source, class: "form-input", placeholder: t('distributions.form.update_source_placeholder') %>
+          <p class="form-help"><%= t('distributions.form.update_source_help') %></p>
+        </div>
+      </div>
+
+      <!-- Skills Selection -->
+      <div class="space-y-4 pt-6 border-t border-border">
+        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('distributions.form.included_skills') %></h2>
+        
+        <% if @available_skills.any? %>
+          <div class="space-y-2">
+            <% @available_skills.each do |skill| %>
+              <label class="flex items-start gap-3 p-4 rounded-lg border border-border hover:border-primary transition-colors cursor-pointer">
+                <%= check_box_tag 'distribution[skill_ids][]', skill.id, false, class: "form-checkbox mt-1" %>
+                <div class="flex-1">
+                  <div class="font-heading font-semibold text-primary"><%= skill.name %></div>
+                  <div class="text-sm text-secondary"><%= skill.description %></div>
+                  <div class="flex items-center gap-2 mt-2 text-xs text-muted">
+                    <span class="badge-sm badge-success"><%= t('distributions.show.encrypted') %></span>
+                    <span><%= t('distributions.show.version') %> <%= skill.version %></span>
+                  </div>
+                </div>
+              </label>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="alert-warning">
+            <div class="flex items-start gap-3">
+              <%= lucide_icon "alert-triangle", class: "w-5 h-5 mt-0.5" %>
+              <div>
+                <p class="font-semibold mb-1"><%= t('distributions.form.no_encrypted_skills') %></p>
+                <p><%= t('distributions.form.no_encrypted_skills_message') %> <%= link_to t('distributions.form.create_skill_link'), new_skill_path, class: "text-primary hover:underline" %></p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3 pt-6 border-t border-border">
+        <%= f.submit t('distributions.form.create_submit'), class: "btn-gradient" %>
+        <%= link_to t('distributions.form.cancel'), distributions_path, class: "btn-outline" %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,226 @@
+<% content_for :title, t('creator.meta_title') %>
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-hero overflow-hidden section-spacing">
+  <div class="container-wide">
+    <div class="text-center max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-heading font-bold text-primary mb-6 leading-tight">
+        <%= t('creator.hero.title_part1') %> <span class="text-gradient"><%= t('creator.hero.title_part2') %></span>
+      </h1>
+      <p class="text-xl text-secondary mb-8 leading-relaxed">
+        <%= t('creator.hero.description') %>
+      </p>
+      <%= link_to sign_up_path, class: "btn-gradient text-lg px-8 py-4 inline-flex items-center" do %>
+        <%= lucide_icon "rocket", class: "w-5 h-5 mr-2" %>
+        <%= t('creator.hero.cta') %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<!-- 4-Step Flow Section -->
+<section class="section-spacing bg-surface">
+  <div class="container-wide">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
+        <%= t('creator.workflow.section_title_part1') %> <span class="text-gradient"><%= t('creator.workflow.section_title_part2') %></span>
+      </h2>
+      <p class="text-xl text-secondary">
+        <%= t('creator.workflow.section_description') %>
+      </p>
+    </div>
+
+    <div class="space-y-16">
+      <!-- Step 1: Create Skill -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-12 h-12 rounded-full bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center">1</span>
+            <h3 class="text-3xl font-heading font-bold text-primary"><%= t('creator.workflow.step1.title') %></h3>
+          </div>
+          <p class="text-lg text-secondary mb-6 leading-relaxed">
+            <%= t('creator.workflow.step1.description') %>
+          </p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "check-circle", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step1.feature1') %></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "check-circle", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step1.feature2') %></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "check-circle", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step1.feature3') %></span>
+            </li>
+          </ul>
+        </div>
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop" 
+               alt="<%= t('creator.workflow.step1.title') %>" 
+               class="rounded-2xl shadow-xl w-full">
+        </div>
+      </div>
+
+      <!-- Step 2: Encrypt -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1 relative">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&h=600&fit=crop" 
+               alt="<%= t('creator.workflow.step2.title') %>" 
+               class="rounded-2xl shadow-xl w-full">
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-12 h-12 rounded-full bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center">2</span>
+            <h3 class="text-3xl font-heading font-bold text-primary"><%= t('creator.workflow.step2.title') %></h3>
+          </div>
+          <p class="text-lg text-secondary mb-6 leading-relaxed">
+            <%= t('creator.workflow.step2.description') %>
+          </p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "shield-check", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step2.feature1') %></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "shield-check", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step2.feature2') %></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "shield-check", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step2.feature3') %></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 3: Package -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-12 h-12 rounded-full bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center">3</span>
+            <h3 class="text-3xl font-heading font-bold text-primary"><%= t('creator.workflow.step3.title') %></h3>
+          </div>
+          <p class="text-lg text-secondary mb-6 leading-relaxed">
+            <%= t('creator.workflow.step3.description') %>
+          </p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "package", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step3.feature1') %></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "package", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step3.feature2') %></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "package", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step3.feature3') %></span>
+            </li>
+          </ul>
+        </div>
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=600&fit=crop" 
+               alt="<%= t('creator.workflow.step3.title') %>" 
+               class="rounded-2xl shadow-xl w-full">
+        </div>
+      </div>
+
+      <!-- Step 4: Distribute -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1 relative">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&h=600&fit=crop" 
+               alt="<%= t('creator.workflow.step4.title') %>" 
+               class="rounded-2xl shadow-xl w-full">
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-12 h-12 rounded-full bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center">4</span>
+            <h3 class="text-3xl font-heading font-bold text-primary"><%= t('creator.workflow.step4.title') %></h3>
+          </div>
+          <p class="text-lg text-secondary mb-6 leading-relaxed">
+            <%= t('creator.workflow.step4.description') %>
+          </p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "key", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step4.feature1') %></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "key", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step4.feature2') %></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <%= lucide_icon "key", class: "w-5 h-5 text-success flex-shrink-0 mt-1" %>
+              <span class="text-secondary"><%= t('creator.workflow.step4.feature3') %></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Use Cases Section -->
+<section class="section-spacing bg-surface-elevated">
+  <div class="container-wide">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
+        <%= t('creator.use_cases.section_title_part1') %> <span class="text-gradient"><%= t('creator.use_cases.section_title_part2') %></span>
+      </h2>
+      <p class="text-xl text-secondary">
+        <%= t('creator.use_cases.section_description') %>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Use Case 1 -->
+      <div class="card-hover p-8">
+        <div class="w-16 h-16 mb-6 rounded-xl bg-gradient-primary flex items-center justify-center">
+          <%= lucide_icon "user", class: "w-8 h-8 text-surface" %>
+        </div>
+        <h3 class="text-2xl font-heading font-bold text-primary mb-4"><%= t('creator.use_cases.case1.title') %></h3>
+        <p class="text-secondary leading-relaxed mb-4">
+          <%= t('creator.use_cases.case1.description') %>
+        </p>
+        <p class="text-success font-medium">
+          <%= lucide_icon "trending-up", class: "w-4 h-4 inline-block mr-1" %>
+          <%= t('creator.use_cases.case1.benefit') %>
+        </p>
+      </div>
+
+      <!-- Use Case 2 -->
+      <div class="card-hover p-8">
+        <div class="w-16 h-16 mb-6 rounded-xl bg-gradient-primary flex items-center justify-center">
+          <%= lucide_icon "building", class: "w-8 h-8 text-surface" %>
+        </div>
+        <h3 class="text-2xl font-heading font-bold text-primary mb-4"><%= t('creator.use_cases.case2.title') %></h3>
+        <p class="text-secondary leading-relaxed mb-4">
+          <%= t('creator.use_cases.case2.description') %>
+        </p>
+        <p class="text-success font-medium">
+          <%= lucide_icon "graduation-cap", class: "w-4 h-4 inline-block mr-1" %>
+          <%= t('creator.use_cases.case2.benefit') %>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-spacing bg-gradient-hero">
+  <div class="container-narrow text-center">
+    <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
+      <%= t('creator.cta.title_part1') %> <span class="text-gradient"><%= t('creator.cta.title_part2') %></span>
+    </h2>
+    <p class="text-xl text-secondary mb-8">
+      <%= t('creator.cta.description') %>
+    </p>
+    <%= link_to sign_up_path, class: "btn-gradient text-lg px-8 py-4 inline-flex items-center" do %>
+      <%= lucide_icon "rocket", class: "w-5 h-5 mr-2" %>
+      <%= t('creator.cta.button') %>
+    <% end %>
+    <p class="text-sm text-muted mt-4"><%= t('creator.cta.features') %></p>
+  </div>
+</section>

@@ -1,0 +1,737 @@
+'zh-CN':
+  # === Common ===
+  common:
+    app_name: "OpenClacky"
+    language: "语言"
+    english: "English"
+    chinese: "中文"
+    save: "保存"
+    cancel: "取消"
+    delete: "删除"
+    edit: "编辑"
+    back: "返回"
+    show: "查看"
+    create: "创建"
+    update: "更新"
+    confirm: "确认"
+    yes: "是"
+    no: "否"
+    loading: "加载中..."
+    actions: "操作"
+    search: "搜索"
+    filter: "筛选"
+    export: "导出"
+    import: "导入"
+    download: "下载"
+    upload: "上传"
+    submit: "提交"
+    close: "关闭"
+
+  # === Navigation ===
+  nav:
+    home: "首页"
+    features: "功能特性"
+    for_creators: "创作者"
+    download: "下载"
+    sign_in: "登录"
+    sign_up: "注册"
+    get_started: "开始使用"
+    sign_out: "退出登录"
+    profile: "个人资料"
+    dashboard: "控制台"
+    my_skills: "我的技能"
+    my_distributions: "我的分发"
+    my_licenses: "我的许可证"
+    my_license_plans: "我的许可方案"
+
+  # === Footer ===
+  footer:
+    stay_updated: "保持更新"
+    newsletter_description: "通过邮件获取最新功能和创作者故事"
+    email_placeholder: "your@email.com"
+    subscribe: "订阅"
+    product: "产品"
+    company: "公司"
+    about: "关于"
+    blog: "博客"
+    support: "支持"
+    contact: "联系我们"
+    privacy: "隐私政策"
+    terms: "服务条款"
+    copyright: "© 2026 OpenClacky. 保留所有权利"
+
+  # === Home Page ===
+  home:
+    meta_title: "人人可用的AI技能市场"
+    hero:
+      title_part1: "将您的AI技能转化为"
+      title_part2: "盈利产品"
+      description: "创建、保护并分发AI技能给任何人。无需编程。OpenClacky赋能创作者通过企业级加密和许可构建AI技能市场。"
+      cta_primary: "免费开始创作"
+      cta_secondary: "查看工作原理"
+      no_credit_card: "无需信用卡"
+      enterprise_encryption: "企业级加密"
+    
+    features:
+      title: "一切您需要的"
+      title_highlight: "AI技能变现工具"
+      subtitle: "从创建到分发，我们处理复杂性，您专注创新"
+      feature1:
+        title: "即刻创建技能"
+        description: "通过直观界面或对话构建AI技能。无需编程知识——只需描述您想要的。"
+      feature2:
+        title: "企业级加密"
+        description: "用军事级加密保护您的知识产权。您的提示词和配置始终安全。"
+      feature3:
+        title: "白标打包"
+        description: "以您的品牌推出。自定义Logo、名称和支持联系方式。创建您自己的AI产品线。"
+      feature4:
+        title: "许可证管理"
+        description: "生成许可证、管理订阅、跟踪激活。完全控制谁使用您的技能以及如何使用。"
+      feature5:
+        title: "自动更新"
+        description: "无缝推送更新给所有用户。内置版本控制。保持您的技能新鲜无bug。"
+      feature6:
+        title: "跨平台"
+        description: "分发到Windows、macOS和Linux。一个技能，多个平台。触达每个用户。"
+    
+    how_it_works:
+      title_highlight: "四个步骤"
+      title_suffix: "即可上线"
+      subtitle: "从想法到收入，分钟而非月份"
+      step1:
+        title: "创建技能"
+        description: "通过我们直观的创作者界面或对话构建您的AI技能"
+      step2:
+        title: "加密保护"
+        description: "一键加密通过企业级保护确保您的IP安全"
+      step3:
+        title: "品牌打包"
+        description: "使用您的品牌自定义并生成所有平台的安装包"
+      step4:
+        title: "销售分发"
+        description: "生成许可证并分发给全球客户"
+    
+    testimonials:
+      title: "深受"
+      title_highlight: "全球创作者"
+      title_suffix: "喜爱"
+      subtitle: "看看我们的社区用OpenClacky构建了什么"
+      testimonial1:
+        quote: "OpenClacky改变了我变现AI专业知识的方式。我从顾问变成产品创作者只用了几天，而不是几个月。"
+        name: "Michael Chen"
+        role: "AI顾问"
+      testimonial2:
+        quote: "加密功能让我可以放心出售我的提示词。客户获得价值，而我的知识产权受到保护。这是双赢。"
+        name: "Sarah Johnson"
+        role: "提示工程师"
+      testimonial3:
+        quote: "白标功能让我创建了自己的AI产品线。我的客户认为我从头构建了整个平台！"
+        name: "David Rodriguez"
+        role: "机构所有者"
+    
+    cta:
+      title: "准备好构建您的"
+      title_highlight: "AI帝国？"
+      subtitle: "加入数千名将AI技能转化为盈利产品的创作者"
+      button: "免费开始创作"
+      footer_note: "无需信用卡 • 5分钟设置 • 随时取消"
+
+  # === Creator Page ===
+  creator:
+    meta_title: "创作者"
+    hero:
+      title_part1: "将您的AI专业知识转化为"
+      title_part2: "被动收入"
+      description: "打包您的AI技能，保护您的IP，并销售给任何人。OpenClacky为您提供成为AI产品创作者的完整工具包。"
+      button: "成为创作者"
+    
+    workflow:
+      title: "完整的"
+      title_highlight: "创作者工作流"
+      subtitle: "从想法到收入四个简单步骤——无需技术知识"
+      step1:
+        title: "创建您的技能"
+        description: "通过我们直观的Web控制台或简单描述您想要的来构建AI技能。从现有提示词、本地文件导入或从头开始。无需编程。"
+        feature1: "AI驱动的对话式技能创建"
+        feature2: "从文件导入或粘贴现有提示词"
+        feature3: "内置版本控制和历史跟踪"
+      step2:
+        title: "保护您的IP"
+        description: "一键加密通过企业级保护确保您的提示词和配置安全。最终用户可以运行您的技能但永远看不到您的秘密配方。"
+        feature1: "军事级AES-256加密"
+        feature2: "防篡改校验和和数字签名"
+        feature3: "运行时解密——源代码永不暴露"
+      step3:
+        title: "品牌打包"
+        description: "创建带有您品牌的白标分发。自定义Logo、名称、支持联系方式，并为所有平台生成安装包。"
+        feature1: "完全白标——这是您的产品"
+        feature2: "生成Windows、macOS、Linux安装程序"
+        feature3: "在一个包中预装多个技能"
+      step4:
+        title: "管理变现"
+        description: "生成许可密钥、管理订阅、跟踪激活和续订许可证。完全控制谁使用您的技能以及如何付费。"
+        feature1: "无限许可密钥生成"
+        feature2: "年度、试用或自定义许可条款"
+        feature3: "设备限制和激活跟踪"
+    
+    use_cases:
+      title: "完美适合"
+      title_highlight: "每个创作者"
+      subtitle: "无论您是个人还是组织，OpenClacky与您一起扩展"
+      case1:
+        title: "独立顾问"
+        description: "将您的咨询专业知识打包成可重用的AI技能。向多个客户销售相同的解决方案，无需重复工作。"
+        benefit: "将时间转化为产品"
+      case2:
+        title: "培训公司"
+        description: "创建AI技能包作为课程材料。为学生提供工作工具，而不仅仅是理论。白标为您自己的产品。"
+        benefit: "提升学习成果"
+    
+    cta:
+      title: "开始构建您的"
+      title_highlight: "创作者业务"
+      subtitle: "加入下一代AI创作者。无需技术技能。"
+      button: "成为创作者"
+      footer_note: "免费开始 • 无需信用卡 • 几分钟上线"
+
+  # === Download Page ===
+  download:
+    meta_title: "下载"
+    hero:
+      title_part1: "下载"
+      title_part2: "OpenClacky"
+      description: "开始使用您的AI技能。支持Windows、macOS和Linux。"
+      version: "当前版本"
+      release_date: "发布日期"
+    
+    system_requirements:
+      title: "系统要求"
+      windows:
+        title: "Windows"
+        requirement1: "Windows 10或更高版本"
+        requirement2: "4GB RAM（推荐8GB）"
+        requirement3: "500MB可用磁盘空间"
+      macos:
+        title: "macOS"
+        requirement1: "macOS 11 Big Sur或更高版本"
+        requirement2: "4GB RAM（推荐8GB）"
+        requirement3: "500MB可用磁盘空间"
+      linux:
+        title: "Linux"
+        requirement1: "Ubuntu 20.04或同等版本"
+        requirement2: "4GB RAM（推荐8GB）"
+        requirement3: "500MB可用磁盘空间"
+    
+    download_buttons:
+      windows: "下载Windows版"
+      macos: "下载macOS版"
+      linux: "下载Linux版"
+
+  # === Distributions ===
+  distributions:
+    index:
+      title: "分发管理"
+      description: "打包和品牌化您的加密技能以进行分发"
+      create: "创建分发"
+      total: "总分发数"
+      with_skills: "包含技能"
+      no_distributions_title: "还没有分发包"
+      no_distributions_description: "创建您的第一个分发包以打包和品牌化您的加密技能以分发给客户。"
+      create_first: "创建第一个分发"
+      package: "包名"
+      skills_count: "技能数"
+    new:
+      title: "创建分发"
+      description: "打包和品牌化您的加密技能以进行分发"
+      back: "返回分发列表"
+    edit:
+      title: "编辑分发"
+      back: "返回分发"
+    show:
+      back: "返回分发列表"
+      edit: "编辑"
+      delete: "删除"
+      delete_confirm: "确定要删除此分发吗？"
+      delete_confirm_undone: "确定吗？此操作无法撤销。"
+      branding: "品牌配置"
+      included_skills: "包含的技能"
+      manage_skills: "管理技能"
+      no_skills: "还没有添加技能"
+      add_skills: "添加技能"
+      package_name: "包名"
+      logo: "Logo"
+      support_contact: "支持联系方式"
+      update_source: "更新源"
+      encrypted: "已加密"
+      version: "版本"
+      package_generation: "包生成"
+      generation_ready: "准备好生成Windows、macOS和Linux的安装包。"
+      generate_package: "生成包"
+      add_skill_warning: "生成包前至少添加一个技能"
+      info_title: "信息"
+      created: "创建时间"
+      updated: "最后更新"
+      actions: "操作"
+      edit_distribution: "编辑分发"
+      delete_distribution: "删除分发"
+    form:
+      basic_info: "基本信息"
+      name: "分发名称"
+      name_placeholder: "例如：我的AI技能包"
+      name_help: "此分发包的内部名称"
+      product_name: "产品名称"
+      product_name_placeholder: "例如：高级AI助手"
+      product_name_help: "客户端应用中显示的面向客户的产品名称"
+      package_name: "包名"
+      package_name_placeholder: "例如：MyAIPackage"
+      package_name_help: "技术包标识符（仅字母和数字，必须以字母开头）"
+      branding: "品牌化"
+      logo_url: "Logo URL"
+      logo_url_placeholder: "https://example.com/logo.png"
+      logo_url_help: "产品Logo的URL（推荐PNG或SVG）"
+      support_contact_label: "支持联系方式"
+      support_contact_placeholder: "support@example.com"
+      support_contact_help: "客户支持的邮箱或URL"
+      update_source_label: "更新源"
+      update_source_placeholder: "https://api.example.com/updates"
+      update_source_help: "自动更新的API端点（可选）"
+      included_skills: "包含的技能"
+      no_encrypted_skills: "没有可用的加密技能"
+      no_encrypted_skills_message: "您需要在创建分发前创建并加密技能。"
+      no_encrypted_skills_edit: "您需要在添加到分发前创建并加密技能。"
+      create_skill_link: "创建技能"
+      create_submit: "创建分发"
+      update_submit: "更新分发"
+      cancel: "取消"
+    flash:
+      created: "分发创建成功。"
+      updated: "分发更新成功。"
+      deleted: "分发删除成功。"
+      package_generated: "包生成成功！"
+
+  # === License Plans ===
+  license_plans:
+    index:
+      title: "许可证计划"
+      description: "创建定价方案并生成许可证密钥"
+      create: "创建许可证计划"
+      total_plans: "总计划数"
+      annual_plans: "年度计划"
+      trial_plans: "试用计划"
+      seats: "设备座位"
+      seat: "设备座位"
+      days_validity: "天有效期"
+      skills: "技能"
+      skill: "技能"
+      licenses_generated: "许可证已生成"
+      license_generated: "许可证已生成"
+      view: "查看"
+      edit: "编辑"
+      no_plans_title: "还没有许可证计划"
+      no_plans_description: "创建许可证计划以管理定价并为客户生成许可证密钥。"
+      create_first: "创建第一个许可证计划"
+      free: "免费"
+      per_days: "/ {{days}} 天"
+    new:
+      title: "创建许可证计划"
+      description: "为许可证密钥定义定价和条款"
+      back: "返回许可证计划"
+    edit:
+      title: "编辑许可证计划"
+      back: "返回许可证计划"
+    show:
+      back: "返回许可证计划"
+      edit: "编辑"
+      delete: "删除"
+      delete_confirm: "删除此许可证计划？所有许可证将被撤销。"
+      plan_details: "计划详情"
+      price: "价格"
+      free: "免费"
+      device_seats: "设备座位"
+      validity_period: "有效期"
+      validity_days: "{{days}} 天"
+      included_skills_count: "包含的技能"
+      license_keys: "已生成的许可证密钥"
+      generate_keys: "生成密钥"
+      no_licenses_title: "还没有生成许可证密钥"
+      generate_first: "生成第一个密钥"
+      activated: "已激活"
+      devices: "设备"
+      included_skills: "包含的技能"
+      no_skills: "没有包含技能"
+      info_title: "信息"
+      total_licenses: "总许可证数"
+      active_licenses: "活跃许可证"
+      created: "创建时间"
+      plan_type_suffix: "计划"
+    form:
+      basic_info: "基本信息"
+      plan_name: "计划名称"
+      plan_name_placeholder: "例如：专业版年度许可证"
+      plan_type: "计划类型"
+      plan_type_annual: "年度许可证"
+      plan_type_trial: "试用许可证"
+      pricing_terms: "定价与条款"
+      price_usd: "价格（USD）"
+      price_placeholder: "0.00"
+      price_help: "免费计划设为 0"
+      device_seats: "设备座位"
+      device_seats_help: "每个许可证最大设备数"
+      validity_days: "有效期（天）"
+      validity_days_help: "许可证持续时间"
+      included_skills: "包含的技能"
+      no_skills_available: "没有可用的加密技能"
+      create_skills_first: "先创建技能"
+      create_submit: "创建许可证计划"
+      update_submit: "更新许可证计划"
+      cancel: "取消"
+    flash:
+      created: "许可证计划创建成功。"
+      updated: "许可证计划更新成功。"
+      deleted: "许可证计划删除成功。"
+
+  # === Skills ===
+  skills:
+    index:
+      title: "我的技能"
+      description: "创建、管理和分发您的AI技能"
+      create_new: "创建新技能"
+      all_skills: "所有技能"
+      no_skills_title: "还没有技能"
+      no_skills_description: "创建您的第一个AI技能开始使用"
+      create_first: "创建第一个技能"
+      stats:
+        total: "总技能数"
+        draft: "草稿"
+        protected: "已保护"
+        published: "已发布"
+    show:
+      back: "返回技能列表"
+      edit: "编辑"
+      encrypt: "加密技能"
+      encrypt_protect: "加密保护"
+      edit_skill: "编辑技能"
+      delete_skill: "删除技能"
+      encrypted: "已加密"
+      version: "版本 %{version}"
+      delete_confirm: "确定要删除此技能吗？此操作无法撤销。"
+      sections:
+        description: "描述"
+        configuration: "配置"
+        version_history: "版本历史"
+        information: "信息"
+        actions: "操作"
+      info:
+        created: "创建时间"
+        updated: "最后更新"
+        versions: "版本数"
+      alerts:
+        encrypted_warning: "此技能已加密。更改不会影响已分发的版本。"
+        protected_content: "受保护的内容"
+        configuration_encrypted: "此技能的配置已加密并受保护。最终用户无法查看源代码。"
+        not_protected: "未受保护："
+        not_protected_message: "此技能尚未加密。在分发前加密以保护您的知识产权。"
+      version_info:
+        no_release_notes: "无发布说明"
+        no_versions: "尚未发布版本"
+        checksum: "校验和"
+    new:
+      back: "返回技能列表"
+      title: "创建新技能"
+      description: "定义您的AI技能配置和提示词"
+    edit:
+      back: "返回技能"
+      title: "编辑技能"
+      description: "更新您的技能配置"
+    form:
+      name: "技能名称"
+      name_placeholder: "例如：周报生成器"
+      description_label: "描述"
+      description_placeholder: "描述此技能的功能以及如何帮助用户..."
+      description_help: "清晰的描述帮助用户理解技能的价值"
+      version: "版本"
+      version_placeholder: "1.0.0"
+      version_help: "使用语义化版本号（例如：1.0.0）"
+      status: "状态"
+      status_help_draft: "草稿技能对最终用户不可见"
+      status_help: "控制此技能的可见性"
+      source_data: "技能配置（JSON）"
+      source_data_placeholder: '{"prompt": "You are a helpful assistant...", "temperature": 0.7, "max_tokens": 2000}'
+      source_data_help: "技能的JSON配置，包括提示词、参数和元数据"
+      encryption_note: "注意："
+      encryption_note_message: "创建草稿技能后，您可以在分发前对其加密以保护您的知识产权。"
+      create_submit: "创建技能"
+      update_submit: "更新技能"
+      cancel: "取消"
+      status_options:
+        draft: "草稿"
+        protected: "已保护"
+        published: "已发布"
+    list:
+      encrypted: "已加密"
+      no_description: "未提供描述"
+      version_prefix: "版本"
+      view: "查看"
+      edit: "编辑"
+      delete: "删除"
+      delete_confirm: "确定要删除此技能吗？"
+    flash:
+      created: "技能创建成功。"
+      updated: "技能更新成功。"
+      deleted: "技能删除成功。"
+      encrypted: "技能加密成功！"
+      encrypt_failed: "加密失败：%{error}"
+      cannot_encrypt: "无法加密技能（已加密或不是草稿状态）。"
+
+  # === Authentication ===
+  auth:
+    or: "或"
+    privacy_mode_warning: "检测到隐私模式。登录功能可能无法正常工作。请在新窗口中打开并重试。"
+    
+    oauth:
+      google: "使用 Google 继续"
+      facebook: "使用 Facebook 继续"
+      twitter: "使用 Twitter 继续"
+      github: "使用 GitHub 继续"
+    
+    sign_in:
+      title: "登录"
+      email: "邮箱"
+      email_placeholder: "输入您的邮箱"
+      password: "密码"
+      password_placeholder: "输入您的密码"
+      remember_me: "记住我"
+      submit: "登录"
+      forgot_password: "忘记密码？"
+      no_account: "还没有账号？"
+      sign_up_link: "立即注册"
+      success: "登录成功"
+      failure: "邮箱或密码错误"
+    
+    sign_up:
+      title: "注册"
+      name: "姓名"
+      name_placeholder: "输入您的姓名"
+      email: "邮箱"
+      email_placeholder: "输入您的邮箱"
+      password: "密码"
+      password_placeholder: "输入您的密码"
+      password_confirmation: "确认密码"
+      password_confirmation_placeholder: "再次输入您的密码"
+      password_hint: "%{count} 个字符最小"
+      submit: "注册"
+      have_account: "已有账号？"
+      sign_in_link: "立即登录"
+      success: "注册成功"
+      failure: "注册失败"
+    
+    sign_out:
+      success: "退出登录成功"
+    
+    password_reset:
+      title: "重置密码"
+      email: "邮箱地址"
+      email_placeholder: "输入您的邮箱"
+      email_help: "我们将发送密码重置链接到您的邮箱"
+      submit: "发送密码重置邮件"
+      success: "密码重置邮件已发送"
+      new_password: "新密码"
+      new_password_placeholder: "输入新密码"
+      new_password_confirmation: "确认密码"
+      new_password_confirmation_placeholder: "再次输入新密码"
+      reset_button: "保存更改"
+      reset_success: "密码重置成功"
+      back_to_sign_in: "返回登录"
+    
+    email_verification:
+      title: "邮箱验证"
+      resend: "重新发送验证邮件"
+      success: "验证邮件已发送"
+      verified: "邮箱已验证"
+      check_inbox: "我们已发送验证邮件到 <strong>%{email}</strong>。请检查您的收件箱并点击验证链接。"
+      new_email: "新邮箱地址"
+      new_email_placeholder: "输入新邮箱地址"
+      save_changes: "保存更改"
+      back_to_profile: "返回个人资料"
+
+  # === Profile ===
+  profile:
+    title: "个人资料"
+    edit_title: "编辑个人资料"
+    name: "姓名"
+    name_placeholder: "输入您的姓名"
+    email: "邮箱"
+    email_placeholder: "输入您的邮箱"
+    email_verification_required: "更改后需要邮箱验证"
+    current_password: "当前密码"
+    new_password: "新密码"
+    new_password_confirmation: "确认新密码"
+    save_changes: "保存更改"
+    cancel: "取消"
+    update_profile: "更新资料"
+    change_password: "修改密码"
+    update_success: "个人资料更新成功"
+    password_update_success: "密码修改成功"
+
+  # === Invitation ===
+  invitation:
+    title: "发送邀请"
+    email: "邮箱地址"
+    email_placeholder: "输入邮箱地址"
+    email_help: "邀请将发送到此邮箱地址"
+    submit: "发送邀请"
+    back: "返回"
+    success: "邀请已发送"
+    failure: "发送邀请失败"
+
+  # === Skills ===
+  skills:
+    title: "技能"
+    new: "新建技能"
+    edit: "编辑技能"
+    name: "名称"
+    description: "描述"
+    content: "内容"
+    version: "版本"
+    encrypted: "已加密"
+    not_encrypted: "未加密"
+    encrypt_button: "加密"
+    encrypt_success: "技能加密成功"
+    create_success: "技能创建成功"
+    update_success: "技能更新成功"
+    delete_success: "技能删除成功"
+    delete_confirm: "确定要删除这个技能吗？"
+
+  # === Distributions ===
+  distributions:
+    title: "分发"
+    new: "新建分发"
+    edit: "编辑分发"
+    name: "名称"
+    brand_name: "品牌名称"
+    brand_logo: "品牌Logo"
+    support_email: "支持邮箱"
+    support_url: "支持URL"
+    generate_package: "生成安装包"
+    package_success: "安装包生成成功"
+    create_success: "分发创建成功"
+    update_success: "分发更新成功"
+    delete_success: "分发删除成功"
+
+  # === License Plans ===
+  license_plans:
+    title: "许可方案"
+    new: "新建许可方案"
+    edit: "编辑许可方案"
+    name: "名称"
+    description: "描述"
+    price: "价格"
+    duration: "有效期（天）"
+    max_devices: "最大设备数"
+    trial: "试用"
+    annual: "年度"
+    custom: "自定义"
+    create_success: "许可方案创建成功"
+    update_success: "许可方案更新成功"
+    delete_success: "许可方案删除成功"
+
+  # === Licenses ===
+  licenses:
+    title: "许可证"
+    new: "新建许可证"
+    show: "许可证详情"
+    license_key: "许可密钥"
+    plan: "方案"
+    status: "状态"
+    active: "活跃"
+    expired: "已过期"
+    revoked: "已吊销"
+    expires_at: "过期时间"
+    activated_devices: "已激活设备"
+    generate_key: "生成密钥"
+    create_success: "许可证创建成功"
+    revoke_success: "许可证已吊销"
+
+  # === Admin ===
+  admin:
+    dashboard:
+      title: "管理后台"
+      total_users: "总用户数"
+      total_skills: "总技能数"
+      total_licenses: "总许可证数"
+      recent_activities: "最近活动"
+    
+    users:
+      title: "用户管理"
+      email: "邮箱"
+      created_at: "创建时间"
+      last_sign_in: "最后登录"
+    
+    administrators:
+      title: "管理员"
+      email: "邮箱"
+      role: "角色"
+    
+    oplogs:
+      title: "操作日志"
+      operator: "操作者"
+      action: "操作"
+      resource: "资源"
+      created_at: "时间"
+    
+    sign_in:
+      title: "管理员登录"
+      email: "邮箱"
+      password: "密码"
+      submit: "登录"
+
+  # === Flash Messages ===
+  flash:
+    success: "操作成功"
+    error: "操作失败"
+    notice: "提示"
+    alert: "警告"
+
+  # === Errors ===
+  errors:
+    not_found: "未找到"
+    unauthorized: "未授权"
+    forbidden: "禁止访问"
+    internal_server_error: "服务器内部错误"
+    unprocessable_entity: "无法处理"
+
+  # === Validations ===
+  activerecord:
+    errors:
+      messages:
+        blank: "不能为空"
+        taken: "已被使用"
+        too_short: "太短（最少%{count}个字符）"
+        too_long: "太长（最多%{count}个字符）"
+        invalid: "格式不正确"
+        confirmation: "与确认不匹配"
+        not_a_number: "不是数字"
+        greater_than: "必须大于%{count}"
+        less_than: "必须小于%{count}"
+        inclusion: "不在列表中"
+        exclusion: "是保留字"
+    attributes:
+      user:
+        email: "邮箱"
+        password: "密码"
+        password_confirmation: "密码确认"
+      skill:
+        name: "名称"
+        description: "描述"
+        content: "内容"
+      distribution:
+        name: "名称"
+        brand_name: "品牌名称"
+      license_plan:
+        name: "名称"
+        price: "价格"
+        duration: "有效期"
+      license:
+        license_key: "许可密钥"
+        plan_id: "方案"

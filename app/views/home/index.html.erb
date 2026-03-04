@@ -1,0 +1,375 @@
+<% content_for :title, t('home.meta_title') %>
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-hero overflow-hidden">
+  <div class="container-wide section-spacing">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Hero Text -->
+      <div class="order-2 lg:order-1">
+        <h1 class="text-5xl md:text-6xl font-heading font-bold text-primary mb-6 leading-tight">
+          <%= t('home.hero.title_part1') %> 
+          <span class="text-gradient"><%= t('home.hero.title_part2') %></span>
+        </h1>
+        <p class="text-xl text-secondary mb-8 leading-relaxed">
+          <%= t('home.hero.description') %>
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 mb-8">
+          <%= link_to sign_up_path, class: "btn-gradient text-lg px-8 py-4" do %>
+            <%= lucide_icon "rocket", class: "w-5 h-5 mr-2" %>
+            <%= t('home.hero.cta_primary') %>
+          <% end %>
+          <%= link_to "#features", class: "btn-outline text-lg px-8 py-4" do %>
+            <%= lucide_icon "play-circle", class: "w-5 h-5 mr-2" %>
+            <%= t('home.hero.cta_secondary') %>
+          <% end %>
+        </div>
+        <div class="flex items-center gap-8 text-sm text-muted">
+          <div class="flex items-center gap-2">
+            <%= lucide_icon "check-circle", class: "w-5 h-5 text-success" %>
+            <span><%= t('home.hero.no_credit_card') %></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= lucide_icon "shield-check", class: "w-5 h-5 text-success" %>
+            <span><%= t('home.hero.enterprise_encryption') %></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="order-1 lg:order-2">
+        <div class="relative">
+          <div class="absolute inset-0 bg-gradient-primary opacity-20 blur-3xl rounded-full"></div>
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop" 
+               alt="<%= t('common.app_name') %> Dashboard" 
+               class="relative rounded-2xl shadow-2xl w-full">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="section-spacing bg-surface">
+  <div class="container-wide">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
+        <%= t('home.features.section_title_part1') %> <span class="text-gradient"><%= t('home.features.section_title_part2') %></span>
+      </h2>
+      <p class="text-xl text-secondary">
+        <%= t('home.features.section_description') %>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Feature 1 -->
+      <div class="card-hover p-8">
+        <div class="feature-icon mb-6">
+          <%= lucide_icon "zap", class: "w-6 h-6" %>
+        </div>
+        <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('home.features.feature1.title') %></h3>
+        <p class="text-secondary leading-relaxed">
+          <%= t('home.features.feature1.description') %>
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="card-hover p-8">
+        <div class="feature-icon mb-6">
+          <%= lucide_icon "lock", class: "w-6 h-6" %>
+        </div>
+        <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('home.features.feature2.title') %></h3>
+        <p class="text-secondary leading-relaxed">
+          <%= t('home.features.feature2.description') %>
+        </p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="card-hover p-8">
+        <div class="feature-icon mb-6">
+          <%= lucide_icon "package", class: "w-6 h-6" %>
+        </div>
+        <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('home.features.feature3.title') %></h3>
+        <p class="text-secondary leading-relaxed">
+          <%= t('home.features.feature3.description') %>
+        </p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="card-hover p-8">
+        <div class="feature-icon mb-6">
+          <%= lucide_icon "key", class: "w-6 h-6" %>
+        </div>
+        <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('home.features.feature4.title') %></h3>
+        <p class="text-secondary leading-relaxed">
+          <%= t('home.features.feature4.description') %>
+        </p>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="card-hover p-8">
+        <div class="feature-icon mb-6">
+          <%= lucide_icon "trending-up", class: "w-6 h-6" %>
+        </div>
+        <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('home.features.feature5.title') %></h3>
+        <p class="text-secondary leading-relaxed">
+          <%= t('home.features.feature5.description') %>
+        </p>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="card-hover p-8">
+        <div class="feature-icon mb-6">
+          <%= lucide_icon "download", class: "w-6 h-6" %>
+        </div>
+        <h3 class="text-2xl font-heading font-bold text-primary mb-3"><%= t('home.features.feature6.title') %></h3>
+        <p class="text-secondary leading-relaxed">
+          <%= t('home.features.feature6.description') %>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section-spacing bg-surface-elevated">
+  <div class="container-wide">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
+        <span class="text-gradient"><%= t('home.how_it_works.section_title_part1') %></span> <%= t('home.how_it_works.section_title_part2') %>
+      </h2>
+      <p class="text-xl text-secondary">
+        <%= t('home.how_it_works.section_description') %>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Step 1 -->
+      <div class="relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center shadow-primary">
+          1
+        </div>
+        <div class="card-hover p-8 pt-12 text-center">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-xl bg-primary/10 flex items-center justify-center">
+            <%= lucide_icon "edit", class: "w-8 h-8 text-primary" %>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-primary mb-3"><%= t('home.how_it_works.step1.title') %></h3>
+          <p class="text-secondary">
+            <%= t('home.how_it_works.step1.description') %>
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center shadow-primary">
+          2
+        </div>
+        <div class="card-hover p-8 pt-12 text-center">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-xl bg-primary/10 flex items-center justify-center">
+            <%= lucide_icon "shield", class: "w-8 h-8 text-primary" %>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-primary mb-3"><%= t('home.how_it_works.step2.title') %></h3>
+          <p class="text-secondary">
+            <%= t('home.how_it_works.step2.description') %>
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center shadow-primary">
+          3
+        </div>
+        <div class="card-hover p-8 pt-12 text-center">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-xl bg-primary/10 flex items-center justify-center">
+            <%= lucide_icon "package", class: "w-8 h-8 text-primary" %>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-primary mb-3"><%= t('home.how_it_works.step3.title') %></h3>
+          <p class="text-secondary">
+            <%= t('home.how_it_works.step3.description') %>
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gradient-primary text-surface font-heading font-bold text-xl flex items-center justify-center shadow-primary">
+          4
+        </div>
+        <div class="card-hover p-8 pt-12 text-center">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-xl bg-primary/10 flex items-center justify-center">
+            <%= lucide_icon "users", class: "w-8 h-8 text-primary" %>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-primary mb-3"><%= t('home.how_it_works.step4.title') %></h3>
+          <p class="text-secondary">
+            <%= t('home.how_it_works.step4.description') %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section-spacing bg-surface">
+  <div class="container-wide">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
+        <%= t('home.testimonials.section_title_part1') %> <span class="text-gradient"><%= t('home.testimonials.section_title_part2') %></span>
+      </h2>
+      <p class="text-xl text-secondary">
+        <%= t('home.testimonials.section_description') %>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Testimonial 1 -->
+      <div class="card-hover p-8">
+        <div class="mb-6">
+          <%= lucide_icon "quote", class: "w-10 h-10 text-primary/20" %>
+        </div>
+        <p class="text-secondary text-lg mb-6 leading-relaxed">
+          <%= t('home.testimonials.testimonial1.quote') %>
+        </p>
+        <div class="flex items-center gap-4">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop" 
+               alt="<%= t('home.testimonials.testimonial1.name') %>" 
+               class="w-12 h-12 rounded-full">
+          <div>
+            <p class="font-heading font-semibold text-primary"><%= t('home.testimonials.testimonial1.name') %></p>
+            <p class="text-sm text-muted"><%= t('home.testimonials.testimonial1.title') %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="card-hover p-8">
+        <div class="mb-6">
+          <%= lucide_icon "quote", class: "w-10 h-10 text-primary/20" %>
+        </div>
+        <p class="text-secondary text-lg mb-6 leading-relaxed">
+          <%= t('home.testimonials.testimonial2.quote') %>
+        </p>
+        <div class="flex items-center gap-4">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" 
+               alt="<%= t('home.testimonials.testimonial2.name') %>" 
+               class="w-12 h-12 rounded-full">
+          <div>
+            <p class="font-heading font-semibold text-primary"><%= t('home.testimonials.testimonial2.name') %></p>
+            <p class="text-sm text-muted"><%= t('home.testimonials.testimonial2.title') %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="card-hover p-8">
+        <div class="mb-6">
+          <%= lucide_icon "quote", class: "w-10 h-10 text-primary/20" %>
+        </div>
+        <p class="text-secondary text-lg mb-6 leading-relaxed">
+          <%= t('home.testimonials.testimonial3.quote') %>
+        </p>
+        <div class="flex items-center gap-4">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" 
+               alt="<%= t('home.testimonials.testimonial3.name') %>" 
+               class="w-12 h-12 rounded-full">
+          <div>
+            <p class="font-heading font-semibold text-primary"><%= t('home.testimonials.testimonial3.name') %></p>
+            <p class="text-sm text-muted"><%= t('home.testimonials.testimonial3.title') %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-spacing bg-gradient-hero">
+  <div class="container-narrow text-center">
+    <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-6">
+      <%= t('home.cta.title_part1') %> <span class="text-gradient"><%= t('home.cta.title_part2') %></span>
+    </h2>
+    <p class="text-xl text-secondary mb-8">
+      <%= t('home.cta.description') %>
+    </p>
+    <%= link_to sign_up_path, class: "btn-gradient text-lg px-8 py-4 inline-flex items-center" do %>
+      <%= lucide_icon "rocket", class: "w-5 h-5 mr-2" %>
+      <%= t('home.cta.button') %>
+    <% end %>
+    <p class="text-sm text-muted mt-4"><%= t('home.cta.features') %></p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-surface-elevated border-t border-border py-12">
+  <div class="container-wide">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <!-- Brand Column -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <%= lucide_icon "hexagon", class: "w-8 h-8 text-primary" %>
+          <span class="text-2xl font-heading font-bold text-primary"><%= t('common.app_name') %></span>
+        </div>
+        <p class="text-secondary mb-6 max-w-md">
+          <%= t('footer.brand_description') %>
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="https://twitter.com/openclacky" target="_blank" rel="noopener" class="w-10 h-10 rounded-lg bg-surface hover:bg-primary/10 flex items-center justify-center transition-colors">
+            <%= lucide_icon "twitter", class: "w-5 h-5 text-primary" %>
+          </a>
+          <a href="https://github.com/openclacky" target="_blank" rel="noopener" class="w-10 h-10 rounded-lg bg-surface hover:bg-primary/10 flex items-center justify-center transition-colors">
+            <%= lucide_icon "github", class: "w-5 h-5 text-primary" %>
+          </a>
+          <a href="https://linkedin.com/company/openclacky" target="_blank" rel="noopener" class="w-10 h-10 rounded-lg bg-surface hover:bg-primary/10 flex items-center justify-center transition-colors">
+            <%= lucide_icon "linkedin", class: "w-5 h-5 text-primary" %>
+          </a>
+        </div>
+      </div>
+
+      <!-- Product Column -->
+      <div>
+        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('footer.product_title') %></h3>
+        <ul class="space-y-3">
+          <li><%= link_to t('nav.features'), "#features", class: "text-secondary hover:text-primary transition-colors" %></li>
+          <li><%= link_to t('nav.for_creators'), creator_path, class: "text-secondary hover:text-primary transition-colors" %></li>
+          <li><%= link_to t('nav.download'), download_path, class: "text-secondary hover:text-primary transition-colors" %></li>
+          <li><%= link_to t('footer.pricing'), root_path(anchor: "pricing"), class: "text-secondary hover:text-primary transition-colors" %></li>
+        </ul>
+      </div>
+
+      <!-- Company Column -->
+      <div>
+        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('footer.company_title') %></h3>
+        <ul class="space-y-3">
+          <li><%= link_to t('footer.about'), root_path(anchor: "about"), class: "text-secondary hover:text-primary transition-colors" %></li>
+          <li><%= link_to t('footer.blog'), root_path(anchor: "blog"), class: "text-secondary hover:text-primary transition-colors" %></li>
+          <li><%= link_to t('footer.support'), root_path(anchor: "support"), class: "text-secondary hover:text-primary transition-colors" %></li>
+          <li><%= link_to t('footer.contact'), root_path(anchor: "contact"), class: "text-secondary hover:text-primary transition-colors" %></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="border-t border-border pt-8 mb-8">
+      <div class="max-w-md mx-auto text-center">
+        <h3 class="font-heading font-semibold text-primary mb-2"><%= t('footer.newsletter_title') %></h3>
+        <p class="text-secondary text-sm mb-4"><%= t('footer.newsletter_description') %></p>
+        <%= form_with url: root_path, method: :get, class: "flex gap-2" do |f| %>
+          <%= f.email_field :email, 
+                            placeholder: t('footer.email_placeholder'), 
+                            class: "form-input flex-1",
+                            required: true %>
+          <%= f.submit t('footer.subscribe'), class: "btn-gradient whitespace-nowrap" %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-border pt-8 text-center text-sm text-muted">
+      <p>&copy; 2026 <%= t('common.app_name') %>. <%= t('footer.all_rights_reserved') %> | 
+        <%= link_to t('footer.privacy_policy'), root_path(anchor: "privacy"), class: "hover:text-primary transition-colors" %> • 
+        <%= link_to t('footer.terms_of_service'), root_path(anchor: "terms"), class: "hover:text-primary transition-colors" %>
+      </p>
+    </div>
+  </div>
+</footer>
