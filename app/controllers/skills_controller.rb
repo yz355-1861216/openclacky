@@ -42,11 +42,8 @@ class SkillsController < ApplicationController
       @skill = service.call
 
       if @skill
-        session.delete(:skill_upload_cache)
         redirect_to skill_path(@skill), notice: t('skills.flash.created')
       else
-        # Cache file list for re-render
-        session[:skill_upload_cache] = extract_file_list_from_zip(uploaded_zip)
         flash.now[:alert] = service.errors.first
         @skill = current_user.skills.build(
           slug:        params[:skill][:slug],
@@ -98,10 +95,8 @@ class SkillsController < ApplicationController
       updated_skill = service.call
 
       if updated_skill
-        session.delete(:skill_upload_cache)
         redirect_to skill_path(@skill), notice: t('skills.flash.version_created')
       else
-        session[:skill_upload_cache] = extract_file_list_from_zip(uploaded_zip)
         flash.now[:alert] = service.errors.first
         render :edit, status: :unprocessable_entity
       end

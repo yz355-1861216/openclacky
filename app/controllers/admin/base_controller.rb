@@ -25,6 +25,8 @@ class Admin::BaseController < ActionController::Base
       redirect_to admin_login_path, alert: 'Password was changed, please log in again'
       return
     end
+
+    Current.administrator = current_admin
   end
 
   def current_admin

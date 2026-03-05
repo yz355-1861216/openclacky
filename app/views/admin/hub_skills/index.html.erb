@@ -1,76 +1,181 @@
-<div class="container mx-auto px-4 py-6">
-  <div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl font-semibold"><%= t('admin.hub_skills.index.title') %></h1>
-    <%= link_to new_admin_hub_skill_path, class: "btn-base btn-primary" do %>
+<div class="container-xl">
+  <!-- Page Title -->
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-50"><%= t('admin.hub_skills.index.title') %></h1>
+    <%= link_to new_admin_hub_skill_path, class: "btn-primary" do %>
       <%= lucide_icon "upload", class: "w-4 h-4 mr-2" %>
       <%= t('my.skills.index.upload') %>
     <% end %>
   </div>
 
-  <div class="flex gap-4 mb-4 flex-wrap">
-    <%= link_to admin_hub_skills_path, class: "btn-base #{params[:safety_status].blank? && params[:hub_status].blank? ? 'btn-primary' : 'btn-secondary'} btn-sm" do %>
+  <!-- Statistics Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+    <div class="card bg-gradient-to-br from-blue-500 to-blue-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('admin.hub_skills.stats.total') %></h3>
+          <%= lucide_icon "package", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:total] %></p>
+      </div>
+    </div>
+    <div class="card bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('admin.hub_skills.stats.public') %></h3>
+          <%= lucide_icon "globe", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:public] %></p>
+      </div>
+    </div>
+    <div class="card bg-gradient-to-br from-gray-500 to-gray-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('admin.hub_skills.stats.private') %></h3>
+          <%= lucide_icon "lock", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:private] %></p>
+      </div>
+    </div>
+    <div class="card bg-gradient-to-br from-orange-500 to-orange-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('admin.hub_skills.stats.quarantined') %></h3>
+          <%= lucide_icon "alert-triangle", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:quarantined] %></p>
+      </div>
+    </div>
+    <div class="card bg-gradient-to-br from-red-500 to-red-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('admin.hub_skills.stats.suspicious') %></h3>
+          <%= lucide_icon "shield-alert", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:suspicious] %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="flex gap-3 mb-6 flex-wrap">
+    <%= link_to admin_hub_skills_path, class: "btn-sm #{params[:safety_status].blank? && params[:hub_status].blank? ? 'btn-primary' : 'btn-outline'}" do %>
+      <%= lucide_icon "list", class: "w-4 h-4 mr-1" %>
       <%= t('common.filter') %> 全部
     <% end %>
-    <%= link_to admin_hub_skills_path(hub_status: 'quarantined'), class: "btn-base #{params[:hub_status] == 'quarantined' ? 'btn-primary' : 'btn-secondary'} btn-sm" do %>
+    <%= link_to admin_hub_skills_path(hub_status: 'quarantined'), class: "btn-sm #{params[:hub_status] == 'quarantined' ? 'btn-primary' : 'btn-outline'}" do %>
       <%= lucide_icon "alert-triangle", class: "w-4 h-4 mr-1" %>
       <%= t('admin.hub_skills.index.quarantine_queue') %>
     <% end %>
-    <%= link_to admin_hub_skills_path(safety_status: 'suspicious'), class: "btn-base #{params[:safety_status] == 'suspicious' ? 'btn-primary' : 'btn-secondary'} btn-sm" do %>
+    <%= link_to admin_hub_skills_path(safety_status: 'suspicious'), class: "btn-sm #{params[:safety_status] == 'suspicious' ? 'btn-primary' : 'btn-outline'}" do %>
       <%= lucide_icon "shield-alert", class: "w-4 h-4 mr-1" %>
-      <%= t('admin.hub_skills.safety_queue') %>
+      <%= t('admin.hub_skills.index.safety_queue') %>
     <% end %>
   </div>
 
-  <div class="card-base overflow-hidden">
-    <table class="table-base w-full">
-      <thead class="table-header">
-        <tr>
-          <th class="table-th"><%= t('hub_skills.index.columns.skill') %></th>
-          <th class="table-th">Owner</th>
-          <th class="table-th">Hub Status</th>
-          <th class="table-th"><%= t('hub_skills.index.columns.visibility') %></th>
-          <th class="table-th">Safety</th>
-          <th class="table-th"></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @skills.each do |skill| %>
-          <tr class="table-row <%= 'bg-[hsl(var(--destructive))]/5' if skill.hub_status == 'quarantined' %>">
-            <td class="table-td">
-              <div class="flex items-center gap-2">
-                <span><%= skill.emoji || '📦' %></span>
-                <span class="font-medium"><%= skill.slug || skill.name %></span>
-                <% skill.active_badges.each do |badge| %>
-                  <%= render 'shared/skill_badge', badge: badge %>
-                <% end %>
-              </div>
-            </td>
-            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
-              <%= skill.user.email %>
-            </td>
-            <td class="table-td">
-              <span class="badge-base badge-secondary text-xs"><%= skill.hub_status %></span>
-            </td>
-            <td class="table-td">
-              <span class="badge-base <%= skill.visibility == 'public' ? 'badge-success' : 'badge-secondary' %> text-xs">
-                <%= skill.visibility %>
-              </span>
-            </td>
-            <td class="table-td">
-              <%= render 'shared/safety_status', skill: skill %>
-            </td>
-            <td class="table-td">
-              <%= link_to admin_hub_skill_path(skill), class: "btn-base btn-secondary btn-sm" do %>
-                <%= lucide_icon "eye", class: "w-4 h-4" %>
-              <% end %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+  <!-- Filters -->
+  <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 mb-6">
+    <div class="card-body">
+      <%= form_with url: admin_hub_skills_path, method: :get, class: "grid grid-cols-1 md:grid-cols-[1fr_auto_auto_auto_auto] gap-4 items-end" do |f| %>
+        <div>
+          <%= f.text_field :q, value: params[:q], placeholder: "Search by slug or name...", class: "form-input" %>
+        </div>
+        <div>
+          <%= f.select :visibility,
+              [[t('admin.hub_skills.filters.all_visibility'), ''], ['Public', 'public'], ['Private', 'private']],
+              { selected: params[:visibility] },
+              class: "form-select w-full" %>
+        </div>
+        <div>
+          <%= f.select :hub_status,
+              [[t('admin.hub_skills.filters.all_hub_status'), ''], ['Active', 'active'], ['Hidden', 'hidden'], ['Quarantined', 'quarantined'], ['Removed', 'removed']],
+              { selected: params[:hub_status] },
+              class: "form-select w-full" %>
+        </div>
+        <div>
+          <%= f.select :safety_status,
+              [[t('admin.hub_skills.filters.all_safety_status'), ''], [t('hub_skills.safety.pending'), 'pending'], [t('hub_skills.safety.harmless'), 'harmless'], [t('hub_skills.safety.suspicious'), 'suspicious'], [t('hub_skills.safety.malicious'), 'malicious']],
+              { selected: params[:safety_status] },
+              class: "form-select w-full" %>
+        </div>
+        <%= f.submit t('common.filter'), class: "btn-primary" %>
+      <% end %>
+    </div>
   </div>
 
-  <div class="mt-4">
-    <%= paginate @skills %>
+  <!-- Skills Table -->
+  <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+    <div class="card-body p-0">
+      <% if @skills.any? %>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+            <thead class="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('hub_skills.index.columns.skill') %></th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Owner</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('admin.hub_skills.filters.visibility') %></th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Hub Status</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Safety</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Created</th>
+                <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('common.actions') %></th>
+              </tr>
+            </thead>
+            <tbody class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
+              <% @skills.each do |skill| %>
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 <%= 'bg-red-50 dark:bg-red-900/20' if skill.hub_status == 'quarantined' %>">
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xl"><%= skill.emoji || '📦' %></span>
+                      <div>
+                        <div class="font-medium text-gray-900 dark:text-gray-100"><%= skill.slug || skill.name %></div>
+                        <% if skill.active_badges.any? %>
+                          <div class="flex gap-1 mt-1">
+                            <% skill.active_badges.each do |badge| %>
+                              <%= render 'shared/skill_badge', badge: badge %>
+                            <% end %>
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="text-sm text-gray-900 dark:text-gray-100"><%= skill.user.email %></span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="badge-sm badge-<%= skill.visibility == 'public' ? 'success' : 'secondary' %>">
+                      <%= skill.visibility.titleize %>
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="badge-sm badge-<%= skill.hub_status == 'quarantined' ? 'warning' : 'secondary' %>">
+                      <%= skill.hub_status.titleize %>
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <%= render 'shared/safety_status', skill: skill %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    <%= skill.created_at.strftime("%Y-%m-%d") %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                    <%= link_to t('common.show'), admin_hub_skill_path(skill), class: "btn-sm btn-outline" %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="text-center py-12">
+          <p class="text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.index.empty') %></p>
+        </div>
+      <% end %>
+    </div>
   </div>
+
+  <% if @skills.respond_to?(:current_page) %>
+    <div class="flex justify-center mt-6">
+      <%= paginate @skills %>
+    </div>
+  <% end %>
 </div>

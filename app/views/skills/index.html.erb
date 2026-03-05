@@ -1,97 +1,187 @@
 <% content_for :title, t('skills.index.title') %>
 
-<div class="container-wide py-8">
-  <!-- Header Section -->
-  <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+<div class="container mx-auto px-4 py-8">
+  <div class="flex items-center justify-between mb-6">
     <div>
-      <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= t('skills.index.title') %></h1>
-      <p class="text-secondary text-lg"><%= t('skills.index.description') %></p>
+      <h1 class="text-2xl font-semibold text-[hsl(var(--foreground))]"><%= t('skills.index.title') %></h1>
+      <p class="text-sm text-[hsl(var(--muted-foreground))] mt-1"><%= t('skills.index.description') %></p>
     </div>
-    <%= link_to new_skill_path, class: "btn-gradient mt-4 md:mt-0" do %>
-      <%= lucide_icon "plus", class: "w-5 h-5 inline-block mr-2" %>
+    <%= link_to new_skill_path, class: "btn-base btn-primary" do %>
+      <%= lucide_icon "plus", class: "w-4 h-4 mr-2" %>
       <%= t('skills.index.create_new') %>
     <% end %>
   </div>
 
   <!-- Stats Cards -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-    <div class="card-hover p-6">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="card-base p-4">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-muted text-sm font-medium"><%= t('skills.index.stats.total') %></p>
-          <p class="text-3xl font-heading font-bold text-primary mt-2"><%= @stats[:total] %></p>
+          <p class="text-xs text-[hsl(var(--muted-foreground))] font-medium"><%= t('skills.index.stats.total') %></p>
+          <p class="text-2xl font-semibold text-[hsl(var(--foreground))] mt-1"><%= @stats[:total] %></p>
         </div>
-        <div class="feature-icon">
-          <%= lucide_icon "layers", class: "w-6 h-6" %>
+        <div class="w-9 h-9 rounded-lg bg-[hsl(var(--primary))]/10 flex items-center justify-center">
+          <%= lucide_icon "layers", class: "w-4 h-4 text-[hsl(var(--primary))]" %>
         </div>
       </div>
     </div>
-
-    <div class="card-hover p-6">
+    <div class="card-base p-4">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-muted text-sm font-medium"><%= t('skills.index.stats.draft') %></p>
-          <p class="text-3xl font-heading font-bold text-warning mt-2"><%= @stats[:draft] %></p>
+          <p class="text-xs text-[hsl(var(--muted-foreground))] font-medium"><%= t('skills.index.stats.draft') %></p>
+          <p class="text-2xl font-semibold text-[hsl(var(--foreground))] mt-1"><%= @stats[:draft] %></p>
         </div>
-        <div class="w-12 h-12 rounded-lg bg-warning/10 flex items-center justify-center">
-          <%= lucide_icon "file-edit", class: "w-6 h-6 text-warning" %>
+        <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center">
+          <%= lucide_icon "file-edit", class: "w-4 h-4 text-amber-500" %>
         </div>
       </div>
     </div>
-
-    <div class="card-hover p-6">
+    <div class="card-base p-4">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-muted text-sm font-medium"><%= t('skills.index.stats.protected') %></p>
-          <p class="text-3xl font-heading font-bold text-info mt-2"><%= @stats[:protected] %></p>
+          <p class="text-xs text-[hsl(var(--muted-foreground))] font-medium"><%= t('skills.index.stats.protected') %></p>
+          <p class="text-2xl font-semibold text-[hsl(var(--foreground))] mt-1"><%= @stats[:protected] %></p>
         </div>
-        <div class="w-12 h-12 rounded-lg bg-info/10 flex items-center justify-center">
-          <%= lucide_icon "shield-check", class: "w-6 h-6 text-info" %>
+        <div class="w-9 h-9 rounded-lg bg-blue-500/10 flex items-center justify-center">
+          <%= lucide_icon "shield-check", class: "w-4 h-4 text-blue-500" %>
         </div>
       </div>
     </div>
-
-    <div class="card-hover p-6">
+    <div class="card-base p-4">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-muted text-sm font-medium"><%= t('skills.index.stats.published') %></p>
-          <p class="text-3xl font-heading font-bold text-success mt-2"><%= @stats[:published] %></p>
+          <p class="text-xs text-[hsl(var(--muted-foreground))] font-medium"><%= t('skills.index.stats.published') %></p>
+          <p class="text-2xl font-semibold text-[hsl(var(--foreground))] mt-1"><%= @stats[:published] %></p>
         </div>
-        <div class="w-12 h-12 rounded-lg bg-success/10 flex items-center justify-center">
-          <%= lucide_icon "check-circle", class: "w-6 h-6 text-success" %>
+        <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center">
+          <%= lucide_icon "check-circle", class: "w-4 h-4 text-green-500" %>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Skills List -->
-  <div class="card">
-    <div class="card-header">
-      <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.index.all_skills') %></h2>
-    </div>
-    <div class="card-body p-0">
-      <% if @skills.any? %>
-        <div class="divide-y divide-border">
+  <% if @skills.any? %>
+    <div class="card-base overflow-hidden">
+      <table class="table-base w-full">
+        <thead class="table-header">
+          <tr>
+            <th class="table-th"><%= t('skills.index.col_skill') %></th>
+            <th class="table-th hidden sm:table-cell"><%= t('skills.index.col_status') %></th>
+            <th class="table-th hidden md:table-cell"><%= t('skills.index.col_version') %></th>
+            <th class="table-th hidden lg:table-cell"><%= t('skills.index.col_updated') %></th>
+            <th class="table-th"></th>
+          </tr>
+        </thead>
+        <tbody>
           <% @skills.each do |skill| %>
-            <%= render 'skill_row', skill: skill %>
+            <tr class="table-row">
+              <td class="table-td">
+                <div class="flex items-center gap-3">
+                  <span class="text-xl leading-none"><%= skill.emoji.presence || '📦' %></span>
+                  <div>
+                    <%= link_to skill.name, skill_path(skill), class: "font-medium text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] transition-colors" %>
+                    <% if skill.slug.present? %>
+                      <p class="text-xs text-[hsl(var(--muted-foreground))] font-mono"><%= skill.slug %></p>
+                    <% end %>
+                  </div>
+                </div>
+              </td>
+              <td class="table-td hidden sm:table-cell">
+                <div class="flex items-center gap-1 flex-wrap">
+                  <% case skill.status
+                     when 'draft' %>
+                    <span class="badge-base badge-warning text-xs"><%= t('skills.form.status_options.draft') %></span>
+                  <% when 'protected' %>
+                    <span class="badge-base badge-info text-xs"><%= t('skills.form.status_options.protected') %></span>
+                  <% when 'published' %>
+                    <span class="badge-base badge-success text-xs"><%= t('skills.form.status_options.published') %></span>
+                  <% end %>
+                  <% if skill.encrypted? %>
+                    <span class="badge-base badge-secondary text-xs">
+                      <%= lucide_icon "lock", class: "w-3 h-3 mr-0.5 inline" %>
+                      <%= t('skills.list.encrypted') %>
+                    </span>
+                  <% end %>
+                </div>
+              </td>
+              <td class="table-td hidden md:table-cell">
+                <% if skill.latest_version %>
+                  <span class="badge-base badge-secondary text-xs font-mono"><%= skill.latest_version.version %></span>
+                <% else %>
+                  <span class="text-xs text-[hsl(var(--muted-foreground))]">—</span>
+                <% end %>
+              </td>
+              <td class="table-td hidden lg:table-cell text-sm text-[hsl(var(--muted-foreground))]">
+                <%= time_ago_in_words(skill.updated_at) %>
+              </td>
+              <td class="table-td">
+                <div class="flex items-center gap-1">
+                  <%= link_to skill_path(skill), class: "btn-base btn-secondary btn-sm" do %>
+                    <%= lucide_icon "eye", class: "w-4 h-4" %>
+                  <% end %>
+                  <%= link_to edit_skill_path(skill), class: "btn-base btn-ghost btn-sm" do %>
+                    <%= lucide_icon "edit", class: "w-4 h-4" %>
+                  <% end %>
+
+                  <!-- Status dropdown -->
+                  <div data-controller="dropdown" class="relative">
+                    <button type="button"
+                            data-dropdown-target="trigger"
+                            data-action="click->dropdown#toggle"
+                            class="btn-base btn-ghost btn-sm"
+                            title="<%= t('skills.list.change_status') %>">
+                      <%= lucide_icon "toggle-left", class: "w-4 h-4" %>
+                    </button>
+                    <div data-dropdown-target="menu"
+                         class="hidden absolute right-0 z-20 mt-1 w-36 rounded-lg shadow-lg bg-[hsl(var(--background))] border border-[hsl(var(--border))] overflow-hidden">
+                      <% [['draft', 'file-edit'], ['protected', 'shield-check'], ['published', 'check-circle']].each do |status, icon| %>
+                        <%= button_to update_status_skill_path(skill),
+                                      method: :patch,
+                                      params: { status: status },
+                                      class: "w-full text-left px-3 py-2 text-sm flex items-center gap-2 hover:bg-[hsl(var(--accent))] transition-colors #{skill.status == status ? 'font-semibold bg-[hsl(var(--accent))]' : ''}",
+                                      data: { action: "click->dropdown#selectItem" } do %>
+                          <%= lucide_icon icon, class: "w-3.5 h-3.5 flex-shrink-0 text-[hsl(var(--muted-foreground))]" %>
+                          <span class="text-[hsl(var(--foreground))]"><%= t("skills.form.status_options.#{status}") %></span>
+                          <% if skill.status == status %>
+                            <%= lucide_icon "check", class: "w-3.5 h-3.5 ml-auto text-[hsl(var(--primary))]" %>
+                          <% end %>
+                        <% end %>
+                      <% end %>
+                    </div>
+                  </div>
+
+                  <% download_url = skill.latest_version&.zip_download_url %>
+                  <% if download_url %>
+                    <%= link_to download_url, class: "btn-base btn-ghost btn-sm" do %>
+                      <%= lucide_icon "download", class: "w-4 h-4" %>
+                    <% end %>
+                  <% end %>
+
+                  <%= button_to skill_path(skill), method: :delete,
+                      data: { turbo_confirm: t('skills.list.delete_confirm') },
+                      class: "btn-base btn-ghost btn-sm text-[hsl(var(--destructive))]" do %>
+                    <%= lucide_icon "trash-2", class: "w-4 h-4" %>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
           <% end %>
-        </div>
-        <div class="p-6 border-t border-border">
-          <%= paginate @skills %>
-        </div>
-      <% else %>
-        <div class="p-12 text-center">
-          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-surface-elevated flex items-center justify-center">
-            <%= lucide_icon "package", class: "w-8 h-8 text-muted" %>
-          </div>
-          <h3 class="text-lg font-heading font-semibold text-primary mb-2"><%= t('skills.index.no_skills_title') %></h3>
-          <p class="text-secondary mb-6"><%= t('skills.index.no_skills_description') %></p>
-          <%= link_to new_skill_path, class: "btn-gradient" do %>
-            <%= lucide_icon "plus", class: "w-5 h-5 inline-block mr-2" %>
-            <%= t('skills.index.create_first') %>
-          <% end %>
-        </div>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6">
+      <%= paginate @skills %>
+    </div>
+  <% else %>
+    <div class="text-center py-16 text-[hsl(var(--muted-foreground))]">
+      <%= lucide_icon "package", class: "w-12 h-12 mx-auto mb-4 opacity-50" %>
+      <p class="text-lg font-medium text-[hsl(var(--foreground))] mb-1"><%= t('skills.index.no_skills_title') %></p>
+      <p class="text-sm mb-6"><%= t('skills.index.no_skills_description') %></p>
+      <%= link_to new_skill_path, class: "btn-base btn-primary" do %>
+        <%= lucide_icon "plus", class: "w-4 h-4 mr-2" %>
+        <%= t('skills.index.create_first') %>
       <% end %>
     </div>
-  </div>
+  <% end %>
 </div>

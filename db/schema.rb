@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_03_04_105838) do
+ActiveRecord::Schema[7.2].define(version: 2026_03_05_060626) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -292,6 +292,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_03_04_105838) do
     t.integer "size"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "content"
     t.index ["skill_version_id", "path"], name: "index_skill_files_on_skill_version_id_and_path", unique: true
     t.index ["skill_version_id"], name: "index_skill_files_on_skill_version_id"
   end

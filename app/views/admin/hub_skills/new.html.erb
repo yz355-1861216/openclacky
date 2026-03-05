@@ -1,23 +1,45 @@
-<div class="container mx-auto px-4 py-6 max-w-2xl">
-  <h1 class="text-2xl font-semibold mb-6">Upload Public Skill</h1>
+<div class="container-xl">
+  <!-- Back Navigation -->
+  <div class="mb-6">
+    <%= link_to admin_hub_skills_path, class: "inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('admin.hub_skills.index.title') %>
+    <% end %>
+  </div>
+
+  <!-- Page Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-50"><%= t('admin.hub_skills.new.title') %></h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-2"><%= t('admin.hub_skills.new.description') %></p>
+  </div>
 
   <%= form_with url: admin_hub_skills_path, method: :post, multipart: true do |f| %>
-    <div class="card-base p-6 mb-4">
-      <div class="mb-4">
-        <label class="form-label">ZIP File</label>
-        <%= f.file_field :skill_zip, accept: '.zip', class: "form-input" %>
-      </div>
+    <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+      <div class="card-body space-y-6">
+        <!-- ZIP File Upload -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+            <%= t('admin.hub_skills.new.zip_file') %>
+          </label>
+          <%= f.file_field :skill_zip, accept: '.zip', class: "form-input", required: true %>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1"><%= t('admin.hub_skills.new.zip_help') %></p>
+        </div>
 
-      <div class="mb-4">
-        <label class="form-label">Visibility</label>
-        <%= f.select :visibility, [['Public', 'public'], ['Private', 'private']],
-            { selected: 'public' }, class: "form-select" %>
+        <!-- Visibility -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+            <%= t('admin.hub_skills.filters.visibility') %>
+          </label>
+          <%= f.select :visibility, [['Public', 'public'], ['Private', 'private']],
+              { selected: 'public' }, class: "form-select" %>
+        </div>
       </div>
     </div>
 
-    <div class="flex justify-end gap-3">
-      <%= link_to t('common.cancel'), admin_hub_skills_path, class: "btn-base btn-secondary" %>
-      <%= f.submit 'Upload Skill', class: "btn-base btn-primary" %>
+    <!-- Submit -->
+    <div class="mt-6 flex items-center justify-end gap-4">
+      <%= link_to t('common.cancel'), admin_hub_skills_path, class: "btn-outline" %>
+      <%= f.submit t('admin.hub_skills.new.submit'), class: "btn-primary" %>
     </div>
   <% end %>
 </div>

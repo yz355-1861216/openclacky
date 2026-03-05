@@ -1,108 +1,113 @@
 <% content_for :title, @skill.name %>
 
-<div class="container-content py-8">
-  <div class="mb-8">
-    <%= link_to skills_path, class: "inline-flex items-center text-secondary hover:text-primary transition-colors mb-4" do %>
-      <%= lucide_icon "arrow-left", class: "w-4 h-4 mr-2" %>
+<div class="container mx-auto px-4 py-8">
+  <!-- Breadcrumb -->
+  <div class="mb-5">
+    <%= link_to skills_path, class: "inline-flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
       <%= t('skills.show.back') %>
     <% end %>
-    
-    <div class="flex items-start justify-between">
-      <div class="flex-1">
-        <h1 class="text-4xl font-heading font-bold text-primary mb-3"><%= @skill.name %></h1>
-        <div class="flex items-center gap-3">
-          <% case @skill.status %>
-          <% when 'draft' %>
-            <span class="badge-warning"><%= t('skills.form.status_options.draft') %></span>
+  </div>
+
+  <!-- Title row -->
+  <div class="flex items-start justify-between gap-4 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[hsl(var(--primary))]/10 flex items-center justify-center flex-shrink-0 text-xl">
+        <%= @skill.emoji.presence || lucide_icon("cpu", class: "w-5 h-5 text-[hsl(var(--primary))]") %>
+      </div>
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-xl font-semibold text-[hsl(var(--foreground))]"><%= @skill.name %></h1>
+          <% case @skill.status
+             when 'draft' %>
+            <span class="badge-base badge-warning text-xs"><%= t('skills.form.status_options.draft') %></span>
           <% when 'protected' %>
-            <span class="badge-info"><%= t('skills.form.status_options.protected') %></span>
+            <span class="badge-base badge-info text-xs"><%= t('skills.form.status_options.protected') %></span>
           <% when 'published' %>
-            <span class="badge-success"><%= t('skills.form.status_options.published') %></span>
+            <span class="badge-base badge-success text-xs"><%= t('skills.form.status_options.published') %></span>
           <% end %>
           <% if @skill.encrypted? %>
-            <span class="badge-info flex items-center gap-1">
-              <%= lucide_icon "lock", class: "w-3 h-3" %>
+            <span class="badge-base badge-secondary text-xs">
+              <%= lucide_icon "lock", class: "w-3 h-3 mr-0.5 inline" %>
               <%= t('skills.show.encrypted') %>
             </span>
           <% end %>
-          <span class="text-muted text-sm"><%= t('skills.show.version', version: @skill.version) %></span>
         </div>
+        <p class="text-sm text-[hsl(var(--muted-foreground))] mt-0.5 font-mono"><%= @skill.slug %></p>
       </div>
-      <div class="flex items-center gap-2">
-        <% download_url = @skill.latest_version&.zip_download_url %>
-        <% if download_url %>
-          <%= link_to download_url, class: "btn-outline" do %>
-            <%= lucide_icon "download", class: "w-4 h-4 mr-2" %>
-            Download ZIP
-          <% end %>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <% download_url = @skill.latest_version&.zip_download_url %>
+      <% if download_url %>
+        <%= link_to download_url, class: "btn-base btn-secondary btn-sm" do %>
+          <%= lucide_icon "download", class: "w-4 h-4 mr-1" %>
+          ZIP
         <% end %>
-        <%= link_to edit_skill_path(@skill), class: "btn-outline" do %>
-          <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
-          <%= t('skills.show.edit') %>
+      <% end %>
+      <%= link_to edit_skill_path(@skill), class: "btn-base btn-secondary btn-sm" do %>
+        <%= lucide_icon "edit", class: "w-4 h-4 mr-1" %>
+        <%= t('skills.show.edit') %>
+      <% end %>
+      <% if @skill.can_encrypt? %>
+        <%= button_to encrypt_skill_path(@skill), method: :post, class: "btn-base btn-primary btn-sm" do %>
+          <%= lucide_icon "shield-check", class: "w-4 h-4 mr-1" %>
+          <%= t('skills.show.encrypt') %>
         <% end %>
-        <% if @skill.can_encrypt? %>
-          <%= button_to encrypt_skill_path(@skill), method: :post, class: "btn-primary" do %>
-            <%= lucide_icon "shield-check", class: "w-4 h-4 mr-2" %>
-            <%= t('skills.show.encrypt') %>
-          <% end %>
-        <% end %>
-      </div>
+      <% end %>
     </div>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <!-- Main Content -->
-    <div class="lg:col-span-2 space-y-6">
+    <div class="lg:col-span-2 space-y-5">
+
       <!-- Description -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.show.sections.description') %></h2>
+      <div class="card-base divide-y divide-[hsl(var(--border))]">
+        <div class="px-5 py-3">
+          <h2 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('skills.show.sections.description') %></h2>
         </div>
-        <div class="card-body">
+        <div class="px-5 py-4">
           <% if @skill.description.present? %>
-            <p class="text-secondary whitespace-pre-wrap"><%= @skill.description %></p>
+            <p class="text-sm text-[hsl(var(--muted-foreground))] whitespace-pre-wrap"><%= @skill.description %></p>
           <% else %>
-            <p class="text-muted italic"><%= t('skills.list.no_description') %></p>
+            <p class="text-sm text-[hsl(var(--muted-foreground))] italic"><%= t('skills.list.no_description') %></p>
           <% end %>
         </div>
       </div>
 
       <!-- Source Configuration -->
-      <div class="card">
-        <div class="card-header flex items-center justify-between">
-          <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.show.sections.configuration') %></h2>
+      <div class="card-base divide-y divide-[hsl(var(--border))]">
+        <div class="px-5 py-3 flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('skills.show.sections.configuration') %></h2>
           <% if @skill.encrypted? %>
-            <span class="badge-warning flex items-center gap-1">
-              <%= lucide_icon "eye-off", class: "w-3 h-3" %>
+            <span class="badge-base badge-warning text-xs">
+              <%= lucide_icon "eye-off", class: "w-3 h-3 mr-0.5 inline" %>
               <%= t('skills.show.alerts.protected_content') %>
             </span>
           <% end %>
         </div>
-        <div class="card-body">
+        <div class="px-5 py-4">
           <% if @skill.encrypted? %>
-            <div class="alert-info">
-              <%= lucide_icon "lock", class: "w-5 h-5 inline-block mr-2" %>
+            <div class="flex items-center gap-2 text-sm text-[hsl(var(--muted-foreground))]">
+              <%= lucide_icon "lock", class: "w-4 h-4 flex-shrink-0" %>
               <%= t('skills.show.alerts.configuration_encrypted') %>
             </div>
           <% else %>
-            <pre class="bg-surface-elevated p-4 rounded-lg overflow-x-auto font-mono text-sm text-secondary"><%= JSON.pretty_generate(@skill.source_data || {}) %></pre>
+            <pre class="bg-[hsl(var(--accent))] p-4 rounded-lg overflow-x-auto font-mono text-xs text-[hsl(var(--foreground))]"><%= JSON.pretty_generate(@skill.source_data || {}) %></pre>
           <% end %>
         </div>
       </div>
 
       <!-- File Tree -->
       <% if @skill.latest_version&.skill_files&.any? %>
-      <div class="card">
-        <div class="card-header flex items-center justify-between">
-          <h2 class="text-xl font-heading font-semibold text-primary">Files</h2>
-          <span class="text-sm text-[hsl(var(--muted-foreground))]">
-            <%= @skill.latest_version.skill_files.count %> files
-          </span>
-        </div>
-        <div class="card-body p-0">
-          <div class="font-mono text-sm divide-y divide-[hsl(var(--border))]">
+        <div class="card-base overflow-hidden">
+          <div class="px-5 py-3 border-b border-[hsl(var(--border))] flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('skills.show.sections.files') %></h2>
+            <span class="text-xs text-[hsl(var(--muted-foreground))]"><%= @skill.latest_version.skill_files.count %> <%= t('skills.show.files_count') %></span>
+          </div>
+          <div class="font-mono text-xs divide-y divide-[hsl(var(--border))]">
             <% @skill.latest_version.skill_files.order(:path).each do |sf| %>
-              <div class="flex items-center justify-between px-4 py-2 hover:bg-[hsl(var(--accent))] transition-colors">
+              <div class="flex items-center justify-between px-5 py-2 hover:bg-[hsl(var(--accent))] transition-colors">
                 <div class="flex items-center gap-2 min-w-0">
                   <% icon = case File.extname(sf.path)
                     when '.md' then 'file-text'
@@ -111,130 +116,140 @@
                     when '.py' then 'file-code'
                     else 'file'
                     end %>
-                  <%= lucide_icon icon, class: "w-4 h-4 flex-shrink-0 text-[hsl(var(--muted-foreground))]" %>
+                  <%= lucide_icon icon, class: "w-3.5 h-3.5 flex-shrink-0 text-[hsl(var(--muted-foreground))]" %>
                   <span class="truncate text-[hsl(var(--foreground))]"><%= sf.path %></span>
                 </div>
-                <span class="flex-shrink-0 text-xs text-[hsl(var(--muted-foreground))] ml-4">
-                  <%= number_to_human_size(sf.size) %>
-                </span>
+                <span class="flex-shrink-0 text-[hsl(var(--muted-foreground))] ml-4"><%= number_to_human_size(sf.size) %></span>
               </div>
             <% end %>
           </div>
         </div>
-      </div>
       <% end %>
 
-      <div class="card">
-        <div class="card-header">
-          <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.show.sections.version_history') %></h2>
+      <!-- Version History -->
+      <div class="card-base overflow-hidden">
+        <div class="px-5 py-3 border-b border-[hsl(var(--border))]">
+          <h2 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('skills.show.sections.version_history') %></h2>
         </div>
-        <div class="card-body">
-          <% if @skill.skill_versions.any? %>
-            <div class="space-y-4">
-              <% @skill.skill_versions.order(published_at: :desc).each do |version| %>
-                <div class="flex items-start gap-4 pb-4 border-b border-border last:border-0 last:pb-0">
-                  <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <%= lucide_icon "package", class: "w-5 h-5 text-primary" %>
-                  </div>
-                  <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-2 mb-1 flex-wrap">
-                      <span class="font-heading font-semibold text-primary"><%= t('skills.show.version', version: version.version) %></span>
-                      <% if version == @skill.latest_version %>
-                        <span class="badge-success text-xs">Latest</span>
-                      <% end %>
-                      <span class="text-xs text-muted"><%= version.published_at&.strftime("%Y-%m-%d %H:%M") || "Draft" %></span>
-                    </div>
-                    <% if version.release_notes.present? %>
-                      <p class="text-sm text-secondary whitespace-pre-wrap"><%= version.release_notes %></p>
-                    <% else %>
-                      <p class="text-sm text-muted italic"><%= t('skills.show.version_info.no_release_notes') %></p>
+        <% if @skill.skill_versions.any? %>
+          <div class="divide-y divide-[hsl(var(--border))]">
+            <% @skill.skill_versions.order(published_at: :desc).each do |version| %>
+              <div class="px-5 py-4 flex items-start gap-4">
+                <div class="w-8 h-8 rounded-lg bg-[hsl(var(--primary))]/10 flex items-center justify-center flex-shrink-0">
+                  <%= lucide_icon "package", class: "w-4 h-4 text-[hsl(var(--primary))]" %>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-1 flex-wrap">
+                    <span class="font-semibold text-sm text-[hsl(var(--foreground))]"><%= t('skills.show.version', version: version.version) %></span>
+                    <% if version == @skill.latest_version %>
+                      <span class="badge-base badge-success text-xs">Latest</span>
                     <% end %>
-                    <div class="flex items-center gap-4 mt-2 text-xs text-muted">
-                      <span><%= lucide_icon "file", class: "w-3 h-3 inline-block mr-1" %><%= version.file_count || version.skill_files.count %> files</span>
-                      <span><%= lucide_icon "hash", class: "w-3 h-3 inline-block mr-1" %><%= version.checksum&.first(8) %>...</span>
-                      <% if version.zip_archive.attached? %>
-                        <%= link_to version.zip_download_url, class: "text-[hsl(var(--primary))] hover:underline inline-flex items-center gap-1" do %>
-                          <%= lucide_icon "download", class: "w-3 h-3" %>
-                          Download
-                        <% end %>
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]"><%= version.published_at&.strftime("%Y-%m-%d %H:%M") || "Draft" %></span>
+                  </div>
+                  <% if version.release_notes.present? %>
+                    <p class="text-sm text-[hsl(var(--muted-foreground))] whitespace-pre-wrap"><%= version.release_notes %></p>
+                  <% else %>
+                    <p class="text-sm text-[hsl(var(--muted-foreground))] italic"><%= t('skills.show.version_info.no_release_notes') %></p>
+                  <% end %>
+                  <div class="flex items-center gap-4 mt-2 text-xs text-[hsl(var(--muted-foreground))]">
+                    <span><%= lucide_icon "file", class: "w-3 h-3 inline-block mr-1" %><%= version.file_count || version.skill_files.count %> files</span>
+                    <span><%= lucide_icon "hash", class: "w-3 h-3 inline-block mr-1" %><%= version.checksum&.first(8) %>...</span>
+                    <% if version.zip_archive.attached? %>
+                      <%= link_to version.zip_download_url, class: "text-[hsl(var(--primary))] hover:underline inline-flex items-center gap-1" do %>
+                        <%= lucide_icon "download", class: "w-3 h-3" %>
+                        Download
                       <% end %>
-                    </div>
+                    <% end %>
                   </div>
                 </div>
-              <% end %>
-            </div>
-          <% else %>
-            <p class="text-muted text-center py-8"><%= t('skills.show.version_info.no_versions') %></p>
-          <% end %>
-        </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-10 text-[hsl(var(--muted-foreground))]">
+            <p class="text-sm"><%= t('skills.show.version_info.no_versions') %></p>
+          </div>
+        <% end %>
       </div>
+
     </div>
 
     <!-- Sidebar -->
-    <div class="space-y-6">
-      <!-- Info Card -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="text-lg font-heading font-semibold text-primary"><%= t('skills.show.sections.information') %></h2>
+    <div class="space-y-5">
+
+      <!-- Info -->
+      <div class="card-base divide-y divide-[hsl(var(--border))]">
+        <div class="px-5 py-3">
+          <h3 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('skills.show.sections.information') %></h3>
         </div>
-        <div class="card-body space-y-4">
-          <div>
-            <p class="text-xs text-muted uppercase tracking-wide mb-1"><%= t('skills.show.info.created') %></p>
-            <p class="text-sm text-primary font-medium"><%= @skill.created_at.strftime("%b %d, %Y at %I:%M %p") %></p>
-          </div>
-          <div>
-            <p class="text-xs text-muted uppercase tracking-wide mb-1"><%= t('skills.show.info.updated') %></p>
-            <p class="text-sm text-primary font-medium"><%= @skill.updated_at.strftime("%b %d, %Y at %I:%M %p") %></p>
-          </div>
-          <div>
-            <p class="text-xs text-muted uppercase tracking-wide mb-1"><%= t('skills.show.info.versions') %></p>
-            <p class="text-sm text-primary font-medium"><%= @skill.skill_versions.count %></p>
-          </div>
+        <div class="px-5 py-3 flex justify-between text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('skills.show.info.created') %></span>
+          <span class="font-medium text-[hsl(var(--foreground))]"><%= @skill.created_at.strftime("%b %d, %Y") %></span>
         </div>
+        <div class="px-5 py-3 flex justify-between text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('skills.show.info.updated') %></span>
+          <span class="font-medium text-[hsl(var(--foreground))]"><%= @skill.updated_at.strftime("%b %d, %Y") %></span>
+        </div>
+        <div class="px-5 py-3 flex justify-between text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('skills.show.info.versions') %></span>
+          <span class="font-medium text-[hsl(var(--foreground))]"><%= @skill.skill_versions.count %></span>
+        </div>
+        <% if @skill.version.present? %>
+          <div class="px-5 py-3 flex justify-between text-sm">
+            <span class="text-[hsl(var(--muted-foreground))]"><%= t('skills.show.info.current_version') %></span>
+            <span class="badge-base badge-secondary text-xs font-mono"><%= @skill.version %></span>
+          </div>
+        <% end %>
       </div>
 
-      <!-- Actions Card -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="text-lg font-heading font-semibold text-primary"><%= t('skills.show.sections.actions') %></h2>
+      <!-- Actions -->
+      <div class="card-base divide-y divide-[hsl(var(--border))]">
+        <div class="px-5 py-3">
+          <h3 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('skills.show.sections.actions') %></h3>
         </div>
-        <div class="card-body space-y-3">
+        <div class="px-5 py-4 space-y-2">
           <% download_url = @skill.latest_version&.zip_download_url %>
           <% if download_url %>
-            <%= link_to download_url, class: "btn-gradient w-full justify-center" do %>
+            <%= link_to download_url, class: "btn-base btn-primary w-full text-sm justify-center" do %>
               <%= lucide_icon "download", class: "w-4 h-4 mr-2" %>
               Download ZIP
             <% end %>
           <% end %>
-          <%= link_to edit_skill_path(@skill), class: "btn-outline w-full justify-center" do %>
+          <%= link_to edit_skill_path(@skill), class: "btn-base btn-secondary w-full text-sm justify-center" do %>
             <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
             <%= t('skills.show.edit_skill') %>
           <% end %>
-          
           <% if @skill.can_encrypt? %>
-            <%= button_to encrypt_skill_path(@skill), method: :post, class: "btn-primary w-full justify-center" do %>
+            <%= button_to encrypt_skill_path(@skill), method: :post, class: "btn-base btn-secondary w-full text-sm justify-center" do %>
               <%= lucide_icon "shield-check", class: "w-4 h-4 mr-2" %>
               <%= t('skills.show.encrypt_protect') %>
             <% end %>
           <% end %>
-
-          <%= button_to skill_path(@skill), 
-                        method: :delete, 
+          <%= button_to skill_path(@skill),
+                        method: :delete,
                         data: { turbo_confirm: t('skills.show.delete_confirm') },
-                        class: "btn-danger w-full justify-center" do %>
+                        class: "btn-base btn-ghost w-full text-sm justify-center text-[hsl(var(--destructive))]" do %>
             <%= lucide_icon "trash-2", class: "w-4 h-4 mr-2" %>
             <%= t('skills.show.delete_skill') %>
           <% end %>
         </div>
       </div>
 
+      <!-- Encryption warning -->
       <% unless @skill.encrypted? %>
-        <!-- Encryption Info -->
-        <div class="alert-warning">
-          <%= lucide_icon "alert-triangle", class: "w-5 h-5 inline-block mr-2" %>
-          <strong><%= t('skills.show.alerts.not_protected') %></strong> <%= t('skills.show.alerts.not_protected_message') %>
+        <div class="card-base p-4 border-amber-200 dark:border-amber-800">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+              <%= lucide_icon "alert-triangle", class: "w-4 h-4 text-amber-500" %>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-[hsl(var(--foreground))]"><%= t('skills.show.alerts.not_protected') %></p>
+              <p class="text-xs text-[hsl(var(--muted-foreground))] mt-1"><%= t('skills.show.alerts.not_protected_message') %></p>
+            </div>
+          </div>
         </div>
       <% end %>
+
     </div>
   </div>
 </div>

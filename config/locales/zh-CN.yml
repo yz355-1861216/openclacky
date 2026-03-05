@@ -504,16 +504,20 @@
   skills:
     index:
       title: "我的技能"
-      description: "创建、管理和分发您的AI技能"
+      description: "创建、管理和分发您的 AI 技能"
       create_new: "创建新技能"
       all_skills: "所有技能"
-      no_skills_title: "还没有技能"
-      no_skills_description: "创建您的第一个AI技能开始使用"
+      no_skills_title: "暂无技能"
+      no_skills_description: "创建您的第一个 AI 技能开始使用"
       create_first: "创建第一个技能"
+      col_skill: "技能"
+      col_status: "状态"
+      col_version: "版本"
+      col_updated: "更新时间"
       stats:
         total: "总技能数"
         draft: "草稿"
-        protected: "已保护"
+        protected: "受保护"
         published: "已发布"
     show:
       back: "返回技能列表"
@@ -524,6 +528,7 @@
       delete_skill: "删除技能"
       encrypted: "已加密"
       version: "版本 %{version}"
+      files_count: "个文件"
       delete_confirm: "确定要删除此技能吗？此操作无法撤销。"
       sections:
         description: "描述"
@@ -531,6 +536,7 @@
         version_history: "版本历史"
         information: "信息"
         actions: "操作"
+        files: "文件"
       info:
         created: "创建时间"
         updated: "最后更新"
@@ -711,6 +717,8 @@
     update_success: "技能更新成功"
     delete_success: "技能删除成功"
     delete_confirm: "确定要删除这个技能吗？"
+    flash:
+      version_created: "新版本上传成功"
 
   # === Distributions ===
   distributions:
@@ -762,8 +770,155 @@
     create_success: "许可证创建成功"
     revoke_success: "许可证已吊销"
 
+  # === Hub Skills (公开) ===
+  hub_skills:
+    index:
+      title: "技能注册中心"
+      subtitle: "发现并安装 AI 技能"
+      search_placeholder: "搜索技能..."
+      empty: "未找到技能"
+      columns:
+        skill: "技能"
+        version: "版本"
+        downloads: "下载量"
+        updated: "更新时间"
+        visibility: "可见性"
+      sort:
+        newest: "最新"
+        updated: "最近更新"
+        downloads: "下载最多"
+        trending: "热门"
+      filter:
+        highlighted_only: "仅精选"
+    show:
+      back: "返回技能列表"
+      downloads: "下载"
+      homepage: "主页"
+      updated: "更新于"
+      download: "下载"
+      all_versions: "所有版本"
+      versions: "版本"
+      version: "版本"
+      files: "文件"
+      published: "已发布"
+      badges: "徽章"
+    safety:
+      pending: "待审核"
+      scanning: "扫描中"
+      harmless: "安全"
+      suspicious: "可疑"
+      malicious: "恶意"
+    badges:
+      official: "官方认证"
+      highlighted: "精选推荐"
+      deprecated: "已弃用"
+      redaction_approved: "脱敏通过"
+    flash:
+      uploaded: "技能上传成功"
+      badge_granted: "徽章已授予"
+      badge_revoked: "徽章已撤销"
+      hidden: "技能已隐藏"
+      unhidden: "技能已取消隐藏"
+      deleted: "技能已删除"
+
   # === Admin ===
   admin:
+    # Sidebar Navigation
+    sidebar:
+      menu: "菜单"
+      system: "系统"
+      dashboard: "控制台"
+      license_plans: "许可证计划"
+      licenses: "许可证"
+      hub_skills: "技能管理"
+      users: "用户"
+      administrators: "管理员"
+      operation_logs: "操作日志"
+      job_queue: "任务队列"
+
+    # Hub Skills
+    hub_skills:
+      menu: "技能管理"
+      index:
+        title: "技能管理"
+        quarantine_queue: "隔离队列"
+        safety_queue: "安全队列"
+        empty: "暂无技能"
+      stats:
+        total: "总技能数"
+        public: "公开"
+        private: "私有"
+        quarantined: "已隔离"
+        suspicious: "可疑"
+      filters:
+        visibility: "可见性"
+        hub_status: "Hub状态"
+        safety_status: "安全状态"
+        all_visibility: "所有可见性"
+        all_hub_status: "所有Hub状态"
+        all_safety_status: "所有安全状态"
+      actions:
+        hide: "隐藏"
+        unhide: "取消隐藏"
+      show:
+        badges: "徽章"
+        no_badges: "暂无徽章"
+        grant_badge: "授予徽章"
+        safety_reports: "安全报告"
+        information: "技能信息"
+        owner: "所有者"
+        created_at: "创建时间"
+        updated_at: "更新时间"
+        version: "版本"
+        version_history: "版本历史"
+        published: "已发布"
+        draft: "草稿"
+        latest: "最新"
+        files: "个文件"
+        no_versions: "暂无版本记录"
+        view_files: "查看文件列表"
+        file_path: "文件路径"
+        file_type: "类型"
+        file_size: "大小"
+      edit:
+        title: "编辑技能"
+        description: "更新技能的基本信息和状态"
+      new:
+        title: "上传技能"
+        description: "上传技能包文件，支持文件夹或 ZIP 文件"
+        slug_help: "技能唯一标识，仅支持小写字母、数字和连字符"
+        version_help: "若 SKILL.md 包含 version 字段将自动填充，否则请手动填写"
+        zip_file: "ZIP 文件"
+        zip_help: "上传包含 SKILL.md 的 ZIP 压缩包，名称、版本等信息从 SKILL.md 自动读取"
+        validation: "验证"
+        drop_hint: "拖拽文件夹到此处"
+        drop_subtitle: "支持包含子目录的文件夹结构"
+        choose_folder: "选择文件夹"
+        folder_note: "文件夹路径将被保留，外层包装文件夹自动去除。"
+        upload_error: "上传错误"
+        changelog_placeholder: "描述此版本的变更内容..."
+        submit: "上传技能"
+        no_file_error: "请上传技能文件或文件夹"
+      form:
+        basic_info: "基本信息"
+        name: "技能名称"
+        name_placeholder: "输入技能名称"
+        emoji: "图标"
+        description: "描述"
+        description_placeholder: "描述此技能的功能..."
+        homepage: "主页"
+        status_settings: "状态设置"
+      confirm:
+        revoke_badge: "确定要撤销此徽章吗？"
+      flash:
+        uploaded: "技能上传成功"
+        badge_granted: "徽章已授予"
+        badge_revoked: "徽章已撤销"
+        hidden: "技能已隐藏"
+        unhidden: "技能已取消隐藏"
+        deleted: "技能已删除"
+        updated: "技能更新成功"
+
     # Dashboard
     dashboard:
       index:

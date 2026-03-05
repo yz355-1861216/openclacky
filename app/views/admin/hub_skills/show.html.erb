@@ -1,85 +1,199 @@
-<div class="container mx-auto px-4 py-6 max-w-4xl">
-  <div class="mb-4">
-    <%= link_to admin_hub_skills_path, class: "flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))]" do %>
+<div class="container-xl">
+  <!-- Back Navigation -->
+  <div class="mb-6">
+    <%= link_to admin_hub_skills_path, class: "inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100" do %>
       <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
       <%= t('admin.hub_skills.index.title') %>
     <% end %>
   </div>
 
-  <div class="flex items-start justify-between mb-6">
+  <!-- Header Section -->
+  <div class="flex items-start justify-between mb-8">
     <div class="flex items-start gap-4">
-      <span class="text-4xl"><%= @skill.emoji || '📦' %></span>
+      <span class="text-5xl"><%= @skill.emoji || '📦' %></span>
       <div>
-        <h1 class="text-2xl font-bold"><%= @skill.slug || @skill.name %></h1>
-        <p class="text-[hsl(var(--muted-foreground))]"><%= @skill.description %></p>
-        <div class="flex gap-2 mt-2">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-50 mb-2"><%= @skill.slug || @skill.name %></h1>
+        <p class="text-gray-600 dark:text-gray-400 mb-3"><%= @skill.description %></p>
+        <div class="flex gap-2 flex-wrap">
           <%= render 'shared/safety_status', skill: @skill %>
-          <span class="badge-base badge-secondary text-xs"><%= @skill.hub_status %></span>
-          <span class="badge-base <%= @skill.visibility == 'public' ? 'badge-success' : 'badge-secondary' %> text-xs">
-            <%= @skill.visibility %>
+          <span class="badge-sm badge-<%= @skill.hub_status == 'quarantined' ? 'warning' : 'secondary' %>">
+            <%= @skill.hub_status.titleize %>
+          </span>
+          <span class="badge-sm badge-<%= @skill.visibility == 'public' ? 'success' : 'secondary' %>">
+            <%= @skill.visibility.titleize %>
           </span>
         </div>
       </div>
     </div>
 
     <div class="flex gap-2 flex-wrap">
+      <%= link_to edit_admin_hub_skill_path(@skill), class: "btn-sm btn-outline" do %>
+        <%= lucide_icon "edit", class: "w-4 h-4 mr-1" %>
+        <%= t('common.edit') %>
+      <% end %>
       <% if @skill.hub_status == 'active' %>
-        <%= button_to t('hub_skills.flash.hidden'), hide_admin_hub_skill_path(@skill),
-            method: :post, class: "btn-base btn-secondary btn-sm" %>
+        <%= button_to hide_admin_hub_skill_path(@skill),
+            method: :post, class: "btn-sm btn-outline" do %>
+          <%= lucide_icon "eye-off", class: "w-4 h-4 mr-1" %>
+          <%= t('admin.hub_skills.actions.hide') %>
+        <% end %>
       <% elsif @skill.hub_status == 'hidden' %>
-        <%= button_to t('hub_skills.flash.unhidden'), unhide_admin_hub_skill_path(@skill),
-            method: :post, class: "btn-base btn-secondary btn-sm" %>
-      <% end %>
-      <%= button_to "Hard Delete", hard_delete_admin_hub_skill_path(@skill),
-          method: :post,
-          data: { turbo_confirm: t('common.confirm') },
-          class: "btn-base btn-ghost btn-sm text-[hsl(var(--destructive))]" %>
-    </div>
-  </div>
-
-  <%# Badges section %>
-  <div class="card-base p-4 mb-4">
-    <h2 class="font-medium mb-3"><%= t('hub_skills.show.badges') %></h2>
-    <div class="flex gap-2 mb-3">
-      <% @badges.each do |badge| %>
-        <div class="flex items-center gap-2 border border-[hsl(var(--border))] rounded px-3 py-1">
-          <%= render 'shared/skill_badge', badge: badge %>
-          <%= button_to "Revoke", revoke_badge_admin_hub_skill_path(@skill, badge_type: badge.badge_type),
-              method: :delete, class: "text-xs text-[hsl(var(--destructive))] hover:underline ml-2" %>
-        </div>
-      <% end %>
-    </div>
-
-    <details class="mt-2">
-      <summary class="cursor-pointer text-sm text-[hsl(var(--primary))]">Grant Badge</summary>
-      <div class="mt-2 flex gap-2 flex-wrap">
-        <% SkillBadge::BADGE_TYPES.each do |type| %>
-          <%= button_to "Grant #{t("hub_skills.badges.#{type}")}",
-              grant_badge_admin_hub_skill_path(@skill, badge_type: type),
-              method: :post,
-              class: "btn-base btn-secondary btn-sm" %>
+        <%= button_to unhide_admin_hub_skill_path(@skill),
+            method: :post, class: "btn-sm btn-primary" do %>
+          <%= lucide_icon "eye", class: "w-4 h-4 mr-1" %>
+          <%= t('admin.hub_skills.actions.unhide') %>
         <% end %>
-      </div>
-    </details>
+      <% end %>
+    </div>
   </div>
 
-  <%# Safety reports %>
+  <!-- Safety Reports Section -->
   <% if @safety_reports.any? %>
-    <div class="card-base p-4 mb-4">
-      <h2 class="font-medium mb-3">Safety Reports</h2>
-      <div class="space-y-2">
-        <% @safety_reports.each do |report| %>
-          <div class="flex items-center justify-between p-2 bg-[hsl(var(--accent))] rounded">
-            <div class="flex items-center gap-2 text-sm">
-              <span class="font-medium"><%= report.scanner %></span>
-              <span class="badge-base badge-secondary text-xs"><%= report.result %></span>
+    <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 mb-6">
+      <div class="card-body">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-4"><%= t('admin.hub_skills.show.safety_reports') %></h2>
+        <div class="space-y-3">
+          <% @safety_reports.each do |report| %>
+            <div class="flex items-center justify-between p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+              <div class="flex items-center gap-3">
+                <%= lucide_icon "shield", class: "w-5 h-5 text-gray-400" %>
+                <div>
+                  <span class="font-medium text-gray-900 dark:text-gray-100"><%= report.scanner %></span>
+                  <span class="badge-sm badge-<%= report.result == 'harmless' ? 'success' : 'warning' %> ml-2">
+                    <%= report.result.titleize %>
+                  </span>
+                </div>
+              </div>
+              <span class="text-sm text-gray-500 dark:text-gray-400">
+                <%= time_ago_in_words(report.scanned_at) %> <%= t('admin.dashboard.index.ago') %>
+              </span>
             </div>
-            <span class="text-xs text-[hsl(var(--muted-foreground))]">
-              <%= time_ago_in_words(report.scanned_at) %> ago
-            </span>
-          </div>
-        <% end %>
+          <% end %>
+        </div>
       </div>
     </div>
   <% end %>
+
+  <!-- Skill Information -->
+  <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 mb-6">
+    <div class="card-body">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-4"><%= t('admin.hub_skills.show.information') %></h2>
+      <dl class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <dt class="text-sm font-medium text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.show.owner') %></dt>
+          <dd class="mt-1 text-sm text-gray-900 dark:text-gray-100"><%= @skill.user.email %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.show.created_at') %></dt>
+          <dd class="mt-1 text-sm text-gray-900 dark:text-gray-100"><%= @skill.created_at.strftime("%Y-%m-%d %H:%M") %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.show.updated_at') %></dt>
+          <dd class="mt-1 text-sm text-gray-900 dark:text-gray-100"><%= @skill.updated_at.strftime("%Y-%m-%d %H:%M") %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.show.version') %></dt>
+          <dd class="mt-1 text-sm text-gray-900 dark:text-gray-100"><%= @skill.version || 'N/A' %></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Version History -->
+  <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+    <div class="card-body">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-4"><%= t('admin.hub_skills.show.version_history') %></h2>
+      <% if @versions.any? %>
+        <div class="space-y-4">
+          <% @versions.each_with_index do |ver, index| %>
+            <div class="flex items-start gap-4 p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+              <div class="flex-shrink-0 mt-1">
+                <% if index == 0 %>
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400">
+                    <%= lucide_icon "star", class: "w-4 h-4" %>
+                  </span>
+                <% else %>
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-400">
+                    <%= lucide_icon "git-commit", class: "w-4 h-4" %>
+                  </span>
+                <% end %>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-3 mb-1">
+                  <span class="font-mono font-semibold text-gray-900 dark:text-gray-100">v<%= ver.version %></span>
+                  <% if ver.published? %>
+                    <span class="badge-sm badge-success"><%= t('admin.hub_skills.show.published') %></span>
+                  <% else %>
+                    <span class="badge-sm badge-secondary"><%= t('admin.hub_skills.show.draft') %></span>
+                  <% end %>
+                  <% if index == 0 %>
+                    <span class="badge-sm badge-primary"><%= t('admin.hub_skills.show.latest') %></span>
+                  <% end %>
+                </div>
+                <% if ver.release_notes.present? %>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><%= ver.release_notes %></p>
+                <% end %>
+                <div class="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+                  <span>
+                    <%= lucide_icon "calendar", class: "w-3 h-3 inline mr-1" %>
+                    <%= ver.created_at.strftime("%Y-%m-%d %H:%M") %>
+                  </span>
+                  <% if ver.skill_files.any? %>
+                    <span>
+                      <%= lucide_icon "file", class: "w-3 h-3 inline mr-1" %>
+                      <%= ver.skill_files.size %> <%= t('admin.hub_skills.show.files') %>
+                    </span>
+                  <% elsif ver.file_count.present? %>
+                    <span>
+                      <%= lucide_icon "file", class: "w-3 h-3 inline mr-1" %>
+                      <%= ver.file_count %> <%= t('admin.hub_skills.show.files') %>
+                    </span>
+                  <% end %>
+                  <% if ver.checksum.present? %>
+                    <span class="font-mono" title="<%= ver.checksum %>">
+                      <%= lucide_icon "hash", class: "w-3 h-3 inline mr-1" %>
+                      <%= ver.checksum.truncate(12) %>
+                    </span>
+                  <% end %>
+                </div>
+                <% if ver.skill_files.any? %>
+                  <details class="mt-3">
+                    <summary class="cursor-pointer text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                      <%= lucide_icon "folder-open", class: "w-3 h-3 inline mr-1" %>
+                      <%= t('admin.hub_skills.show.view_files') %>
+                    </summary>
+                    <div class="mt-2 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                      <table class="min-w-full text-xs">
+                        <thead>
+                          <tr class="bg-gray-100 dark:bg-gray-800">
+                            <th class="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.show.file_path') %></th>
+                            <th class="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.show.file_type') %></th>
+                            <th class="px-3 py-2 text-right font-medium text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.show.file_size') %></th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                          <% ver.skill_files.sort_by(&:path).each do |file| %>
+                            <tr class="hover:bg-gray-100 dark:hover:bg-gray-800">
+                              <td class="px-3 py-1.5 font-mono text-gray-900 dark:text-gray-100">
+                                <%= lucide_icon file_icon_for(file.path), class: "w-3 h-3 inline mr-1 text-gray-400" %>
+                                <%= file.path %>
+                              </td>
+                              <td class="px-3 py-1.5 text-gray-500 dark:text-gray-400"><%= file.content_type || '-' %></td>
+                              <td class="px-3 py-1.5 text-right text-gray-500 dark:text-gray-400"><%= file.size ? number_to_human_size(file.size) : '-' %></td>
+                            </tr>
+                          <% end %>
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="text-sm text-gray-500 dark:text-gray-400"><%= t('admin.hub_skills.show.no_versions') %></p>
+      <% end %>
+    </div>
+  </div>
 </div>

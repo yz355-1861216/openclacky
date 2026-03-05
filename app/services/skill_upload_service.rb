@@ -4,7 +4,7 @@ require 'digest'
 
 class SkillUploadService
   MAX_SIZE = 50.megabytes
-  ALLOWED_EXTENSIONS = %w[.md .txt .json .yaml .yml .js .ts .py .rb .sh .xml .html .css .csv]
+  BLOCKED_EXTENSIONS = %w[.exe .dll .so .dylib .bat .com .scr .msi]
 
   attr_reader :errors
 
@@ -51,36 +51,19 @@ class SkillUploadService
     total_size = 0
 
     if @file_or_path.respond_to?(:path) && @file_or_path.path.end_with?('.zip')
-      Rails.logger.info "[SkillUploadService] ZIP file path: #{@file_or_path.path}"
-
-      zip_size = File.size(@file_or_path.path)
-      Rails.logger.info "[SkillUploadService] ZIP file size: #{zip_size} bytes"
-
-      # DEBUG: Save a copy for inspection
-      debug_path = "/tmp/debug_skill_#{Time.now.to_i}.zip"
-      FileUtils.cp(@file_or_path.path, debug_path)
-      Rails.logger.info "[SkillUploadService] DEBUG: Saved copy to #{debug_path}"
-
       Zip::File.open(@file_or_path.path) do |zip_file|
         # Detect if all entries share a common top-level directory (outer wrapper)
         entries = zip_file.reject(&:directory?)
 
-        Rails.logger.info "[SkillUploadService] ZIP entries count: #{entries.count}"
-        Rails.logger.info "[SkillUploadService] ZIP entries: #{entries.map(&:name).inspect}"
-
         top_dirs = entries.map { |e| e.name.split('/').first }.uniq
         strip_prefix = top_dirs.length == 1 ? "#{top_dirs.first}/" : nil
-
-        Rails.logger.info "[SkillUploadService] Top dirs: #{top_dirs.inspect}, strip_prefix: #{strip_prefix.inspect}"
 
         entries.each do |entry|
           path = strip_prefix ? entry.name.sub(strip_prefix, '') : entry.name
           next if path.empty?
 
-          Rails.logger.info "[SkillUploadService] Processing: #{entry.name} -> #{path}"
-
           ext = File.extname(path)
-          raise "Invalid file type: #{ext}" unless ALLOWED_EXTENSIONS.include?(ext)
+          raise "Blocked file type: #{ext}" if BLOCKED_EXTENSIONS.include?(ext.downcase)
 
           content = entry.get_input_stream.read
           total_size += content.bytesize
@@ -94,7 +77,7 @@ class SkillUploadService
         next if File.directory?(file_path)
 
         ext = File.extname(file_path)
-        raise "Invalid file type: #{ext}" unless ALLOWED_EXTENSIONS.include?(ext)
+        raise "Blocked file type: #{ext}" if BLOCKED_EXTENSIONS.include?(ext.downcase)
 
         content = File.read(file_path)
         total_size += content.bytesize
@@ -107,7 +90,6 @@ class SkillUploadService
       raise "Invalid input: must be ZIP file or directory path"
     end
 
-    Rails.logger.info "[SkillUploadService] Final files keys: #{@files.keys.inspect}"
     raise "SKILL.md not found" unless @files.key?('SKILL.md')
   end
 
@@ -204,17 +186,22 @@ class SkillUploadService
         published_at: Time.current
       )
 
-      # Attach ZIP to S3 via Active Storage
-      attach_zip_to_version!
-
-      # Create SkillFile records (metadata only, no content)
+      # Create SkillFile records (with content for dual storage)
       @files.each do |path, content|
         @skill_version.skill_files.create!(
           path: path,
           content_type: mime_type_for(path),
-          size: content.bytesize
+          size: content.bytesize,
+          content: content
         )
       end
+    end
+
+    # Attach ZIP to S3 via Active Storage (outside transaction, non-blocking)
+    begin
+      attach_zip_to_version!
+    rescue => e
+      Rails.logger.warn "[SkillUploadService] S3 upload failed (skill saved to DB): #{e.message}"
     end
   end
 

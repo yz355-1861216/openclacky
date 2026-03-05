@@ -106,11 +106,16 @@ export default class extends Controller {
     // Always prevent default first
     event.preventDefault()
 
+    const form = (this.element.tagName === 'FORM' ? this.element : this.element.querySelector('form')) as HTMLFormElement
+    if (!form) {
+      console.error('[skill-upload] No form element found')
+      return
+    }
+
     if (this.currentFiles.length > 0 && this.currentFiles.some(f => f.file)) {
       console.log('[skill-upload] Building ZIP and submitting...')
 
       this.isSubmitting = true
-      const form = this.element as HTMLFormElement
 
       console.log('[skill-upload] About to call buildZipAndSubmit...')
       try {
@@ -124,7 +129,6 @@ export default class extends Controller {
     } else {
       console.log('[skill-upload] No files to package, submitting form directly')
       this.isSubmitting = true
-      const form = this.element as HTMLFormElement
       form.submit()
     }
   }
@@ -231,7 +235,14 @@ export default class extends Controller {
     const revalidate = () => this.validateAndUpdate()
     if (this.hasSlugInputTarget) this.slugInputTarget.addEventListener("input", revalidate)
     if (this.hasNameInputTarget) this.nameInputTarget.addEventListener("input", revalidate)
-    if (this.hasVersionInputTarget) this.versionInputTarget.addEventListener("input", revalidate)
+    if (this.hasVersionInputTarget) {
+      this.versionInputTarget.addEventListener("input", revalidate)
+      this.versionInputTarget.addEventListener("input", () => {
+        if (this.hasSkillVersionTarget) {
+          this.skillVersionTarget.textContent = this.versionInputTarget.value || "-"
+        }
+      })
+    }
   }
 
   // ── ZIP file input selection ──────────────────────────────────
@@ -466,15 +477,15 @@ export default class extends Controller {
 
     // Update SKILL.md preview panel
     this.skillNameTarget.textContent = metadata.name || "-"
-    this.skillVersionTarget.textContent = metadata.version || "-"
+    this.skillVersionTarget.textContent = metadata.version || (this.hasVersionInputTarget ? this.versionInputTarget.value : "") || "-"
     this.skillDescriptionTarget.textContent = metadata.description || "-"
     this.skillMdPreviewTarget.classList.remove("hidden")
 
-    // Auto-fill form fields from SKILL.md (always overwrite version/slug/name if metadata present)
-    if (this.hasSlugInputTarget && metadata.name && !this.slugInputTarget.value) {
+    // Auto-fill form fields from SKILL.md — always overwrite when a new folder is selected
+    if (this.hasSlugInputTarget && metadata.name) {
       this.slugInputTarget.value = metadata.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
     }
-    if (this.hasNameInputTarget && metadata.name && !this.nameInputTarget.value) {
+    if (this.hasNameInputTarget && metadata.name) {
       this.nameInputTarget.value = metadata.name
     }
     if (this.hasVersionInputTarget && metadata.version) {
