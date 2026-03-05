@@ -1,113 +1,125 @@
 <% content_for :title, @distribution.name %>
 
-<div class="container-wide section-spacing">
-  <!-- Header -->
-  <div class="mb-8">
-    <%= link_to distributions_path, class: "text-secondary hover:text-primary transition-colors inline-flex items-center gap-2 mb-4" do %>
+<div class="container mx-auto px-4 py-8">
+  <!-- Breadcrumb -->
+  <div class="mb-5">
+    <%= link_to distributions_path, class: "inline-flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors" do %>
       <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
       <%= t('distributions.show.back') %>
     <% end %>
-    <div class="flex items-start justify-between gap-4">
+  </div>
+
+  <!-- Title row -->
+  <div class="flex items-start justify-between gap-4 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[hsl(var(--primary))]/10 flex items-center justify-center flex-shrink-0">
+        <%= lucide_icon "package", class: "w-5 h-5 text-[hsl(var(--primary))]" %>
+      </div>
       <div>
-        <h1 class="text-4xl font-heading font-bold text-primary mb-2"><%= @distribution.name %></h1>
-        <p class="text-xl text-secondary"><%= @distribution.product_name %></p>
+        <h1 class="text-2xl font-semibold text-[hsl(var(--foreground))]"><%= @distribution.name %></h1>
+        <p class="text-sm text-[hsl(var(--muted-foreground))]"><%= @distribution.product_name %></p>
       </div>
-      <div class="flex items-center gap-2">
-        <%= link_to edit_distribution_path(@distribution), class: "btn-outline" do %>
-          <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
-          <%= t('distributions.show.edit') %>
-        <% end %>
-        <%= button_to distribution_path(@distribution), method: :delete, data: { turbo_confirm: t('distributions.show.delete_confirm') }, class: "btn-danger" do %>
-          <%= lucide_icon "trash-2", class: "w-4 h-4 mr-2" %>
-          <%= t('distributions.show.delete') %>
-        <% end %>
-      </div>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <%= link_to edit_distribution_path(@distribution), class: "btn-base btn-secondary btn-sm" do %>
+        <%= lucide_icon "edit", class: "w-4 h-4 mr-1.5" %>
+        <%= t('distributions.show.edit') %>
+      <% end %>
+      <%= button_to distribution_path(@distribution), method: :delete,
+          data: { turbo_confirm: t('distributions.show.delete_confirm') },
+          class: "btn-base btn-ghost btn-sm text-[hsl(var(--destructive))]" do %>
+        <%= lucide_icon "trash-2", class: "w-4 h-4" %>
+      <% end %>
     </div>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <!-- Main Content -->
-    <div class="lg:col-span-2 space-y-6">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Main -->
+    <div class="lg:col-span-2 space-y-5">
+
       <!-- Branding Info -->
-      <div class="card p-6">
-        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('distributions.show.branding') %></h2>
-        <div class="space-y-4">
-          <div class="flex items-start gap-3">
-            <%= lucide_icon "tag", class: "w-5 h-5 text-muted mt-0.5" %>
-            <div class="flex-1">
-              <p class="text-sm text-muted mb-1"><%= t('distributions.show.package_name') %></p>
-              <p class="font-mono text-primary font-semibold"><%= @distribution.package_name %></p>
-            </div>
-          </div>
-
-          <% if @distribution.logo_url.present? %>
-            <div class="flex items-start gap-3">
-              <%= lucide_icon "image", class: "w-5 h-5 text-muted mt-0.5" %>
-              <div class="flex-1">
-                <p class="text-sm text-muted mb-2"><%= t('distributions.show.logo') %></p>
-                <img src="<%= @distribution.logo_url %>" alt="<%= @distribution.name %> logo" class="h-16 object-contain border border-border rounded-lg p-2 bg-surface-elevated">
-              </div>
-            </div>
-          <% end %>
-
-          <% if @distribution.support_contact.present? %>
-            <div class="flex items-start gap-3">
-              <%= lucide_icon "mail", class: "w-5 h-5 text-muted mt-0.5" %>
-              <div class="flex-1">
-                <p class="text-sm text-muted mb-1"><%= t('distributions.show.support_contact') %></p>
-                <p class="text-primary"><%= @distribution.support_contact %></p>
-              </div>
-            </div>
-          <% end %>
-
-          <% if @distribution.update_source.present? %>
-            <div class="flex items-start gap-3">
-              <%= lucide_icon "refresh-cw", class: "w-5 h-5 text-muted mt-0.5" %>
-              <div class="flex-1">
-                <p class="text-sm text-muted mb-1"><%= t('distributions.show.update_source') %></p>
-                <p class="text-primary font-mono text-sm break-all"><%= @distribution.update_source %></p>
-              </div>
-            </div>
-          <% end %>
+      <div class="card-base divide-y divide-[hsl(var(--border))]">
+        <div class="px-5 py-3">
+          <h2 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('distributions.show.branding') %></h2>
         </div>
+        <div class="px-5 py-3 flex items-center gap-3">
+          <span class="text-xs text-[hsl(var(--muted-foreground))] w-32 flex-shrink-0"><%= t('distributions.show.package_name') %></span>
+          <span class="font-mono text-sm text-[hsl(var(--foreground))]"><%= @distribution.package_name %></span>
+        </div>
+        <% if @distribution.support_contact.present? %>
+          <div class="px-5 py-3 flex items-center gap-3">
+            <span class="text-xs text-[hsl(var(--muted-foreground))] w-32 flex-shrink-0"><%= t('distributions.show.support_contact') %></span>
+            <span class="text-sm text-[hsl(var(--foreground))]"><%= @distribution.support_contact %></span>
+          </div>
+        <% end %>
+        <% if @distribution.update_source.present? %>
+          <div class="px-5 py-3 flex items-start gap-3">
+            <span class="text-xs text-[hsl(var(--muted-foreground))] w-32 flex-shrink-0 pt-0.5"><%= t('distributions.show.update_source') %></span>
+            <span class="text-sm text-[hsl(var(--foreground))] font-mono break-all"><%= @distribution.update_source %></span>
+          </div>
+        <% end %>
+        <% if @distribution.logo_url.present? %>
+          <div class="px-5 py-3 flex items-center gap-3">
+            <span class="text-xs text-[hsl(var(--muted-foreground))] w-32 flex-shrink-0"><%= t('distributions.show.logo') %></span>
+            <img src="<%= @distribution.logo_url %>" alt="<%= @distribution.name %>" class="h-10 object-contain rounded border border-[hsl(var(--border))] bg-[hsl(var(--accent))] px-2 py-1">
+          </div>
+        <% end %>
       </div>
 
       <!-- Included Skills -->
-      <div class="card p-6">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-heading font-bold text-primary"><%= t('distributions.show.included_skills') %> (<%= @skills.count %>)</h2>
-          <%= link_to edit_distribution_path(@distribution), class: "text-sm text-secondary hover:text-primary transition-colors" do %>
-            <%= lucide_icon "plus", class: "w-4 h-4 inline mr-1" %>
+      <div class="card-base overflow-hidden">
+        <div class="px-5 py-3 border-b border-[hsl(var(--border))] flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-[hsl(var(--foreground))]">
+            <%= t('distributions.show.included_skills') %>
+            <span class="ml-1.5 text-xs font-normal text-[hsl(var(--muted-foreground))]">(<%= @skills.count %>)</span>
+          </h2>
+          <%= link_to edit_distribution_path(@distribution), class: "text-xs text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors inline-flex items-center gap-1" do %>
+            <%= lucide_icon "settings-2", class: "w-3.5 h-3.5" %>
             <%= t('distributions.show.manage_skills') %>
           <% end %>
         </div>
 
         <% if @skills.any? %>
-          <div class="space-y-3">
-            <% @skills.each do |skill| %>
-              <div class="p-4 rounded-lg border border-border hover:border-primary transition-colors">
-                <div class="flex items-start justify-between gap-4">
-                  <div class="flex-1">
-                    <h3 class="font-heading font-semibold text-primary mb-1"><%= skill.name %></h3>
-                    <p class="text-sm text-secondary mb-2"><%= skill.description %></p>
-                    <div class="flex items-center gap-2 text-xs text-muted">
-                      <span class="badge-sm badge-success"><%= t('distributions.show.encrypted') %></span>
-                      <span><%= t('distributions.show.version') %> <%= skill.version %></span>
-                      <span class="badge-sm badge-<%= skill.status %>"><%= skill.status.titleize %></span>
-                    </div>
-                  </div>
-                  <%= link_to skill_path(skill), class: "text-secondary hover:text-primary transition-colors" do %>
-                    <%= lucide_icon "external-link", class: "w-4 h-4" %>
-                  <% end %>
-                </div>
-              </div>
-            <% end %>
-          </div>
+          <table class="table-base w-full">
+            <thead class="table-header">
+              <tr>
+                <th class="table-th"><%= t('hub_skills.index.columns.skill') %></th>
+                <th class="table-th hidden sm:table-cell"><%= t('hub_skills.index.columns.version') %></th>
+                <th class="table-th hidden md:table-cell"><%= t('hub_skills.index.columns.visibility') %></th>
+                <th class="table-th"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @skills.each do |skill| %>
+                <tr class="table-row">
+                  <td class="table-td">
+                    <p class="font-medium text-[hsl(var(--foreground))]"><%= skill.name %></p>
+                    <% if skill.description.present? %>
+                      <p class="text-xs text-[hsl(var(--muted-foreground))] mt-0.5 line-clamp-1"><%= skill.description %></p>
+                    <% end %>
+                  </td>
+                  <td class="table-td hidden sm:table-cell">
+                    <span class="badge-base badge-secondary text-xs">v<%= skill.version %></span>
+                  </td>
+                  <td class="table-td hidden md:table-cell">
+                    <span class="badge-base <%= skill.status == 'published' ? 'badge-success' : 'badge-secondary' %> text-xs">
+                      <%= skill.status.titleize %>
+                    </span>
+                  </td>
+                  <td class="table-td">
+                    <%= link_to skill_path(skill), class: "btn-base btn-ghost btn-sm" do %>
+                      <%= lucide_icon "external-link", class: "w-4 h-4" %>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
         <% else %>
-          <div class="text-center py-8">
-            <%= lucide_icon "inbox", class: "w-12 h-12 text-muted mx-auto mb-3" %>
-            <p class="text-secondary mb-3"><%= t('distributions.show.no_skills') %></p>
-            <%= link_to edit_distribution_path(@distribution), class: "btn-outline-sm" do %>
+          <div class="text-center py-10 text-[hsl(var(--muted-foreground))]">
+            <%= lucide_icon "inbox", class: "w-10 h-10 mx-auto mb-3 opacity-40" %>
+            <p class="text-sm mb-3"><%= t('distributions.show.no_skills') %></p>
+            <%= link_to edit_distribution_path(@distribution), class: "btn-base btn-secondary btn-sm" do %>
               <%= lucide_icon "plus", class: "w-4 h-4 mr-1" %>
               <%= t('distributions.show.add_skills') %>
             <% end %>
@@ -117,58 +129,54 @@
     </div>
 
     <!-- Sidebar -->
-    <div class="space-y-6">
+    <div class="space-y-5">
+
       <!-- Package Generation -->
-      <div class="card p-6">
-        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('distributions.show.package_generation') %></h3>
-        
+      <div class="card-base p-5">
+        <h3 class="text-sm font-semibold text-[hsl(var(--foreground))] mb-4"><%= t('distributions.show.package_generation') %></h3>
         <% if @skills.any? %>
-          <p class="text-sm text-secondary mb-4">
-            <%= t('distributions.show.generation_ready') %>
-          </p>
-          <%= button_to generate_package_distribution_path(@distribution), class: "btn-gradient w-full" do %>
+          <p class="text-xs text-[hsl(var(--muted-foreground))] mb-4"><%= t('distributions.show.generation_ready') %></p>
+          <%= button_to generate_package_distribution_path(@distribution), class: "btn-base btn-primary w-full" do %>
             <%= lucide_icon "download", class: "w-4 h-4 mr-2" %>
             <%= t('distributions.show.generate_package') %>
           <% end %>
         <% else %>
-          <div class="alert-warning text-sm">
-            <div class="flex items-start gap-2">
-              <%= lucide_icon "alert-triangle", class: "w-4 h-4 mt-0.5" %>
-              <p><%= t('distributions.show.add_skill_warning') %></p>
-            </div>
+          <div class="text-xs text-[hsl(var(--muted-foreground))] bg-[hsl(var(--accent))] rounded-lg px-3 py-2.5 flex items-start gap-2">
+            <%= lucide_icon "alert-triangle", class: "w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" %>
+            <p><%= t('distributions.show.add_skill_warning') %></p>
           </div>
         <% end %>
       </div>
 
-      <!-- Info Card -->
-      <div class="card p-6">
-        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('distributions.show.info_title') %></h3>
-        <div class="space-y-3 text-sm">
-          <div>
-            <p class="text-muted mb-1"><%= t('distributions.show.created') %></p>
-            <p class="text-primary"><%= @distribution.created_at.strftime("%b %d, %Y") %></p>
-          </div>
-          <div>
-            <p class="text-muted mb-1"><%= t('distributions.show.updated') %></p>
-            <p class="text-primary"><%= @distribution.updated_at.strftime("%b %d, %Y") %></p>
-          </div>
+      <!-- Meta Info -->
+      <div class="card-base divide-y divide-[hsl(var(--border))]">
+        <div class="px-5 py-3">
+          <h3 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('distributions.show.info_title') %></h3>
+        </div>
+        <div class="px-5 py-3 flex justify-between text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('distributions.show.created') %></span>
+          <span class="text-[hsl(var(--foreground))]"><%= @distribution.created_at.strftime("%Y-%m-%d") %></span>
+        </div>
+        <div class="px-5 py-3 flex justify-between text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('distributions.show.updated') %></span>
+          <span class="text-[hsl(var(--foreground))]"><%= @distribution.updated_at.strftime("%Y-%m-%d") %></span>
         </div>
       </div>
 
-      <!-- Actions Card -->
-      <div class="card p-6">
-        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('distributions.show.actions') %></h3>
-        <div class="space-y-2">
-          <%= link_to edit_distribution_path(@distribution), class: "btn-outline w-full" do %>
-            <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
-            <%= t('distributions.show.edit_distribution') %>
-          <% end %>
-          <%= button_to distribution_path(@distribution), method: :delete, data: { turbo_confirm: t('distributions.show.delete_confirm_undone') }, class: "btn-danger w-full" do %>
-            <%= lucide_icon "trash-2", class: "w-4 h-4 mr-2" %>
-            <%= t('distributions.show.delete_distribution') %>
-          <% end %>
-        </div>
+      <!-- Actions -->
+      <div class="card-base p-5 space-y-2">
+        <%= link_to edit_distribution_path(@distribution), class: "btn-base btn-secondary w-full" do %>
+          <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
+          <%= t('distributions.show.edit_distribution') %>
+        <% end %>
+        <%= button_to distribution_path(@distribution), method: :delete,
+            data: { turbo_confirm: t('distributions.show.delete_confirm_undone') },
+            class: "btn-base btn-ghost w-full text-[hsl(var(--destructive))]" do %>
+          <%= lucide_icon "trash-2", class: "w-4 h-4 mr-2" %>
+          <%= t('distributions.show.delete_distribution') %>
+        <% end %>
       </div>
+
     </div>
   </div>
 </div>

@@ -1,0 +1,17 @@
+<% content_for :title, t('admin.license_plans.new.title') %>
+
+<div class="container-xl">
+  <div class="mb-6">
+    <%= link_to admin_license_plans_path, class: "inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 mb-4" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('admin.license_plans.new.back') %>
+    <% end %>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-50"><%= t('admin.license_plans.new.title') %></h1>
+  </div>
+
+  <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+    <div class="card-body">
+      <%= render 'form', license_plan: @license_plan %>
+    </div>
+  </div>
+</div>

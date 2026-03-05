@@ -367,6 +367,12 @@
       skill: "技能"
       licenses_generated: "许可证已生成"
       license_generated: "许可证已生成"
+      no_licenses_yet: "暂无许可证"
+      col_plan: "套餐"
+      col_type: "类型"
+      col_seats: "设备数"
+      col_validity: "有效期"
+      col_licenses: "密钥数"
       view: "查看"
       edit: "编辑"
       no_plans_title: "还没有许可证计划"
@@ -883,6 +889,61 @@
         delete_failed: "管理员删除失败。"
 
     # Admin Operation Logs
+
+    # Admin License Plans
+    license_plans:
+      index:
+        title: "许可证计划"
+        new: "新建许可证计划"
+        owner: "所有者"
+        name: "名称"
+        type: "类型"
+        licenses: "许可证"
+        created: "创建时间"
+        annual: "年度"
+        trial: "试用"
+        total: "总计"
+        search_placeholder: "按名称搜索..."
+        empty: "暂无许可证计划"
+      new:
+        title: "新建许可证计划"
+        back: "返回许可证计划"
+      edit:
+        title: "编辑许可证计划"
+        back: "返回许可证计划"
+      show:
+        back: "返回许可证计划"
+        owner: "所有者"
+        generate_keys: "生成密钥"
+        delete_confirm: "删除此许可证计划？所有关联许可证将被删除。"
+      form:
+        owner_section: "所有者"
+        owner: "分配给用户"
+        select_user: "选择用户..."
+        no_skills: "暂无可用技能"
+
+    # Admin Licenses
+    licenses:
+      index:
+        title: "许可证"
+        new: "生成密钥"
+        owner: "所有者"
+        empty: "暂无许可证"
+      new:
+        title: "批量生成许可证密钥"
+        back: "返回许可证列表"
+        description: "为许可证计划批量生成密钥"
+        plan_prompt: "选择许可证计划"
+        select_plan: "选择计划..."
+        plan_summary: "计划概要"
+        count: "生成数量"
+        count_help: "一次可生成 1-1000 个许可证密钥"
+        submit: "生成密钥"
+      show:
+        back: "返回许可证列表"
+        owner: "所有者"
+        delete_confirm: "删除此许可证？此操作无法撤销。"
+
     admin_oplogs:
       index:
         title: "操作日志"

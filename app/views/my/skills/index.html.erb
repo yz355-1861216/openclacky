@@ -1,0 +1,83 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-semibold text-[hsl(var(--foreground))]"><%= t('my.skills.index.title') %></h1>
+    </div>
+    <%= link_to new_my_skill_path, class: "btn-base btn-primary" do %>
+      <%= lucide_icon "upload", class: "w-4 h-4 mr-2" %>
+      <%= t('my.skills.index.upload') %>
+    <% end %>
+  </div>
+
+  <% if @skills.any? %>
+    <div class="card-base overflow-hidden">
+      <table class="table-base w-full">
+        <thead class="table-header">
+          <tr>
+            <th class="table-th"><%= t('hub_skills.index.columns.skill') %></th>
+            <th class="table-th"><%= t('hub_skills.index.columns.version') %></th>
+            <th class="table-th"><%= t('hub_skills.index.columns.visibility') %></th>
+            <th class="table-th"><%= t('hub_skills.index.columns.updated') %></th>
+            <th class="table-th"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @skills.each do |skill| %>
+            <tr class="table-row">
+              <td class="table-td">
+                <div class="flex items-center gap-3">
+                  <span class="text-xl"><%= skill.emoji.presence || '📦' %></span>
+                  <div>
+                    <%= link_to skill.name, my_skill_path(skill), class: "font-medium text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))]" %>
+                    <% if skill.slug.present? %>
+                      <p class="text-xs text-[hsl(var(--muted-foreground))]"><%= skill.slug %></p>
+                    <% end %>
+                  </div>
+                </div>
+              </td>
+              <td class="table-td">
+                <% if skill.latest_version %>
+                  <span class="badge-base badge-secondary text-xs"><%= skill.latest_version.version %></span>
+                <% end %>
+              </td>
+              <td class="table-td">
+                <span class="badge-base <%= skill.visibility == 'public' ? 'badge-success' : 'badge-secondary' %> text-xs">
+                  <%= lucide_icon(skill.visibility == 'public' ? 'globe' : 'lock', class: "w-3 h-3 mr-1 inline") %>
+                  <%= skill.visibility %>
+                </span>
+              </td>
+              <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+                <%= time_ago_in_words(skill.updated_at) %>
+              </td>
+              <td class="table-td">
+                <div class="flex items-center gap-2">
+                  <%= link_to my_skill_path(skill), class: "btn-base btn-secondary btn-sm" do %>
+                    <%= lucide_icon "eye", class: "w-4 h-4" %>
+                  <% end %>
+                  <%= button_to my_skill_path(skill), method: :delete,
+                      data: { turbo_confirm: t('common.confirm') },
+                      class: "btn-base btn-ghost btn-sm text-[hsl(var(--destructive))]" do %>
+                    <%= lucide_icon "trash-2", class: "w-4 h-4" %>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="text-center py-16 text-[hsl(var(--muted-foreground))]">
+      <%= lucide_icon "package-plus", class: "w-12 h-12 mx-auto mb-4 opacity-50" %>
+      <p class="mb-4"><%= t('my.skills.index.empty') %></p>
+      <%= link_to new_my_skill_path, class: "btn-base btn-primary" do %>
+        <%= lucide_icon "upload", class: "w-4 h-4 mr-2" %>
+        <%= t('my.skills.index.upload') %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="mt-6">
+    <%= paginate @skills %>
+  </div>
+</div>

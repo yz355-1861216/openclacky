@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JSZip Test</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <h1>JSZip Test</h1>
+  <input type="file" id="folderInput" webkitdirectory multiple>
+  <button id="testBtn">Test ZIP Generation</button>
+  <pre id="output"></pre>
+
+  <script>
+    const output = document.getElementById('output');
+    const folderInput = document.getElementById('folderInput');
+    const testBtn = document.getElementById('testBtn');
+
+    let selectedFiles = [];
+
+    folderInput.addEventListener('change', (e) => {
+      selectedFiles = Array.from(e.target.files);
+      output.textContent += `\nSelected ${selectedFiles.length} files\n`;
+      selectedFiles.slice(0, 5).forEach(f => {
+        output.textContent += `  - ${f.name} (${f.size} bytes)\n`;
+      });
+    });
+
+    testBtn.addEventListener('click', async () => {
+      if (selectedFiles.length === 0) {
+        output.textContent += '\nNo files selected!\n';
+        return;
+      }
+
+      output.textContent += '\n--- Starting ZIP generation ---\n';
+
+      const zip = new JSZip();
+
+      for (const file of selectedFiles) {
+        const path = file.webkitRelativePath || file.name;
+        output.textContent += `Adding: ${path} (${file.size} bytes)\n`;
+        zip.file(path, file);
+      }
+
+      output.textContent += '\nZIP files: ' + Object.keys(zip.files).join(', ') + '\n';
+
+      output.textContent += '\nGenerating blob...\n';
+      const blob = await zip.generateAsync({ type: 'blob' });
+      output.textContent += `Blob size: ${blob.size} bytes\n`;
+
+      // Download the ZIP to verify
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'test.zip';
+      a.click();
+      URL.revokeObjectURL(url);
+
+      output.textContent += '\nZIP downloaded! Check your downloads folder.\n';
+    });
+  </script>
+</body>
+</html>

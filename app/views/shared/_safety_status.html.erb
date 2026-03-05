@@ -1,0 +1,18 @@
+<% status_class = case skill.safety_status
+   when 'harmless' then 'badge-success'
+   when 'suspicious' then 'badge-warning'
+   when 'malicious' then 'badge-error'
+   when 'scanning' then 'badge-info'
+   else 'badge-secondary'
+   end %>
+<% status_icon = case skill.safety_status
+   when 'harmless' then 'shield-check'
+   when 'suspicious' then 'alert-triangle'
+   when 'malicious' then 'shield-x'
+   when 'scanning' then 'loader'
+   else 'shield'
+   end %>
+<span class="badge-base <%= status_class %> text-xs" title="<%= t("hub_skills.safety.#{skill.safety_status}") %>">
+  <%= lucide_icon status_icon, class: "w-3 h-3 mr-1 inline" %>
+  <%= t("hub_skills.safety.#{skill.safety_status}") %>
+</span>

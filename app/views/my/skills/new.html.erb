@@ -1,0 +1,167 @@
+<div class="container mx-auto px-4 py-8 max-w-3xl">
+  <div class="mb-4">
+    <%= link_to my_skills_path, class: "flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('my.skills.index.title') %>
+    <% end %>
+  </div>
+
+  <h1 class="text-2xl font-semibold mb-6"><%= t('my.skills.new.title') %></h1>
+
+  <div data-controller="skill-upload"
+       data-skill-upload-cached-files-value="[]"
+       data-skill-upload-current-version-value="">
+  <%= form_with url: my_skills_path, method: :post, multipart: true,
+      data: { turbo: false } do |f| %>
+
+    <div class="card-base p-6 mb-6">
+      <div class="mb-4">
+        <h3 class="font-medium mb-2">上传方式</h3>
+        <div class="flex gap-4 mb-4">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="upload_type" value="zip" checked
+                   data-skill-upload-target="uploadType"
+                   data-action="change->skill-upload#switchUploadType"
+                   class="form-radio">
+            <span class="text-sm">ZIP 文件</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="upload_type" value="folder"
+                   data-skill-upload-target="uploadType"
+                   data-action="change->skill-upload#switchUploadType"
+                   class="form-radio">
+            <span class="text-sm">文件夹</span>
+          </label>
+        </div>
+      </div>
+
+      <%# ZIP 上传区域 %>
+      <div data-skill-upload-target="zipUpload">
+        <div class="border-2 border-dashed border-[hsl(var(--border))] rounded-lg p-8 text-center
+                    transition-colors hover:border-[hsl(var(--primary))]"
+             data-skill-upload-target="dropzone"
+             data-action="dragover->skill-upload#dragover dragleave->skill-upload#dragleave drop->skill-upload#drop">
+          <%= lucide_icon "upload-cloud", class: "w-12 h-12 mx-auto mb-3 text-[hsl(var(--muted-foreground))]" %>
+          <p class="text-[hsl(var(--muted-foreground))] mb-3">拖拽 ZIP 文件到此处，或点击选择</p>
+          <label class="btn-base btn-secondary cursor-pointer">
+            <%= lucide_icon "file-archive", class: "w-4 h-4 mr-2" %>
+            选择 ZIP 文件
+            <%= f.file_field :skill_zip, accept: '.zip',
+                class: 'hidden',
+                data: {
+                  skill_upload_target: "zipInput",
+                  action: "change->skill-upload#fileSelected"
+                } %>
+          </label>
+        </div>
+      </div>
+
+      <%# 文件夹上传区域 %>
+      <div data-skill-upload-target="folderUpload" class="hidden">
+        <div class="border-2 border-dashed border-[hsl(var(--border))] rounded-lg p-8 text-center
+                    transition-colors hover:border-[hsl(var(--primary))]">
+          <%= lucide_icon "folder-open", class: "w-12 h-12 mx-auto mb-3 text-[hsl(var(--muted-foreground))]" %>
+          <p class="text-[hsl(var(--muted-foreground))] mb-3">选择包含 SKILL.md 的文件夹</p>
+          <label class="btn-base btn-secondary cursor-pointer">
+            <%= lucide_icon "folder", class: "w-4 h-4 mr-2" %>
+            选择文件夹
+            <%= f.file_field :skill_files, multiple: true, webkitdirectory: true, directory: true,
+                class: 'hidden',
+                data: {
+                  skill_upload_target: "folderInput",
+                  action: "change->skill-upload#folderSelected"
+                } %>
+          </label>
+        </div>
+      </div>
+
+      <%# 文件预览 %>
+      <div data-skill-upload-target="preview" class="hidden mt-4">
+        <div class="p-4 bg-[hsl(var(--accent))] rounded-lg">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <%= lucide_icon "file-archive", class: "w-5 h-5 text-[hsl(var(--muted-foreground))]" %>
+              <div>
+                <p data-skill-upload-target="filename" class="font-medium text-sm"></p>
+                <p data-skill-upload-target="filesize" class="text-xs text-[hsl(var(--muted-foreground))]"></p>
+              </div>
+            </div>
+            <button type="button" data-action="click->skill-upload#clearFiles"
+                    class="text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]">
+              <%= lucide_icon "x", class: "w-4 h-4" %>
+            </button>
+          </div>
+
+          <%# SKILL.md 预览 %>
+          <div data-skill-upload-target="skillMdPreview" class="hidden mt-3 pt-3 border-t border-[hsl(var(--border))]">
+            <h4 class="text-sm font-medium mb-2">SKILL.md 信息</h4>
+            <div class="space-y-2 text-sm">
+              <div class="flex gap-2">
+                <span class="text-[hsl(var(--muted-foreground))] w-20">名称:</span>
+                <span data-skill-upload-target="skillName" class="font-medium"></span>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-[hsl(var(--muted-foreground))] w-20">版本:</span>
+                <span data-skill-upload-target="skillVersion" class="font-mono text-xs"></span>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-[hsl(var(--muted-foreground))] w-20">描述:</span>
+                <span data-skill-upload-target="skillDescription" class="text-[hsl(var(--muted-foreground))]"></span>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-[hsl(var(--muted-foreground))] w-20">文件数:</span>
+                <span data-skill-upload-target="fileCount"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <%# 错误提示 %>
+      <div data-skill-upload-target="error" class="hidden mt-4 p-4 bg-[hsl(var(--destructive))]/10 border border-[hsl(var(--destructive))] rounded-lg">
+        <div class="flex items-start gap-2">
+          <%= lucide_icon "alert-circle", class: "w-5 h-5 text-[hsl(var(--destructive))] flex-shrink-0 mt-0.5" %>
+          <div>
+            <p class="font-medium text-sm text-[hsl(var(--destructive))]">上传错误</p>
+            <p data-skill-upload-target="errorMessage" class="text-sm text-[hsl(var(--destructive))]/80 mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <%# 上传进度 %>
+      <div data-skill-upload-target="progress" class="hidden mt-4">
+        <div class="flex items-center justify-between mb-2 text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]">上传中...</span>
+          <span data-skill-upload-target="progressText" class="font-medium">0%</span>
+        </div>
+        <div class="h-2 bg-[hsl(var(--secondary))] rounded-full overflow-hidden">
+          <div data-skill-upload-target="progressBar"
+               class="h-full bg-[hsl(var(--primary))] transition-all duration-300"
+               style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-base p-4 mb-6">
+      <h3 class="font-medium mb-2 flex items-center gap-2">
+        <%= lucide_icon "info", class: "w-4 h-4 text-[hsl(var(--primary))]" %>
+        SKILL.md 要求
+      </h3>
+      <ul class="text-sm text-[hsl(var(--muted-foreground))] space-y-1 ml-6 list-disc">
+        <li>必须包含 YAML frontmatter（在文件开头用 <code>---</code> 包裹）</li>
+        <li>必填字段：<code>name</code>、<code>description</code>、<code>version</code></li>
+        <li>可选字段：<code>homepage</code>、<code>emoji</code></li>
+        <li>版本号必须符合语义化版本规范（如 1.0.0）</li>
+        <li>文件总大小不超过 50MB</li>
+        <li>仅支持文本文件（.md, .txt, .json, .js, .ts, .py, .rb 等）</li>
+      </ul>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <%= link_to t('common.cancel'), my_skills_path, class: "btn-base btn-secondary" %>
+      <%= f.submit t('my.skills.new.submit'), class: "btn-base btn-primary",
+          data: { skill_upload_target: "submit" }, disabled: true %>
+    </div>
+  <% end %>
+  </div>
+</div>

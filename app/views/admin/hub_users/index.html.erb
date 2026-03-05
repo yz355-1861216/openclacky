@@ -1,0 +1,57 @@
+<div class="container mx-auto px-4 py-6">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">User Management</h1>
+  </div>
+
+  <div class="card-base overflow-hidden">
+    <table class="table-base w-full">
+      <thead class="table-header">
+        <tr>
+          <th class="table-th">User</th>
+          <th class="table-th">Role</th>
+          <th class="table-th">Status</th>
+          <th class="table-th">Skills</th>
+          <th class="table-th">Joined</th>
+          <th class="table-th"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr class="table-row <%= 'opacity-50' if user.banned? %>">
+            <td class="table-td">
+              <div>
+                <div class="font-medium"><%= user.name %></div>
+                <div class="text-xs text-[hsl(var(--muted-foreground))]"><%= user.email %></div>
+              </div>
+            </td>
+            <td class="table-td">
+              <span class="badge-base badge-secondary text-xs"><%= user.role %></span>
+            </td>
+            <td class="table-td">
+              <% if user.banned? %>
+                <span class="badge-base badge-error text-xs">Banned</span>
+              <% else %>
+                <span class="badge-base badge-success text-xs">Active</span>
+              <% end %>
+            </td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <%= user.skills.count %>
+            </td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <%= user.created_at.strftime('%Y-%m-%d') %>
+            </td>
+            <td class="table-td">
+              <%= link_to admin_hub_user_path(user), class: "btn-base btn-secondary btn-sm" do %>
+                <%= lucide_icon "eye", class: "w-4 h-4" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <%= paginate @users %>
+  </div>
+</div>

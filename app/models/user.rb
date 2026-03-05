@@ -40,6 +40,13 @@ class User < ApplicationRecord
   has_many :distributions, dependent: :destroy
   has_many :license_plans, dependent: :destroy
 
+  # ClawHub associations
+  has_many :skill_download_events, dependent: :nullify
+
+  # ClawHub roles
+  ROLES = %w[user moderator admin]
+  validates :role, inclusion: { in: ROLES }, allow_nil: false
+
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
 
   validates :password, allow_nil: true, length: { minimum: MIN_PASSWORD }, if: :password_required?
@@ -103,6 +110,19 @@ class User < ApplicationRecord
   def password_required?
     return false if oauth_user?
     password_digest.blank? || password.present?
+  end
+
+  # ClawHub role methods
+  def moderator?
+    role.in?(%w[moderator admin])
+  end
+
+  def hub_admin?
+    role == 'admin'
+  end
+
+  def banned?
+    banned_at.present?
   end
 
   # write your own code here

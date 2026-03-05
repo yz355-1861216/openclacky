@@ -1,0 +1,56 @@
+<div class="container mx-auto px-4 py-6">
+  <h1 class="text-2xl font-semibold mb-6">Safety Reports</h1>
+
+  <div class="flex gap-2 mb-4">
+    <%= link_to admin_skill_safety_reports_path, class: "btn-base #{params[:result].blank? ? 'btn-primary' : 'btn-secondary'} btn-sm" do %>
+      All
+    <% end %>
+    <% %w[harmless suspicious malicious].each do |result| %>
+      <%= link_to admin_skill_safety_reports_path(result: result),
+          class: "btn-base #{params[:result] == result ? 'btn-primary' : 'btn-secondary'} btn-sm" do %>
+        <%= result.capitalize %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="card-base overflow-hidden">
+    <table class="table-base w-full">
+      <thead class="table-header">
+        <tr>
+          <th class="table-th">Skill</th>
+          <th class="table-th">Scanner</th>
+          <th class="table-th">Result</th>
+          <th class="table-th">Scanned</th>
+          <th class="table-th"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @reports.each do |report| %>
+          <tr class="table-row">
+            <td class="table-td">
+              <span class="font-medium text-sm"><%= report.skill.slug || report.skill.name %></span>
+            </td>
+            <td class="table-td text-sm"><%= report.scanner %></td>
+            <td class="table-td">
+              <span class="badge-base <%= report.result == 'harmless' ? 'badge-success' : (report.result == 'suspicious' ? 'badge-warning' : 'badge-error') %> text-xs">
+                <%= report.result %>
+              </span>
+            </td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <%= time_ago_in_words(report.scanned_at) %>
+            </td>
+            <td class="table-td">
+              <%= link_to admin_skill_safety_report_path(report), class: "btn-base btn-secondary btn-sm" do %>
+                <%= lucide_icon "eye", class: "w-4 h-4" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <%= paginate @reports %>
+  </div>
+</div>

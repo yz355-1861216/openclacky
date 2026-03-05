@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_03_04_033006) do
+ActiveRecord::Schema[7.2].define(version: 2026_03_04_105838) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -231,6 +231,117 @@ ActiveRecord::Schema[7.2].define(version: 2026_03_04_033006) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "skill_audit_logs", force: :cascade do |t|
+    t.bigint "actor_id", null: false
+    t.string "actor_type", null: false
+    t.string "action", null: false
+    t.string "target_type"
+    t.bigint "target_id"
+    t.jsonb "metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["actor_id", "actor_type"], name: "index_skill_audit_logs_on_actor_id_and_actor_type"
+    t.index ["created_at"], name: "index_skill_audit_logs_on_created_at"
+    t.index ["target_id", "target_type"], name: "index_skill_audit_logs_on_target_id_and_target_type"
+  end
+
+  create_table "skill_badges", force: :cascade do |t|
+    t.bigint "skill_id", null: false
+    t.string "badge_type", null: false
+    t.bigint "granted_by_id", null: false
+    t.datetime "granted_at", null: false
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["granted_by_id"], name: "index_skill_badges_on_granted_by_id"
+    t.index ["skill_id", "badge_type"], name: "index_skill_badges_on_skill_id_and_badge_type", unique: true, where: "(revoked_at IS NULL)"
+    t.index ["skill_id"], name: "index_skill_badges_on_skill_id"
+  end
+
+  create_table "skill_daily_stats", force: :cascade do |t|
+    t.bigint "skill_id", null: false
+    t.date "date", null: false
+    t.integer "download_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["skill_id", "date"], name: "index_skill_daily_stats_on_skill_id_and_date", unique: true
+    t.index ["skill_id"], name: "index_skill_daily_stats_on_skill_id"
+  end
+
+  create_table "skill_download_events", force: :cascade do |t|
+    t.bigint "skill_id", null: false
+    t.bigint "skill_version_id", null: false
+    t.bigint "user_id"
+    t.string "ip_address"
+    t.datetime "downloaded_at", null: false
+    t.boolean "processed", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["processed"], name: "index_skill_download_events_on_processed"
+    t.index ["skill_id", "ip_address", "downloaded_at"], name: "idx_on_skill_id_ip_address_downloaded_at_9033e1b654"
+    t.index ["skill_id", "user_id", "downloaded_at"], name: "idx_on_skill_id_user_id_downloaded_at_6ba2b8d2f9"
+    t.index ["skill_id"], name: "index_skill_download_events_on_skill_id"
+    t.index ["skill_version_id"], name: "index_skill_download_events_on_skill_version_id"
+    t.index ["user_id"], name: "index_skill_download_events_on_user_id"
+  end
+
+  create_table "skill_files", force: :cascade do |t|
+    t.bigint "skill_version_id", null: false
+    t.string "path", null: false
+    t.string "content_type"
+    t.integer "size"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["skill_version_id", "path"], name: "index_skill_files_on_skill_version_id_and_path", unique: true
+    t.index ["skill_version_id"], name: "index_skill_files_on_skill_version_id"
+  end
+
+  create_table "skill_reserved_slugs", force: :cascade do |t|
+    t.string "slug", null: false
+    t.bigint "user_id"
+    t.datetime "reserved_until", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_skill_reserved_slugs_on_slug", unique: true
+    t.index ["user_id"], name: "index_skill_reserved_slugs_on_user_id"
+  end
+
+  create_table "skill_safety_reports", force: :cascade do |t|
+    t.bigint "skill_id", null: false
+    t.bigint "skill_version_id", null: false
+    t.string "scanner", null: false
+    t.string "result", null: false
+    t.jsonb "raw_data"
+    t.datetime "scanned_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["skill_id", "scanner", "scanned_at"], name: "idx_on_skill_id_scanner_scanned_at_3e942d4ba1"
+    t.index ["skill_id"], name: "index_skill_safety_reports_on_skill_id"
+    t.index ["skill_version_id"], name: "index_skill_safety_reports_on_skill_version_id"
+  end
+
+  create_table "skill_trending_snapshots", force: :cascade do |t|
+    t.bigint "skill_id", null: false
+    t.float "score", null: false
+    t.integer "rank", null: false
+    t.datetime "computed_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["computed_at", "rank"], name: "index_skill_trending_snapshots_on_computed_at_and_rank"
+    t.index ["skill_id"], name: "index_skill_trending_snapshots_on_skill_id"
+  end
+
+  create_table "skill_version_tags", force: :cascade do |t|
+    t.bigint "skill_id", null: false
+    t.bigint "skill_version_id", null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["skill_id", "name"], name: "index_skill_version_tags_on_skill_id_and_name", unique: true
+    t.index ["skill_id"], name: "index_skill_version_tags_on_skill_id"
+    t.index ["skill_version_id"], name: "index_skill_version_tags_on_skill_version_id"
+  end
+
   create_table "skill_versions", force: :cascade do |t|
     t.bigint "skill_id"
     t.string "version"
@@ -240,6 +351,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_03_04_033006) do
     t.datetime "published_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "zip_filename"
+    t.integer "zip_size"
+    t.integer "file_count"
     t.index ["skill_id"], name: "index_skill_versions_on_skill_id"
   end
 
@@ -254,7 +368,23 @@ ActiveRecord::Schema[7.2].define(version: 2026_03_04_033006) do
     t.jsonb "metadata", default: {}
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "slug"
+    t.string "visibility", default: "private", null: false
+    t.string "hub_status", default: "active", null: false
+    t.string "safety_status", default: "pending", null: false
+    t.string "homepage"
+    t.string "emoji"
+    t.string "fingerprint"
+    t.integer "download_count", default: 0, null: false
+    t.datetime "deleted_at"
+    t.tsvector "search_vector"
+    t.index ["deleted_at"], name: "index_skills_on_deleted_at"
+    t.index ["hub_status"], name: "index_skills_on_hub_status"
+    t.index ["safety_status"], name: "index_skills_on_safety_status"
+    t.index ["search_vector"], name: "index_skills_on_search_vector", using: :gin
+    t.index ["slug"], name: "index_skills_on_slug", unique: true
     t.index ["user_id"], name: "index_skills_on_user_id"
+    t.index ["visibility"], name: "index_skills_on_visibility"
   end
 
   create_table "users", force: :cascade do |t|
@@ -266,11 +396,26 @@ ActiveRecord::Schema[7.2].define(version: 2026_03_04_033006) do
     t.string "uid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "role", default: "user", null: false
+    t.datetime "banned_at"
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["role"], name: "index_users_on_role"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "admin_oplogs", "administrators"
   add_foreign_key "sessions", "users"
+  add_foreign_key "skill_badges", "skills"
+  add_foreign_key "skill_daily_stats", "skills"
+  add_foreign_key "skill_download_events", "skill_versions"
+  add_foreign_key "skill_download_events", "skills"
+  add_foreign_key "skill_download_events", "users"
+  add_foreign_key "skill_files", "skill_versions"
+  add_foreign_key "skill_reserved_slugs", "users"
+  add_foreign_key "skill_safety_reports", "skill_versions"
+  add_foreign_key "skill_safety_reports", "skills"
+  add_foreign_key "skill_trending_snapshots", "skills"
+  add_foreign_key "skill_version_tags", "skill_versions"
+  add_foreign_key "skill_version_tags", "skills"
 end

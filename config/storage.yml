@@ -16,3 +16,6 @@ storage_bucket:
   secret_access_key: <%= ENV.fetch("STORAGE_BUCKET_SECRET_ACCESS_KEY", "") %>
   region: <%= ENV.fetch("STORAGE_BUCKET_REGION", "") %>
   bucket: <%= ENV.fetch("STORAGE_BUCKET_NAME", "") %>
+  http_open_timeout: 10
+  http_read_timeout: 30
+  ssl_verify_peer: false

@@ -1,0 +1,35 @@
+<tr class="table-row hover:bg-[hsl(var(--accent))] transition-colors">
+  <td class="table-td">
+    <div class="flex items-center gap-3">
+      <span class="text-2xl"><%= skill.emoji.presence || '📦' %></span>
+      <div>
+        <div class="flex items-center gap-2">
+          <%= link_to skill.slug, hub_skill_path(skill.slug), class: "font-medium text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))]" %>
+          <% skill.active_badges.each do |badge| %>
+            <%= render 'shared/skill_badge', badge: badge %>
+          <% end %>
+        </div>
+        <p class="text-xs text-[hsl(var(--muted-foreground))] truncate max-w-xs"><%= skill.description %></p>
+      </div>
+    </div>
+  </td>
+  <td class="table-td">
+    <% if skill.latest_version %>
+      <span class="badge-base badge-secondary text-xs"><%= skill.latest_version.version %></span>
+    <% end %>
+  </td>
+  <td class="table-td text-right text-sm text-[hsl(var(--muted-foreground))]">
+    <%= number_with_delimiter(skill.download_count) %>
+  </td>
+  <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+    <%= time_ago_in_words(skill.updated_at) %>
+  </td>
+  <td class="table-td">
+    <div class="flex items-center gap-2">
+      <%= render 'shared/safety_status', skill: skill %>
+      <%= link_to hub_skill_path(skill.slug), class: "btn-base btn-secondary btn-sm" do %>
+        <%= lucide_icon "eye", class: "w-4 h-4" %>
+      <% end %>
+    </div>
+  </td>
+</tr>

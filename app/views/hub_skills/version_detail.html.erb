@@ -1,0 +1,17 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+  <div class="mb-4">
+    <%= link_to versions_hub_skill_path(@skill.slug), class: "flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('hub_skills.show.versions') %>
+    <% end %>
+  </div>
+
+  <div class="flex items-center justify-between mb-4">
+    <h1 class="text-xl font-semibold"><%= @skill.slug %>@<%= @skill_version.version %></h1>
+  </div>
+
+  <div class="card-base p-4">
+    <h2 class="font-medium mb-3"><%= t('hub_skills.show.files') %></h2>
+    <%= render 'file_tree', files: @files %>
+  </div>
+</div>

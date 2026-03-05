@@ -1,0 +1,47 @@
+<div class="container mx-auto px-4 py-6">
+  <h1 class="text-2xl font-semibold mb-6">Skill Audit Logs</h1>
+
+  <div class="card-base overflow-hidden">
+    <table class="table-base w-full">
+      <thead class="table-header">
+        <tr>
+          <th class="table-th">Action</th>
+          <th class="table-th">Actor</th>
+          <th class="table-th">Target</th>
+          <th class="table-th">Metadata</th>
+          <th class="table-th">Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @logs.each do |log| %>
+          <tr class="table-row">
+            <td class="table-td">
+              <code class="text-xs bg-[hsl(var(--accent))] px-2 py-0.5 rounded"><%= log.action %></code>
+            </td>
+            <td class="table-td text-sm">
+              <% if log.actor %>
+                <span class="text-[hsl(var(--muted-foreground))]"><%= log.actor_type %>:</span>
+                <%= log.actor.respond_to?(:email) ? log.actor.email : log.actor_id %>
+              <% end %>
+            </td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <% if log.target_type %>
+                <%= log.target_type %>#<%= log.target_id %>
+              <% end %>
+            </td>
+            <td class="table-td text-xs text-[hsl(var(--muted-foreground))] max-w-xs truncate">
+              <%= log.metadata.to_json if log.metadata %>
+            </td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <%= time_ago_in_words(log.created_at) %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <%= paginate @logs %>
+  </div>
+</div>

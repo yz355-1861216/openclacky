@@ -1,0 +1,23 @@
+<div class="container mx-auto px-4 py-6 max-w-2xl">
+  <h1 class="text-2xl font-semibold mb-6">Upload Public Skill</h1>
+
+  <%= form_with url: admin_hub_skills_path, method: :post, multipart: true do |f| %>
+    <div class="card-base p-6 mb-4">
+      <div class="mb-4">
+        <label class="form-label">ZIP File</label>
+        <%= f.file_field :skill_zip, accept: '.zip', class: "form-input" %>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Visibility</label>
+        <%= f.select :visibility, [['Public', 'public'], ['Private', 'private']],
+            { selected: 'public' }, class: "form-select" %>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <%= link_to t('common.cancel'), admin_hub_skills_path, class: "btn-base btn-secondary" %>
+      <%= f.submit 'Upload Skill', class: "btn-base btn-primary" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,9 @@
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
+  <% if tag.name == 'latest' %>
+    bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]
+  <% else %>
+    bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]
+  <% end %>">
+  <%= lucide_icon "tag", class: "w-3 h-3 mr-1 inline" %>
+  <%= tag.name %>
+</span>

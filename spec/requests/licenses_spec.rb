@@ -22,17 +22,5 @@ RSpec.describe "Licenses", type: :request do
     end
   end
 
-  describe "GET /licenses/new" do
-    it "returns http success" do
-      get new_license_path(license_plan_id: license_plan.id)
-      expect(response).to be_success_with_view_check('new')
-    end
-  end
-
-  describe "POST /licenses" do
-    it "creates a new license" do
-      post licenses_path, params: { license: { license_plan_id: license_plan.id, count: 1 } }
-      expect(response).to redirect_to(license_plan_path(license_plan))
-    end
-  end
+  # Write operations are now admin-only — user routes are read-only
 end

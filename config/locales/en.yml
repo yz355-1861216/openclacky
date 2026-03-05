@@ -280,6 +280,10 @@ en:
       no_distributions_title: "No Distributions Yet"
       no_distributions_description: "Create your first distribution package to bundle and brand your encrypted skills for distribution to customers."
       create_first: "Create First Distribution"
+      col_name: "Name"
+      col_package: "Package"
+      col_skills: "Skills"
+      col_updated: "Updated"
       package: "Package"
       skills_count: "Skills"
     new:
@@ -367,6 +371,12 @@ en:
       skill: "skill"
       licenses_generated: "licenses generated"
       license_generated: "license generated"
+      no_licenses_yet: "No licenses generated yet"
+      col_plan: "Plan"
+      col_type: "Type"
+      col_seats: "Seats"
+      col_validity: "Validity"
+      col_licenses: "Keys"
       view: "View"
       edit: "Edit"
       no_plans_title: "No License Plans Yet"
@@ -449,6 +459,7 @@ en:
       expires: "Expires"
       actions: "Actions"
       no_licenses_title: "No Licenses Yet"
+      total_count: "total"
       no_licenses_description: "Create a license plan and generate keys to get started."
       view_plans: "View License Plans"
     new:
@@ -484,6 +495,16 @@ en:
       activated_label: "Activated"
       last_seen: "Last seen"
       plan_info: "License Plan"
+      device_id: "Device ID"
+      no_devices_hint: "Devices will appear here after the first activation"
+      devices_used: "used"
+      slots_remaining: "remaining"
+      skills_label: "skills"
+      expired_label: "Expired"
+      remaining: "remaining"
+      included_skills: "Included Skills"
+      timeline: "Timeline"
+      device_usage: "Device Usage"
       plan_name: "Plan Name"
       plan_type: "Plan Type"
       included_skills_count: "Included Skills"
@@ -883,6 +904,61 @@ en:
         delete_failed: "Failed to delete administrator."
 
     # Admin Operation Logs
+
+    # Admin License Plans
+    license_plans:
+      index:
+        title: "License Plans"
+        new: "New License Plan"
+        owner: "Owner"
+        name: "Name"
+        type: "Type"
+        licenses: "Licenses"
+        created: "Created"
+        annual: "Annual"
+        trial: "Trial"
+        total: "Total"
+        search_placeholder: "Search by name..."
+        empty: "No license plans found"
+      new:
+        title: "New License Plan"
+        back: "Back to License Plans"
+      edit:
+        title: "Edit License Plan"
+        back: "Back to License Plan"
+      show:
+        back: "Back to License Plans"
+        owner: "Owner"
+        generate_keys: "Generate Keys"
+        delete_confirm: "Delete this license plan? All associated licenses will be deleted."
+      form:
+        owner_section: "Owner"
+        owner: "Assign to User"
+        select_user: "Select a user..."
+        no_skills: "No skills available"
+
+    # Admin Licenses
+    licenses:
+      index:
+        title: "Licenses"
+        new: "Generate Keys"
+        owner: "Owner"
+        empty: "No licenses found"
+      new:
+        title: "Generate License Keys"
+        back: "Back to Licenses"
+        description: "Batch generate license keys for a license plan"
+        plan_prompt: "Select License Plan"
+        select_plan: "Select a plan..."
+        plan_summary: "Plan Summary"
+        count: "Number of Keys"
+        count_help: "Generate 1-1000 license keys at once"
+        submit: "Generate Keys"
+      show:
+        back: "Back to Licenses"
+        owner: "Owner"
+        delete_confirm: "Delete this license? This cannot be undone."
+
     admin_oplogs:
       index:
         title: "Operation Logs"

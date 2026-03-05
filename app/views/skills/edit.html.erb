@@ -10,80 +10,240 @@
     <p class="text-secondary text-lg"><%= t('skills.edit.description') %></p>
   </div>
 
-  <% if @skill.encrypted? %>
-    <div class="alert-warning mb-6">
-      <%= lucide_icon "alert-triangle", class: "w-5 h-5 inline-block mr-2" %>
-      <strong><%= t('skills.form.encryption_note') %></strong> <%= t('skills.show.alerts.encrypted_warning') %>
-    </div>
-  <% end %>
+  <div data-controller="skill-upload"
+       data-skill-upload-cached-files-value="<%= session[:skill_upload_cache]&.to_json || '[]' %>"
+       data-skill-upload-current-version-value="<%= @skill.latest_version&.version || @skill.version %>">
+  <%= form_with model: @skill, local: true, multipart: true,
+      data: {
+        action: "submit->skill-upload#handleSubmit",
+        turbo: false
+      } do |f| %>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-  <div class="card">
-    <div class="card-body">
-      <%= form_with model: @skill, local: true, class: "space-y-6" do |f| %>
-        <div>
-          <%= f.label :name, t('skills.form.name'), class: "form-label" %>
-          <%= f.text_field :name, 
-                           placeholder: t('skills.form.name_placeholder'), 
-                           class: "form-input",
-                           required: true %>
-          <% if @skill.errors[:name].any? %>
-            <p class="form-error"><%= @skill.errors[:name].first %></p>
-          <% end %>
+      <%# Left: metadata fields %>
+      <div class="space-y-6">
+
+        <%# SLUG (readonly) %>
+        <div class="card">
+          <div class="card-body">
+            <label class="form-label text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-foreground))]">SLUG</label>
+            <div class="form-input bg-[hsl(var(--accent))] text-[hsl(var(--muted-foreground))] cursor-not-allowed flex items-center gap-2">
+              <%= lucide_icon "lock", class: "w-4 h-4 flex-shrink-0" %>
+              <span class="font-mono text-sm"><%= @skill.slug %></span>
+            </div>
+            <p class="form-help text-xs">Slug cannot be changed after creation.</p>
+          </div>
         </div>
 
-        <div>
-          <%= f.label :description, t('skills.form.description_label'), class: "form-label" %>
-          <%= f.text_area :description, 
-                          rows: 4,
-                          placeholder: t('skills.form.description_placeholder'), 
-                          class: "form-textarea" %>
-          <p class="form-help"><%= t('skills.form.description_help') %></p>
-          <% if @skill.errors[:description].any? %>
-            <p class="form-error"><%= @skill.errors[:description].first %></p>
-          <% end %>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <%= f.label :version, t('skills.form.version'), class: "form-label" %>
-            <%= f.text_field :version, 
-                             placeholder: t('skills.form.version_placeholder'), 
+        <%# DISPLAY NAME %>
+        <div class="card">
+          <div class="card-body">
+            <%= f.label :name, "DISPLAY NAME", class: "form-label text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-foreground))]" %>
+            <%= f.text_field :name,
+                             placeholder: "My skill",
                              class: "form-input",
                              required: true %>
-            <p class="form-help"><%= t('skills.form.version_help') %></p>
+            <% if @skill.errors[:name].any? %>
+              <p class="form-error"><%= @skill.errors[:name].first %></p>
+            <% end %>
+          </div>
+        </div>
+
+        <%# VERSION %>
+        <div class="card">
+          <div class="card-body">
+            <%= f.label :version, "NEW VERSION", class: "form-label text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-foreground))]" %>
+            <% current_version = @skill.latest_version&.version || @skill.version %>
+            <% suggested_version = begin
+                 parts = current_version.split('.')
+                 parts[-1] = (parts[-1].to_i + 1).to_s
+                 parts.join('.')
+               rescue
+                 "1.0.1"
+               end %>
+            <%= f.text_field :version,
+                             value: suggested_version,
+                             class: "form-input",
+                             required: true,
+                             data: { skill_upload_target: "versionInput" } %>
+            <p class="form-help text-xs">当前版本: <span class="font-mono font-semibold"><%= current_version %></span>，新版本必须更大（如 <span class="font-mono"><%= suggested_version %></span>）。上传文件后会从 SKILL.md 自动读取版本号。</p>
             <% if @skill.errors[:version].any? %>
               <p class="form-error"><%= @skill.errors[:version].first %></p>
             <% end %>
           </div>
+        </div>
 
-          <div>
-            <%= f.label :status, t('skills.form.status'), class: "form-label" %>
-            <%= f.select :status, 
-                         [[t('skills.form.status_options.draft'), 'draft'], [t('skills.form.status_options.protected'), 'protected'], [t('skills.form.status_options.published'), 'published']], 
+        <%# STATUS %>
+        <div class="card">
+          <div class="card-body">
+            <%= f.label :status, "STATUS", class: "form-label text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-foreground))]" %>
+            <%= f.select :status,
+                         [["Draft", "draft"], ["Protected", "protected"], ["Published", "published"]],
                          {},
                          class: "form-select" %>
-            <p class="form-help"><%= t('skills.form.status_help') %></p>
           </div>
         </div>
 
-        <div>
-          <%= f.label :source_data, t('skills.form.source_data'), class: "form-label" %>
-          <%= f.text_area :source_data, 
-                          rows: 12,
-                          value: JSON.pretty_generate(@skill.source_data || {}),
-                          placeholder: t('skills.form.source_data_placeholder'), 
-                          class: "form-textarea font-mono text-sm" %>
-          <p class="form-help"><%= t('skills.form.source_data_help') %></p>
-          <% if @skill.errors[:source_data].any? %>
-            <p class="form-error"><%= @skill.errors[:source_data].first %></p>
-          <% end %>
+        <%# DESCRIPTION %>
+        <div class="card">
+          <div class="card-body">
+            <%= f.label :description, "DESCRIPTION", class: "form-label text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-foreground))]" %>
+            <%= f.text_area :description,
+                            rows: 4,
+                            placeholder: "Describe what this skill does...",
+                            class: "form-textarea" %>
+          </div>
         </div>
 
-        <div class="flex items-center gap-4">
-          <%= f.submit t('skills.form.update_submit'), class: "btn-gradient" %>
-          <%= link_to t('skills.form.cancel'), skill_path(@skill), class: "btn-ghost" %>
+      </div>
+
+      <%# Right: upload new version %>
+      <div class="space-y-6">
+
+        <%# Hidden ZIP input — JS builds and injects the ZIP here before submit %>
+        <%= f.file_field :skill_zip, class: "hidden", data: { skill_upload_target: "zipInput" } %>
+
+        <%# Upload new version %>
+        <div class="card" data-skill-upload-target="dropzone"
+             data-action="dragover->skill-upload#dragover dragleave->skill-upload#dragleave drop->skill-upload#drop">
+          <div class="card-body">
+            <h3 class="font-semibold mb-3">Upload New Version</h3>
+            <div class="border-2 border-dashed border-[hsl(var(--border))] rounded-lg p-6 text-center transition-colors">
+              <%= lucide_icon "upload-cloud", class: "w-10 h-10 mx-auto mb-2 text-[hsl(var(--muted-foreground))]" %>
+              <p class="text-sm mb-3 text-[hsl(var(--muted-foreground))]">Drop a folder or ZIP file here</p>
+              <label class="btn-base btn-secondary cursor-pointer">
+                <%= lucide_icon "folder-open", class: "w-4 h-4 mr-2" %>
+                Choose folder
+                <%= f.file_field :skill_files, multiple: true, webkitdirectory: true, directory: true,
+                    class: 'hidden',
+                    data: {
+                      skill_upload_target: "folderInput",
+                      action: "change->skill-upload#folderSelected"
+                    } %>
+              </label>
+            </div>
+          </div>
         </div>
-      <% end %>
+
+        <%# File list preview %>
+        <div data-skill-upload-target="fileList" class="hidden card">
+          <div class="card-body">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-medium" data-skill-upload-target="folderName">New Version Files</h3>
+              <div class="flex items-center gap-3">
+                <span class="text-sm text-[hsl(var(--muted-foreground))]">
+                  <span data-skill-upload-target="fileCount">0</span> files ·
+                  <span data-skill-upload-target="filesize">0 KB</span>
+                </span>
+                <button type="button" class="text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
+                        data-action="click->skill-upload#clearFiles">
+                  <%= lucide_icon "x", class: "w-4 h-4" %>
+                </button>
+              </div>
+            </div>
+            <div class="space-y-0.5 max-h-72 overflow-y-auto font-mono text-xs bg-[hsl(var(--accent))] rounded p-3"
+                 data-skill-upload-target="fileListContent">
+            </div>
+          </div>
+        </div>
+
+        <%# SKILL.md preview %>
+        <div data-skill-upload-target="skillMdPreview" class="hidden card">
+          <div class="card-body">
+            <h4 class="font-medium mb-3">SKILL.md Preview</h4>
+            <div class="space-y-2 text-sm">
+              <div class="flex gap-2">
+                <span class="text-[hsl(var(--muted-foreground))] w-24">名称:</span>
+                <span data-skill-upload-target="skillName" class="font-medium"></span>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-[hsl(var(--muted-foreground))] w-24">版本:</span>
+                <span data-skill-upload-target="skillVersion" class="font-mono text-xs"></span>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-[hsl(var(--muted-foreground))] w-24">描述:</span>
+                <span data-skill-upload-target="skillDescription"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <%# Current version info %>
+        <% latest = @skill.latest_version %>
+        <% if latest&.skill_files&.any? %>
+          <div class="card">
+            <div class="card-body">
+              <h4 class="font-semibold mb-3 text-xs uppercase tracking-wide text-[hsl(var(--muted-foreground))]">Current Version</h4>
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-[hsl(var(--muted-foreground))]">Version</span>
+                  <span class="font-mono text-xs"><%= latest.version %></span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[hsl(var(--muted-foreground))]">Files</span>
+                  <span><%= latest.skill_files.count %></span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[hsl(var(--muted-foreground))]">Published</span>
+                  <span><%= latest.published_at&.strftime("%Y-%m-%d") || "Draft" %></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <%# Error display %>
+        <div data-skill-upload-target="error" class="hidden card">
+          <div class="card-body">
+            <div class="flex items-start gap-2">
+              <%= lucide_icon "alert-circle", class: "w-5 h-5 text-[hsl(var(--destructive))]" %>
+              <div>
+                <p class="font-medium text-sm text-[hsl(var(--destructive))]">上传错误</p>
+                <p data-skill-upload-target="errorMessage" class="text-sm mt-1 text-[hsl(var(--destructive))]"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
+
+    <%# CHANGELOG - full width %>
+    <div class="mt-6 card">
+      <div class="card-body">
+        <%= f.label :changelog, "CHANGELOG", class: "form-label text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-foreground))]" %>
+        <%= f.text_area :changelog,
+                        rows: 6,
+                        placeholder: "Describe what changed in this version...",
+                        class: "form-textarea",
+                        data: { skill_upload_target: "changelogInput" } %>
+        <p class="form-help text-xs mt-2">Describe the changes in this new version.</p>
+      </div>
+    </div>
+
+    <%# Validation %>
+    <div class="mt-6 card" data-skill-upload-target="validation">
+      <div class="card-body">
+        <h3 class="font-semibold mb-3">Validation</h3>
+        <div class="space-y-2 text-sm text-[hsl(var(--muted-foreground))]" data-skill-upload-target="validationMessages">
+          <p class="text-[hsl(var(--primary))] text-sm">✓ Ready to update.</p>
+        </div>
+      </div>
+    </div>
+
+    <%# Errors %>
+    <% if @skill.errors.any? %>
+      <div class="mt-6 alert-danger">
+        <%= lucide_icon "alert-circle", class: "w-5 h-5 inline-block mr-2" %>
+        <%= @skill.errors.full_messages.first %>
+      </div>
+    <% end %>
+
+    <%# Submit %>
+    <div class="mt-6 flex items-center justify-end gap-4">
+      <%= link_to "Cancel", skill_path(@skill), class: "btn-ghost" %>
+      <%= f.submit "Update skill", class: "btn-gradient", data: { skill_upload_target: "submit" } %>
+    </div>
+  <% end %>
   </div>
 </div>

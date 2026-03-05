@@ -52,6 +52,99 @@
 <section id="features" class="section-spacing bg-surface">
   <div class="container-wide">
     <div class="text-center max-w-3xl mx-auto mb-16">
+
+<!-- ClawHub Registry Section -->
+<section class="section-spacing bg-[hsl(var(--background))]">
+  <div class="container-wide">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-heading font-bold text-primary mb-4">
+        <span class="text-gradient">ClawHub</span> Skill Registry
+      </h2>
+      <p class="text-xl text-secondary mb-8">
+        Discover, share, and download AI Agent skills — like npm, but for AI
+      </p>
+
+      <div class="flex justify-center">
+        <div data-controller="skill-search" class="w-full max-w-lg">
+          <div class="flex gap-2">
+            <input type="text"
+                   data-skill-search-target="input"
+                   data-action="input->skill-search#search"
+                   placeholder="<%= t('hub_skills.index.search_placeholder') %>"
+                   class="form-input flex-1" />
+            <%= link_to t('hub_skills.index.title'), hub_skills_path, class: "btn-base btn-primary" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%# Trending Skills %>
+    <% trending = SkillTrendingSnapshot.top(6).includes(:skill) %>
+    <% if trending.any? %>
+      <div class="mb-12">
+        <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
+          <%= lucide_icon "trending-up", class: "w-5 h-5 text-[hsl(var(--warning))]" %>
+          Trending Skills
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <% trending.each do |snapshot| %>
+            <% skill = snapshot.skill %>
+            <%= link_to hub_skill_path(skill.slug), class: "card-base p-4 hover:border-[hsl(var(--primary))] transition-colors" do %>
+              <div class="flex items-start gap-3">
+                <span class="text-2xl"><%= skill.emoji || '📦' %></span>
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium truncate"><%= skill.slug %></div>
+                  <p class="text-xs text-[hsl(var(--muted-foreground))] truncate mt-0.5"><%= skill.description %></p>
+                  <div class="flex items-center gap-3 mt-2 text-xs text-[hsl(var(--muted-foreground))]">
+                    <%= lucide_icon "download", class: "w-3 h-3" %>
+                    <%= number_with_delimiter(skill.download_count) %>
+                    <span class="ml-auto">#<%= snapshot.rank %></span>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Featured Skills %>
+    <% featured = Skill.public_skills.hub_active.highlighted.limit(3) %>
+    <% if featured.any? %>
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
+          <%= lucide_icon "star", class: "w-5 h-5 text-[hsl(var(--warning))]" %>
+          Featured Skills
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <% featured.each do |skill| %>
+            <%= link_to hub_skill_path(skill.slug), class: "card-base p-4 hover:border-[hsl(var(--primary))] transition-colors" do %>
+              <div class="flex items-start gap-3">
+                <span class="text-2xl"><%= skill.emoji || '📦' %></span>
+                <div>
+                  <div class="font-medium"><%= skill.slug %></div>
+                  <p class="text-xs text-[hsl(var(--muted-foreground))] mt-0.5"><%= skill.description %></p>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="text-center">
+      <%= link_to hub_skills_path, class: "btn-base btn-secondary" do %>
+        <%= lucide_icon "package-search", class: "w-4 h-4 mr-2" %>
+        Browse All Skills
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="section-spacing bg-surface">
+  <div class="container-wide">
+    <div class="text-center max-w-3xl mx-auto mb-16">
       <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
         <%= t('home.features.section_title_part1') %> <span class="text-gradient"><%= t('home.features.section_title_part2') %></span>
       </h2>

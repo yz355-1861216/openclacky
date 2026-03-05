@@ -35,7 +35,10 @@ export default class extends Controller {
   declare readonly durationValue: number
 
   connect(): void {
-    // Show toast when controller connects
+    // Guard against Turbo Drive cache previews re-triggering the toast
+    if ((this.element as HTMLElement).dataset.flashShown) return
+    ;(this.element as HTMLElement).dataset.flashShown = "1"
+
     if (this.messageValue) {
       showToast(
         this.messageValue,

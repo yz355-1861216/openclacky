@@ -1,0 +1,25 @@
+<% if skills.any? %>
+  <div class="card-base overflow-hidden">
+    <table class="table-base w-full">
+      <thead class="table-header">
+        <tr>
+          <th class="table-th"><%= t('hub_skills.index.columns.skill') %></th>
+          <th class="table-th"><%= t('hub_skills.index.columns.version') %></th>
+          <th class="table-th text-right"><%= t('hub_skills.index.columns.downloads') %></th>
+          <th class="table-th"><%= t('hub_skills.index.columns.updated') %></th>
+          <th class="table-th"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% skills.each do |skill| %>
+          <%= render 'skill_row', skill: skill %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="text-center py-16 text-[hsl(var(--muted-foreground))]">
+    <%= lucide_icon "package-search", class: "w-12 h-12 mx-auto mb-4 opacity-50" %>
+    <p><%= t('hub_skills.index.empty') %></p>
+  </div>
+<% end %>

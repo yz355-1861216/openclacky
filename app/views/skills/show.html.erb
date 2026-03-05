@@ -29,6 +29,13 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
+        <% download_url = @skill.latest_version&.zip_download_url %>
+        <% if download_url %>
+          <%= link_to download_url, class: "btn-outline" do %>
+            <%= lucide_icon "download", class: "w-4 h-4 mr-2" %>
+            Download ZIP
+          <% end %>
+        <% end %>
         <%= link_to edit_skill_path(@skill), class: "btn-outline" do %>
           <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
           <%= t('skills.show.edit') %>
@@ -83,7 +90,40 @@
         </div>
       </div>
 
-      <!-- Version History -->
+      <!-- File Tree -->
+      <% if @skill.latest_version&.skill_files&.any? %>
+      <div class="card">
+        <div class="card-header flex items-center justify-between">
+          <h2 class="text-xl font-heading font-semibold text-primary">Files</h2>
+          <span class="text-sm text-[hsl(var(--muted-foreground))]">
+            <%= @skill.latest_version.skill_files.count %> files
+          </span>
+        </div>
+        <div class="card-body p-0">
+          <div class="font-mono text-sm divide-y divide-[hsl(var(--border))]">
+            <% @skill.latest_version.skill_files.order(:path).each do |sf| %>
+              <div class="flex items-center justify-between px-4 py-2 hover:bg-[hsl(var(--accent))] transition-colors">
+                <div class="flex items-center gap-2 min-w-0">
+                  <% icon = case File.extname(sf.path)
+                    when '.md' then 'file-text'
+                    when '.js', '.ts' then 'file-code'
+                    when '.json', '.yaml', '.yml' then 'file-json'
+                    when '.py' then 'file-code'
+                    else 'file'
+                    end %>
+                  <%= lucide_icon icon, class: "w-4 h-4 flex-shrink-0 text-[hsl(var(--muted-foreground))]" %>
+                  <span class="truncate text-[hsl(var(--foreground))]"><%= sf.path %></span>
+                </div>
+                <span class="flex-shrink-0 text-xs text-[hsl(var(--muted-foreground))] ml-4">
+                  <%= number_to_human_size(sf.size) %>
+                </span>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <% end %>
+
       <div class="card">
         <div class="card-header">
           <h2 class="text-xl font-heading font-semibold text-primary"><%= t('skills.show.sections.version_history') %></h2>
@@ -96,13 +136,29 @@
                   <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <%= lucide_icon "package", class: "w-5 h-5 text-primary" %>
                   </div>
-                  <div class="flex-1">
-                    <div class="flex items-center gap-2 mb-1">
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 mb-1 flex-wrap">
                       <span class="font-heading font-semibold text-primary"><%= t('skills.show.version', version: version.version) %></span>
-                      <span class="text-xs text-muted"><%= version.published_at&.strftime("%b %d, %Y") %></span>
+                      <% if version == @skill.latest_version %>
+                        <span class="badge-success text-xs">Latest</span>
+                      <% end %>
+                      <span class="text-xs text-muted"><%= version.published_at&.strftime("%Y-%m-%d %H:%M") || "Draft" %></span>
                     </div>
-                    <p class="text-sm text-secondary"><%= version.release_notes || t('skills.show.version_info.no_release_notes') %></p>
-                    <p class="text-xs text-muted mt-1"><%= t('skills.show.version_info.checksum') %>: <%= version.checksum&.first(16) %>...</p>
+                    <% if version.release_notes.present? %>
+                      <p class="text-sm text-secondary whitespace-pre-wrap"><%= version.release_notes %></p>
+                    <% else %>
+                      <p class="text-sm text-muted italic"><%= t('skills.show.version_info.no_release_notes') %></p>
+                    <% end %>
+                    <div class="flex items-center gap-4 mt-2 text-xs text-muted">
+                      <span><%= lucide_icon "file", class: "w-3 h-3 inline-block mr-1" %><%= version.file_count || version.skill_files.count %> files</span>
+                      <span><%= lucide_icon "hash", class: "w-3 h-3 inline-block mr-1" %><%= version.checksum&.first(8) %>...</span>
+                      <% if version.zip_archive.attached? %>
+                        <%= link_to version.zip_download_url, class: "text-[hsl(var(--primary))] hover:underline inline-flex items-center gap-1" do %>
+                          <%= lucide_icon "download", class: "w-3 h-3" %>
+                          Download
+                        <% end %>
+                      <% end %>
+                    </div>
                   </div>
                 </div>
               <% end %>
@@ -143,6 +199,13 @@
           <h2 class="text-lg font-heading font-semibold text-primary"><%= t('skills.show.sections.actions') %></h2>
         </div>
         <div class="card-body space-y-3">
+          <% download_url = @skill.latest_version&.zip_download_url %>
+          <% if download_url %>
+            <%= link_to download_url, class: "btn-gradient w-full justify-center" do %>
+              <%= lucide_icon "download", class: "w-4 h-4 mr-2" %>
+              Download ZIP
+            <% end %>
+          <% end %>
           <%= link_to edit_skill_path(@skill), class: "btn-outline w-full justify-center" do %>
             <%= lucide_icon "edit", class: "w-4 h-4 mr-2" %>
             <%= t('skills.show.edit_skill') %>

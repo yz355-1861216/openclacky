@@ -1,0 +1,17 @@
+<% badge_label = t("hub_skills.badges.#{badge.badge_type}") %>
+<% badge_color = case badge.badge_type
+   when 'official' then 'text-[hsl(var(--info))]'
+   when 'highlighted' then 'text-[hsl(var(--warning))]'
+   when 'deprecated' then 'text-[hsl(var(--muted-foreground))]'
+   when 'redaction_approved' then 'text-[hsl(var(--success))]'
+   end %>
+<span class="badge-base <%= badge_color %> text-xs" title="<%= badge_label %>">
+  <% icon = case badge.badge_type
+     when 'official' then 'shield-check'
+     when 'highlighted' then 'star'
+     when 'deprecated' then 'alert-triangle'
+     when 'redaction_approved' then 'check-circle'
+     end %>
+  <%= lucide_icon icon, class: "w-3 h-3 mr-1 inline" %>
+  <%= badge_label %>
+</span>

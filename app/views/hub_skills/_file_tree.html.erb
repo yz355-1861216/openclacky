@@ -1,0 +1,13 @@
+<div data-controller="file-tree">
+  <ul class="space-y-1">
+    <% files.each do |file| %>
+      <li class="flex items-center gap-2 py-1 px-2 rounded hover:bg-[hsl(var(--accent))] cursor-pointer text-sm"
+          data-action="click->file-tree#toggle"
+          data-file-tree-path="<%= file.path %>">
+        <%= lucide_icon "file-text", class: "w-4 h-4 flex-shrink-0 text-[hsl(var(--muted-foreground))]" %>
+        <span class="text-[hsl(var(--foreground))]"><%= file.path %></span>
+        <span class="ml-auto text-xs text-[hsl(var(--muted-foreground))]"><%= number_to_human_size(file.size) %></span>
+      </li>
+    <% end %>
+  </ul>
+</div>

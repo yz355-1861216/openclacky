@@ -1,0 +1,49 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+  <div class="mb-4">
+    <%= link_to hub_skill_path(@skill.slug), class: "flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= @skill.slug %>
+    <% end %>
+  </div>
+
+  <h1 class="text-xl font-semibold mb-4"><%= t('hub_skills.show.versions') %></h1>
+
+  <div class="card-base overflow-hidden">
+    <table class="table-base w-full">
+      <thead class="table-header">
+        <tr>
+          <th class="table-th"><%= t('hub_skills.show.version') %></th>
+          <th class="table-th"><%= t('hub_skills.show.files') %></th>
+          <th class="table-th"><%= t('hub_skills.show.published') %></th>
+          <th class="table-th"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @versions.each do |version| %>
+          <tr class="table-row">
+            <td class="table-td">
+              <div class="flex items-center gap-2">
+                <span class="font-medium"><%= version.version %></span>
+                <% if version == @skill.latest_version %>
+                  <span class="badge-base badge-secondary text-xs">latest</span>
+                <% end %>
+              </div>
+            </td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <%= version.file_count %>
+            </td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <%= version.published_at ? time_ago_in_words(version.published_at) : '-' %>
+            </td>
+            <td class="table-td">
+              <%= link_to version_detail_hub_skill_path(@skill.slug, version_id: version.id),
+                  class: "btn-base btn-secondary btn-sm" do %>
+                <%= lucide_icon "eye", class: "w-4 h-4" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

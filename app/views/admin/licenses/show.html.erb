@@ -1,0 +1,143 @@
+<% content_for :title, t('admin.licenses.show.title') %>
+
+<div class="container-xl">
+  <div class="mb-6">
+    <%= link_to admin_licenses_path, class: "inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 mb-4" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('admin.licenses.show.back') %>
+    <% end %>
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-50 font-mono"><%= @license.key %></h1>
+        <span class="badge-<%= @license.status %> mt-2 inline-block"><%= @license.status.titleize %></span>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <% if @license.status != 'expired' %>
+          <%= button_to revoke_admin_license_path(@license), method: :post,
+              data: { turbo_confirm: t('admin.licenses.show.revoke_confirm') },
+              class: "btn-sm btn-warning" do %>
+            <%= lucide_icon "x-circle", class: "w-4 h-4 mr-1" %>
+            <%= t('admin.licenses.show.revoke') %>
+          <% end %>
+        <% end %>
+        <%= button_to admin_license_path(@license), method: :delete,
+            data: { turbo_confirm: t('admin.licenses.show.delete_confirm') },
+            class: "btn-sm btn-danger" do %>
+          <%= lucide_icon "trash-2", class: "w-4 h-4 mr-1" %>
+          <%= t('common.delete') %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 space-y-6">
+      <!-- License Details -->
+      <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+        <div class="card-body">
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4"><%= t('licenses.show.license_info') %></h2>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-1"><%= t('admin.licenses.show.owner') %></p>
+              <p class="font-medium text-gray-900 dark:text-gray-100"><%= @license.license_plan.user.name.presence || @license.license_plan.user.email %></p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-1"><%= t('licenses.show.license_plan') %></p>
+              <%= link_to @license.license_plan.name, admin_license_plan_path(@license.license_plan), class: "font-medium text-blue-600 dark:text-blue-400 hover:underline" %>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-1"><%= t('licenses.show.status') %></p>
+              <span class="badge-<%= @license.status %>"><%= @license.status.titleize %></span>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-1"><%= t('licenses.show.device_limit') %></p>
+              <p class="font-medium text-gray-900 dark:text-gray-100"><%= @license.device_limit %></p>
+            </div>
+            <% if @license.activated_at %>
+              <div>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1"><%= t('licenses.show.activated_at') %></p>
+                <p class="text-gray-900 dark:text-gray-100"><%= @license.activated_at.strftime("%Y-%m-%d %H:%M") %></p>
+              </div>
+            <% end %>
+            <% if @license.expires_at %>
+              <div>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1"><%= t('licenses.show.expires_at') %></p>
+                <p class="text-gray-900 dark:text-gray-100"><%= @license.expires_at.strftime("%Y-%m-%d") %></p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activated Devices -->
+      <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+        <div class="card-body">
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4"><%= t('licenses.show.activated_devices_title') %> (<%= @license.activated_devices.count %>)</h2>
+
+          <% if @license.activated_devices.any? %>
+            <div class="space-y-3">
+              <% @license.activated_devices.each do |device| %>
+                <div class="p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                  <div class="flex items-center gap-2 mb-2">
+                    <%= lucide_icon "monitor", class: "w-4 h-4 text-gray-500" %>
+                    <span class="font-mono text-sm font-medium text-gray-900 dark:text-gray-100"><%= device.device_id %></span>
+                  </div>
+                  <div class="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+                    <span><%= t('licenses.show.activated_label') %>: <%= device.activated_at.strftime("%Y-%m-%d") %></span>
+                    <span><%= t('licenses.show.last_seen') %>: <%= device.last_seen_at.strftime("%Y-%m-%d") %></span>
+                  </div>
+                  <% if device.device_info.present? %>
+                    <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 font-mono">
+                      <%= device.device_info.to_json %>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="text-center py-8">
+              <%= lucide_icon "monitor", class: "w-10 h-10 text-gray-400 mx-auto mb-2" %>
+              <p class="text-gray-500 dark:text-gray-400 text-sm"><%= t('licenses.show.no_devices') %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Plan Info -->
+      <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+        <div class="card-body">
+          <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3"><%= t('licenses.show.plan_info') %></h3>
+          <div class="space-y-3 text-sm">
+            <div>
+              <p class="text-gray-500 dark:text-gray-400"><%= t('licenses.show.plan_name') %></p>
+              <p class="font-medium text-gray-900 dark:text-gray-100"><%= @license.license_plan.name %></p>
+            </div>
+            <div>
+              <p class="text-gray-500 dark:text-gray-400"><%= t('licenses.show.plan_type') %></p>
+              <span class="badge-<%= @license.license_plan.plan_type %>"><%= @license.license_plan.plan_type.titleize %></span>
+            </div>
+            <div>
+              <p class="text-gray-500 dark:text-gray-400"><%= t('licenses.show.included_skills_count') %></p>
+              <p class="font-medium text-gray-900 dark:text-gray-100"><%= @license.license_plan.skill_ids.count %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+        <div class="card-body">
+          <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3"><%= t('licenses.show.actions_title') %></h3>
+          <div class="space-y-2">
+            <%= link_to admin_license_plan_path(@license.license_plan), class: "btn-outline w-full" do %>
+              <%= lucide_icon "file-text", class: "w-4 h-4 mr-2" %>
+              <%= t('licenses.show.view_plan') %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

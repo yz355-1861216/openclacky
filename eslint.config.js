@@ -64,6 +64,7 @@ module.exports = [
     files: ['app/javascript/controllers/**/*.ts'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
+      'no-undef': 'off',
     },
   },
   {

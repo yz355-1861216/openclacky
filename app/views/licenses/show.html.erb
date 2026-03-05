@@ -1,137 +1,241 @@
-<% content_for :title, t('licenses.show.title') %>
+<% content_for :title, @license.key %>
 
-<div class="container-wide section-spacing">
-  <div class="mb-8">
-    <%= link_to licenses_path, class: "text-secondary hover:text-primary transition-colors inline-flex items-center gap-2 mb-4" do %>
+<div class="container mx-auto px-4 py-8">
+  <!-- Breadcrumb -->
+  <div class="mb-5">
+    <%= link_to licenses_path, class: "inline-flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors" do %>
       <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
       <%= t('licenses.show.back') %>
     <% end %>
-    <div class="flex items-start justify-between gap-4">
-      <div>
-        <h1 class="text-4xl font-heading font-bold text-primary mb-2 font-mono"><%= @license.key %></h1>
-        <span class="badge-<%= @license.status %>"><%= @license.status.titleize %></span>
+  </div>
+
+  <!-- Title row -->
+  <div class="flex items-start justify-between gap-4 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[hsl(var(--primary))]/10 flex items-center justify-center flex-shrink-0">
+        <%= lucide_icon "key", class: "w-5 h-5 text-[hsl(var(--primary))]" %>
       </div>
-      <div class="flex items-center gap-2">
-        <%= button_to license_path(@license), method: :delete, data: { turbo_confirm: t('licenses.show.revoke_confirm') }, class: "btn-danger" do %>
-          <%= lucide_icon "x-circle", class: "w-4 h-4 mr-2" %>
-          <%= t('licenses.show.revoke') %>
-        <% end %>
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div data-controller="clipboard" class="flex items-center gap-2">
+            <input type="hidden" data-clipboard-target="source" value="<%= @license.key %>">
+            <h1 class="text-xl font-mono font-semibold text-[hsl(var(--foreground))] tracking-wider"><%= @license.key %></h1>
+            <button data-action="click->clipboard#copy"
+                    class="text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] p-1 rounded transition-colors"
+                    title="<%= t('common.copy') %>">
+              <%= lucide_icon "copy", class: "w-4 h-4" %>
+            </button>
+          </div>
+          <% case @license.status
+             when 'active' %>
+            <span class="badge-base badge-success text-xs"><%= t('licenses.status.active') %></span>
+          <% when 'expired' %>
+            <span class="badge-base badge-danger text-xs"><%= t('licenses.status.expired') %></span>
+          <% else %>
+            <span class="badge-base badge-secondary text-xs"><%= t('licenses.status.unused') %></span>
+          <% end %>
+        </div>
+        <p class="text-sm text-[hsl(var(--muted-foreground))] mt-0.5">
+          <%= link_to @license.license_plan.name, license_plan_path(@license.license_plan),
+              class: "hover:text-[hsl(var(--foreground))] transition-colors" %>
+        </p>
       </div>
     </div>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <div class="lg:col-span-2 space-y-6">
-      <!-- License Details -->
-      <div class="card p-6">
-        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('licenses.show.license_info') %></h2>
-        <div class="grid grid-cols-2 gap-6">
-          <div>
-            <p class="text-sm text-muted mb-1"><%= t('licenses.show.license_plan') %></p>
-            <%= link_to @license.license_plan.name, license_plan_path(@license.license_plan), class: "text-lg font-heading font-semibold text-primary hover:text-gradient transition-colors" %>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Main -->
+    <div class="lg:col-span-2 space-y-5">
+
+      <!-- Key Metrics -->
+      <div class="card-base divide-y divide-[hsl(var(--border))]">
+        <div class="px-5 py-3 grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div class="text-center">
+            <p class="text-xs text-[hsl(var(--muted-foreground))] mb-1"><%= t('licenses.show.device_limit') %></p>
+            <p class="text-xl font-semibold text-[hsl(var(--foreground))]"><%= @license.device_limit %></p>
           </div>
-          <div>
-            <p class="text-sm text-muted mb-1"><%= t('licenses.show.status') %></p>
-            <span class="badge-<%= @license.status %> text-lg"><%= @license.status.titleize %></span>
+          <div class="text-center">
+            <p class="text-xs text-[hsl(var(--muted-foreground))] mb-1"><%= t('licenses.show.activated_devices') %></p>
+            <p class="text-xl font-semibold text-[hsl(var(--foreground))]"><%= @license.activated_devices.count %></p>
           </div>
-          <div>
-            <p class="text-sm text-muted mb-1"><%= t('licenses.show.device_limit') %></p>
-            <p class="text-lg font-heading font-semibold text-primary"><%= t('licenses.show.devices_count', count: @license.device_limit) %></p>
+          <div class="text-center col-span-2 sm:col-span-1">
+            <p class="text-xs text-[hsl(var(--muted-foreground))] mb-1"><%= t('licenses.show.plan_type') %></p>
+            <% if @license.license_plan.annual? %>
+              <span class="badge-base badge-info text-xs"><%= t('licenses.status.annual') %></span>
+            <% else %>
+              <span class="badge-base badge-warning text-xs"><%= t('licenses.status.trial') %></span>
+            <% end %>
           </div>
-          <div>
-            <p class="text-sm text-muted mb-1"><%= t('licenses.show.activated_devices') %></p>
-            <p class="text-lg font-heading font-semibold text-primary"><%= @license.activated_devices.count %></p>
+        </div>
+
+        <!-- Device usage bar -->
+        <% usage_pct = @license.device_limit > 0 ? [@license.activated_devices.count * 100 / @license.device_limit, 100].min : 0 %>
+        <div class="px-5 py-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-[hsl(var(--muted-foreground))]"><%= t('licenses.show.device_usage') %></span>
+            <span class="text-xs font-mono text-[hsl(var(--muted-foreground))]"><%= @license.activated_devices.count %>/<%= @license.device_limit %></span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[hsl(var(--secondary))] overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 <%= usage_pct >= 100 ? 'bg-red-500' : usage_pct >= 70 ? 'bg-amber-500' : 'bg-[hsl(var(--primary))]' %>"
+                 style="width: <%= usage_pct %>%"></div>
+          </div>
+          <p class="text-xs text-[hsl(var(--muted-foreground))] mt-1.5">
+            <%= usage_pct %>% <%= t('licenses.show.devices_used') %>
+            <% remaining = @license.device_limit - @license.activated_devices.count %>
+            <% if remaining > 0 %>
+              · <%= remaining %> <%= t('licenses.show.slots_remaining') %>
+            <% end %>
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <% if @license.activated_at || @license.expires_at %>
+        <div class="card-base divide-y divide-[hsl(var(--border))]">
+          <div class="px-5 py-3">
+            <h3 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('licenses.show.timeline') %></h3>
           </div>
           <% if @license.activated_at %>
-            <div>
-              <p class="text-sm text-muted mb-1"><%= t('licenses.show.activated_at') %></p>
-              <p class="text-lg text-primary"><%= @license.activated_at.strftime("%b %d, %Y %H:%M") %></p>
+            <div class="px-5 py-3 flex items-center gap-3">
+              <div class="w-7 h-7 rounded-full bg-[hsl(var(--primary))]/10 flex items-center justify-center flex-shrink-0">
+                <%= lucide_icon "zap", class: "w-3.5 h-3.5 text-[hsl(var(--primary))]" %>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-[hsl(var(--foreground))]"><%= t('licenses.show.activated_at') %></p>
+                <p class="text-xs text-[hsl(var(--muted-foreground))]"><%= @license.activated_at.strftime("%Y-%m-%d %H:%M UTC") %></p>
+              </div>
             </div>
           <% end %>
           <% if @license.expires_at %>
-            <div>
-              <p class="text-sm text-muted mb-1"><%= t('licenses.show.expires_at') %></p>
-              <p class="text-lg text-primary"><%= @license.expires_at.strftime("%b %d, %Y") %></p>
+            <% clock_color = @license.expired? ? 'text-red-500' : 'text-amber-500' %>
+            <div class="px-5 py-3 flex items-center gap-3">
+              <div class="w-7 h-7 rounded-full <%= @license.expired? ? 'bg-red-500/10' : 'bg-amber-500/10' %> flex items-center justify-center flex-shrink-0">
+                <%= lucide_icon "clock", class: "w-3.5 h-3.5 #{clock_color}" %>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-[hsl(var(--foreground))]"><%= t('licenses.show.expires_at') %></p>
+                <p class="text-xs <%= @license.expired? ? 'text-red-500' : 'text-[hsl(var(--muted-foreground))]' %>">
+                  <%= @license.expires_at.strftime("%Y-%m-%d") %>
+                  <% if @license.expired? %>
+                    · <%= t('licenses.show.expired_label') %>
+                  <% elsif @license.expires_at > Time.current %>
+                    · <%= distance_of_time_in_words(Time.current, @license.expires_at) %> <%= t('licenses.show.remaining') %>
+                  <% end %>
+                </p>
+              </div>
             </div>
           <% end %>
         </div>
-      </div>
+      <% end %>
 
       <!-- Activated Devices -->
-      <div class="card p-6">
-        <h2 class="text-xl font-heading font-bold text-primary mb-4"><%= t('licenses.show.activated_devices_title') %> (<%= @license.activated_devices.count %>)</h2>
-        
+      <div class="card-base overflow-hidden">
+        <div class="px-5 py-3 border-b border-[hsl(var(--border))] flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-[hsl(var(--foreground))] flex items-center gap-2">
+            <%= lucide_icon "monitor", class: "w-4 h-4" %>
+            <%= t('licenses.show.activated_devices_title') %>
+          </h2>
+          <span class="text-xs text-[hsl(var(--muted-foreground))]"><%= @license.activated_devices.count %></span>
+        </div>
+
         <% if @license.activated_devices.any? %>
-          <div class="space-y-3">
-            <% @license.activated_devices.each do |device| %>
-              <div class="p-4 rounded-lg border border-border">
-                <div class="flex items-start justify-between gap-4 mb-2">
-                  <div class="flex items-center gap-2">
-                    <%= lucide_icon "monitor", class: "w-5 h-5 text-primary" %>
-                    <span class="font-mono text-sm font-semibold text-primary"><%= device.device_id %></span>
-                  </div>
-                </div>
-                <div class="flex items-center gap-4 text-xs text-muted">
-                  <span>
-                    <%= lucide_icon "calendar", class: "w-3 h-3 inline mr-1" %>
-                    <%= t('licenses.show.activated_label') %>: <%= device.activated_at.strftime("%b %d, %Y") %>
-                  </span>
-                  <span>
-                    <%= lucide_icon "clock", class: "w-3 h-3 inline mr-1" %>
-                    <%= t('licenses.show.last_seen') %>: <%= device.last_seen_at.strftime("%b %d, %Y") %>
-                  </span>
-                </div>
-                <% if device.device_info.present? %>
-                  <div class="mt-2 pt-2 border-t border-border text-xs text-muted">
-                    <%= device.device_info.to_json %>
-                  </div>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
+          <table class="table-base w-full">
+            <thead class="table-header">
+              <tr>
+                <th class="table-th">#</th>
+                <th class="table-th"><%= t('licenses.show.device_id') %></th>
+                <th class="table-th hidden sm:table-cell"><%= t('licenses.show.activated_at') %></th>
+                <th class="table-th hidden md:table-cell"><%= t('licenses.show.last_seen') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @license.activated_devices.order(activated_at: :desc).each_with_index do |device, i| %>
+                <tr class="table-row">
+                  <td class="table-td">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))] font-mono"><%= i + 1 %></span>
+                  </td>
+                  <td class="table-td">
+                    <span class="font-mono text-sm text-[hsl(var(--foreground))]"><%= device.device_id %></span>
+                  </td>
+                  <td class="table-td hidden sm:table-cell">
+                    <span class="text-sm text-[hsl(var(--muted-foreground))]"><%= device.activated_at.strftime("%Y-%m-%d") %></span>
+                  </td>
+                  <td class="table-td hidden md:table-cell">
+                    <span class="text-sm text-[hsl(var(--muted-foreground))]"><%= device.last_seen_at.strftime("%Y-%m-%d") %></span>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
         <% else %>
-          <div class="text-center py-8">
-            <%= lucide_icon "monitor", class: "w-12 h-12 text-muted mx-auto mb-3" %>
-            <p class="text-secondary"><%= t('licenses.show.no_devices') %></p>
+          <div class="text-center py-10 text-[hsl(var(--muted-foreground))]">
+            <%= lucide_icon "monitor-off", class: "w-10 h-10 mx-auto mb-3 opacity-40" %>
+            <p class="text-sm mb-1"><%= t('licenses.show.no_devices') %></p>
+            <p class="text-xs"><%= t('licenses.show.no_devices_hint') %></p>
           </div>
         <% end %>
       </div>
+
     </div>
 
-    <div class="space-y-6">
-      <!-- License Plan Info -->
-      <div class="card p-6">
-        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('licenses.show.plan_info') %></h3>
-        <div class="space-y-3 text-sm">
-          <div>
-            <p class="text-muted mb-1"><%= t('licenses.show.plan_name') %></p>
-            <p class="text-primary font-semibold"><%= @license.license_plan.name %></p>
-          </div>
-          <div>
-            <p class="text-muted mb-1"><%= t('licenses.show.plan_type') %></p>
-            <span class="badge-<%= @license.license_plan.plan_type %>"><%= @license.license_plan.plan_type.titleize %></span>
-          </div>
-          <div>
-            <p class="text-muted mb-1"><%= t('licenses.show.included_skills_count') %></p>
-            <p class="text-primary font-semibold"><%= @license.license_plan.skill_ids.count %></p>
-          </div>
+    <!-- Sidebar -->
+    <div class="space-y-5">
+
+      <!-- Plan Summary -->
+      <div class="card-base divide-y divide-[hsl(var(--border))]">
+        <div class="px-5 py-3">
+          <h3 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('licenses.show.plan_info') %></h3>
+        </div>
+        <div class="px-5 py-3 flex justify-between text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('licenses.show.plan_name') %></span>
+          <%= link_to @license.license_plan.name, license_plan_path(@license.license_plan),
+              class: "font-medium text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] transition-colors truncate ml-3" %>
+        </div>
+        <div class="px-5 py-3 flex justify-between items-center text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('licenses.show.plan_type') %></span>
+          <% if @license.license_plan.annual? %>
+            <span class="badge-base badge-info text-xs"><%= t('licenses.status.annual') %></span>
+          <% else %>
+            <span class="badge-base badge-warning text-xs"><%= t('licenses.status.trial') %></span>
+          <% end %>
+        </div>
+        <div class="px-5 py-3 flex justify-between text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('licenses.show.included_skills_count') %></span>
+          <span class="font-medium text-[hsl(var(--foreground))]"><%= @license.license_plan.skill_ids.count %> <%= t('licenses.show.skills_label') %></span>
+        </div>
+        <div class="px-5 py-3 flex justify-between text-sm">
+          <span class="text-[hsl(var(--muted-foreground))]"><%= t('license_plans.show.validity_period') %></span>
+          <span class="font-medium text-[hsl(var(--foreground))]"><%= @license.license_plan.validity_days %> <%= t('license_plans.index.days_validity') %></span>
+        </div>
+        <div class="px-5 py-3">
+          <%= link_to license_plan_path(@license.license_plan), class: "btn-base btn-secondary w-full text-sm" do %>
+            <%= t('licenses.show.view_plan') %> →
+          <% end %>
         </div>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="card p-6">
-        <h3 class="font-heading font-semibold text-primary mb-4"><%= t('licenses.show.actions_title') %></h3>
-        <div class="space-y-2">
-          <%= link_to license_plan_path(@license.license_plan), class: "btn-outline w-full" do %>
-            <%= lucide_icon "file-text", class: "w-4 h-4 mr-2" %>
-            <%= t('licenses.show.view_plan') %>
-          <% end %>
-          <%= button_to license_path(@license), method: :delete, data: { turbo_confirm: t('licenses.show.revoke_confirm_short') }, class: "btn-danger w-full" do %>
-            <%= lucide_icon "x-circle", class: "w-4 h-4 mr-2" %>
-            <%= t('licenses.show.revoke_license') %>
-          <% end %>
+      <!-- Included Skills -->
+      <% if @license.license_plan.skills.any? %>
+        <div class="card-base overflow-hidden">
+          <div class="px-5 py-3 border-b border-[hsl(var(--border))]">
+            <h3 class="text-sm font-semibold text-[hsl(var(--foreground))]"><%= t('licenses.show.included_skills') %></h3>
+          </div>
+          <div class="divide-y divide-[hsl(var(--border))]">
+            <% @license.license_plan.skills.each do |skill| %>
+              <div class="px-5 py-3 flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-[hsl(var(--primary))]/10 flex items-center justify-center flex-shrink-0">
+                  <%= lucide_icon "cpu", class: "w-3 h-3 text-[hsl(var(--primary))]" %>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-[hsl(var(--foreground))] truncate"><%= skill.name %></p>
+                  <p class="text-xs text-[hsl(var(--muted-foreground))]">v<%= skill.version %></p>
+                </div>
+              </div>
+            <% end %>
+          </div>
         </div>
-      </div>
+      <% end %>
+
     </div>
   </div>
 </div>

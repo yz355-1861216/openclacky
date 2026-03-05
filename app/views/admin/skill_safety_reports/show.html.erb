@@ -1,0 +1,41 @@
+<div class="container mx-auto px-4 py-6 max-w-3xl">
+  <div class="mb-4">
+    <%= link_to admin_skill_safety_reports_path, class: "flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))]" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      Safety Reports
+    <% end %>
+  </div>
+
+  <div class="card-base p-6 mb-4">
+    <div class="flex items-start justify-between">
+      <div>
+        <h1 class="text-xl font-semibold">Safety Report</h1>
+        <p class="text-[hsl(var(--muted-foreground))]">
+          Skill: <strong><%= @skill.slug || @skill.name %></strong>
+          &bull; Version: <strong><%= @skill_version.version %></strong>
+        </p>
+      </div>
+      <span class="badge-base <%= @report.result == 'harmless' ? 'badge-success' : (@report.result == 'suspicious' ? 'badge-warning' : 'badge-error') %> text-sm">
+        <%= @report.result %>
+      </span>
+    </div>
+
+    <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
+      <div>
+        <span class="text-[hsl(var(--muted-foreground))]">Scanner:</span>
+        <span class="ml-2 font-medium"><%= @report.scanner %></span>
+      </div>
+      <div>
+        <span class="text-[hsl(var(--muted-foreground))]">Scanned:</span>
+        <span class="ml-2"><%= @report.scanned_at.strftime('%Y-%m-%d %H:%M') %></span>
+      </div>
+    </div>
+
+    <% if @report.raw_data.present? %>
+      <div class="mt-4">
+        <h3 class="font-medium mb-2">Raw Data</h3>
+        <pre class="text-xs bg-[hsl(var(--accent))] p-3 rounded overflow-auto max-h-64"><%= JSON.pretty_generate(@report.raw_data) %></pre>
+      </div>
+    <% end %>
+  </div>
+</div>

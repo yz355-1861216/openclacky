@@ -1,0 +1,85 @@
+<div class="container mx-auto px-4 py-6 max-w-4xl">
+  <div class="mb-4">
+    <%= link_to admin_hub_skills_path, class: "flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))]" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('admin.hub_skills.index.title') %>
+    <% end %>
+  </div>
+
+  <div class="flex items-start justify-between mb-6">
+    <div class="flex items-start gap-4">
+      <span class="text-4xl"><%= @skill.emoji || '📦' %></span>
+      <div>
+        <h1 class="text-2xl font-bold"><%= @skill.slug || @skill.name %></h1>
+        <p class="text-[hsl(var(--muted-foreground))]"><%= @skill.description %></p>
+        <div class="flex gap-2 mt-2">
+          <%= render 'shared/safety_status', skill: @skill %>
+          <span class="badge-base badge-secondary text-xs"><%= @skill.hub_status %></span>
+          <span class="badge-base <%= @skill.visibility == 'public' ? 'badge-success' : 'badge-secondary' %> text-xs">
+            <%= @skill.visibility %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex gap-2 flex-wrap">
+      <% if @skill.hub_status == 'active' %>
+        <%= button_to t('hub_skills.flash.hidden'), hide_admin_hub_skill_path(@skill),
+            method: :post, class: "btn-base btn-secondary btn-sm" %>
+      <% elsif @skill.hub_status == 'hidden' %>
+        <%= button_to t('hub_skills.flash.unhidden'), unhide_admin_hub_skill_path(@skill),
+            method: :post, class: "btn-base btn-secondary btn-sm" %>
+      <% end %>
+      <%= button_to "Hard Delete", hard_delete_admin_hub_skill_path(@skill),
+          method: :post,
+          data: { turbo_confirm: t('common.confirm') },
+          class: "btn-base btn-ghost btn-sm text-[hsl(var(--destructive))]" %>
+    </div>
+  </div>
+
+  <%# Badges section %>
+  <div class="card-base p-4 mb-4">
+    <h2 class="font-medium mb-3"><%= t('hub_skills.show.badges') %></h2>
+    <div class="flex gap-2 mb-3">
+      <% @badges.each do |badge| %>
+        <div class="flex items-center gap-2 border border-[hsl(var(--border))] rounded px-3 py-1">
+          <%= render 'shared/skill_badge', badge: badge %>
+          <%= button_to "Revoke", revoke_badge_admin_hub_skill_path(@skill, badge_type: badge.badge_type),
+              method: :delete, class: "text-xs text-[hsl(var(--destructive))] hover:underline ml-2" %>
+        </div>
+      <% end %>
+    </div>
+
+    <details class="mt-2">
+      <summary class="cursor-pointer text-sm text-[hsl(var(--primary))]">Grant Badge</summary>
+      <div class="mt-2 flex gap-2 flex-wrap">
+        <% SkillBadge::BADGE_TYPES.each do |type| %>
+          <%= button_to "Grant #{t("hub_skills.badges.#{type}")}",
+              grant_badge_admin_hub_skill_path(@skill, badge_type: type),
+              method: :post,
+              class: "btn-base btn-secondary btn-sm" %>
+        <% end %>
+      </div>
+    </details>
+  </div>
+
+  <%# Safety reports %>
+  <% if @safety_reports.any? %>
+    <div class="card-base p-4 mb-4">
+      <h2 class="font-medium mb-3">Safety Reports</h2>
+      <div class="space-y-2">
+        <% @safety_reports.each do |report| %>
+          <div class="flex items-center justify-between p-2 bg-[hsl(var(--accent))] rounded">
+            <div class="flex items-center gap-2 text-sm">
+              <span class="font-medium"><%= report.scanner %></span>
+              <span class="badge-base badge-secondary text-xs"><%= report.result %></span>
+            </div>
+            <span class="text-xs text-[hsl(var(--muted-foreground))]">
+              <%= time_ago_in_words(report.scanned_at) %> ago
+            </span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

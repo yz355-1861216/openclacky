@@ -1,0 +1,130 @@
+<% content_for :title, t('admin.licenses.index.title') %>
+
+<div class="container-xl">
+  <!-- Page Title -->
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-50"><%= t('admin.licenses.index.title') %></h1>
+    <%= link_to new_admin_license_path, class: "btn-primary" do %>
+      <%= lucide_icon "plus", class: "w-4 h-4 mr-2" %>
+      <%= t('admin.licenses.index.new') %>
+    <% end %>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="card bg-gradient-to-br from-violet-500 to-violet-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('licenses.index.total') %></h3>
+          <%= lucide_icon "key", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:total] %></p>
+      </div>
+    </div>
+    <div class="card bg-gradient-to-br from-gray-500 to-gray-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('licenses.index.unused') %></h3>
+          <%= lucide_icon "inbox", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:unused] %></p>
+      </div>
+    </div>
+    <div class="card bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('licenses.index.active') %></h3>
+          <%= lucide_icon "check-circle", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:active] %></p>
+      </div>
+    </div>
+    <div class="card bg-gradient-to-br from-red-500 to-red-600 text-white border-0">
+      <div class="card-body">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium opacity-90"><%= t('licenses.index.expired') %></h3>
+          <%= lucide_icon "x-circle", class: "w-5 h-5 opacity-75" %>
+        </div>
+        <p class="text-3xl font-bold"><%= @stats[:expired] %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 mb-6">
+    <div class="card-body">
+      <%= form_with url: admin_licenses_path, method: :get, class: "flex gap-4 flex-wrap items-center" do |f| %>
+        <%= f.select :user_id,
+            options_for_select([['All Users', '']] + @users.map { |u| [u.name.presence || u.email, u.id] }, params[:user_id]),
+            {}, class: "form-select" %>
+        <%= f.select :plan_id,
+            options_for_select([['All Plans', '']] + @license_plans.map { |p| [p.name, p.id] }, params[:plan_id]),
+            {}, class: "form-select" %>
+        <%= f.select :status,
+            options_for_select([['All Status', ''], ['Unused', 'unused'], ['Active', 'active'], ['Expired', 'expired']], params[:status]),
+            {}, class: "form-select" %>
+        <%= f.submit t('common.filter'), class: "btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Licenses Table -->
+  <div class="card bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+    <div class="card-body p-0">
+      <% if @licenses.any? %>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+            <thead class="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('licenses.index.license_key') %></th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('admin.licenses.index.owner') %></th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('licenses.index.plan') %></th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('licenses.index.status') %></th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('licenses.index.devices') %></th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('licenses.index.expires') %></th>
+                <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"><%= t('common.actions') %></th>
+              </tr>
+            </thead>
+            <tbody class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
+              <% @licenses.each do |license| %>
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="font-mono text-sm text-gray-900 dark:text-gray-100"><%= license.key %></span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="text-sm text-gray-900 dark:text-gray-100"><%= license.license_plan.user.name.presence || license.license_plan.user.email %></span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <%= link_to license.license_plan.name, admin_license_plan_path(license.license_plan), class: "text-sm text-blue-600 dark:text-blue-400 hover:underline" %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="badge-sm badge-<%= license.status %>"><%= license.status.titleize %></span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    <%= license.activated_devices.count %>/<%= license.device_limit %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    <%= license.expires_at ? license.expires_at.strftime('%Y-%m-%d') : '-' %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                    <%= link_to t('common.show'), admin_license_path(license), class: "btn-sm btn-outline" %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="text-center py-12">
+          <p class="text-gray-500 dark:text-gray-400"><%= t('admin.licenses.index.empty') %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @licenses.respond_to?(:current_page) %>
+    <div class="flex justify-center mt-6">
+      <%= paginate @licenses %>
+    </div>
+  <% end %>
+</div>

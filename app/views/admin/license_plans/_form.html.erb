@@ -1,0 +1,85 @@
+<%= form_with model: [:admin, license_plan], class: "space-y-6" do |f| %>
+  <% if license_plan.errors.any? %>
+    <div class="alert-danger">
+      <ul class="list-disc list-inside">
+        <% license_plan.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-4">
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100"><%= t('admin.license_plans.form.owner_section') %></h2>
+    <div class="form-group">
+      <%= f.label :user_id, t('admin.license_plans.form.owner'), class: "form-label required" %>
+      <%= f.select :user_id,
+          options_for_select(@users.map { |u| ["#{u.name.presence || u.email} (#{u.email})", u.id] }, license_plan.user_id),
+          { prompt: t('admin.license_plans.form.select_user') },
+          class: "form-select", required: true %>
+    </div>
+  </div>
+
+  <div class="space-y-4 pt-6 border-t border-gray-200 dark:border-gray-700">
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100"><%= t('license_plans.form.basic_info') %></h2>
+
+    <div class="form-group">
+      <%= f.label :name, t('license_plans.form.plan_name'), class: "form-label required" %>
+      <%= f.text_field :name, class: "form-input", placeholder: t('license_plans.form.plan_name_placeholder'), required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :plan_type, t('license_plans.form.plan_type'), class: "form-label required" %>
+      <%= f.select :plan_type, [[t('license_plans.form.plan_type_annual'), 'annual'], [t('license_plans.form.plan_type_trial'), 'trial']], {}, class: "form-select", required: true %>
+    </div>
+  </div>
+
+  <div class="space-y-4 pt-6 border-t border-gray-200 dark:border-gray-700">
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100"><%= t('license_plans.form.pricing_terms') %></h2>
+
+    <div class="form-group">
+      <%= f.label :price, t('license_plans.form.price_usd'), class: "form-label" %>
+      <%= f.number_field :price, class: "form-input", step: "0.01", min: "0", placeholder: t('license_plans.form.price_placeholder') %>
+      <p class="form-help"><%= t('license_plans.form.price_help') %></p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="form-group">
+        <%= f.label :seats, t('license_plans.form.device_seats'), class: "form-label required" %>
+        <%= f.number_field :seats, class: "form-input", min: "1", required: true %>
+        <p class="form-help"><%= t('license_plans.form.device_seats_help') %></p>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :validity_days, t('license_plans.form.validity_days'), class: "form-label required" %>
+        <%= f.number_field :validity_days, class: "form-input", min: "1", required: true %>
+        <p class="form-help"><%= t('license_plans.form.validity_days_help') %></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-4 pt-6 border-t border-gray-200 dark:border-gray-700">
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100"><%= t('license_plans.form.included_skills') %></h2>
+
+    <% if @available_skills.any? %>
+      <div class="space-y-2 max-h-64 overflow-y-auto">
+        <% @available_skills.each do |skill| %>
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-500 transition-colors cursor-pointer">
+            <%= check_box_tag 'license_plan[skill_ids][]', skill.id, license_plan.skill_ids.include?(skill.id.to_s), class: "form-checkbox mt-1" %>
+            <div class="flex-1">
+              <div class="font-medium text-sm text-gray-900 dark:text-gray-100"><%= skill.name %></div>
+              <div class="text-xs text-gray-500 dark:text-gray-400"><%= skill.user.name.presence || skill.user.email %></div>
+            </div>
+          </label>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-sm text-gray-500 dark:text-gray-400"><%= t('admin.license_plans.form.no_skills') %></p>
+    <% end %>
+  </div>
+
+  <div class="flex items-center gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
+    <%= f.submit class: "btn-primary" %>
+    <%= link_to t('license_plans.form.cancel'), admin_license_plans_path, class: "btn-outline" %>
+  </div>
+<% end %>

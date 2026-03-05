@@ -1,0 +1,88 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+  <div class="mb-6">
+    <%= link_to hub_skills_path, class: "flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      <%= t('hub_skills.show.back') %>
+    <% end %>
+  </div>
+
+  <%# Hero section %>
+  <div class="card-base p-6 mb-6">
+    <div class="flex items-start justify-between gap-4">
+      <div class="flex items-start gap-4">
+        <span class="text-5xl"><%= @skill.emoji.presence || '📦' %></span>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-2xl font-bold text-[hsl(var(--foreground))]"><%= @skill.slug %></h1>
+            <% @badges.each do |badge| %>
+              <%= render 'shared/skill_badge', badge: badge %>
+            <% end %>
+          </div>
+          <p class="text-[hsl(var(--muted-foreground))] mt-1"><%= @skill.description %></p>
+          <div class="flex items-center gap-4 mt-3 text-sm text-[hsl(var(--muted-foreground))]">
+            <span class="flex items-center gap-1">
+              <%= lucide_icon "download", class: "w-4 h-4" %>
+              <%= number_with_delimiter(@skill.download_count) %> <%= t('hub_skills.show.downloads') %>
+            </span>
+            <% if @skill.homepage.present? %>
+              <a href="<%= @skill.homepage %>" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-[hsl(var(--primary))]">
+                <%= lucide_icon "external-link", class: "w-4 h-4" %>
+                <%= t('hub_skills.show.homepage') %>
+              </a>
+            <% end %>
+            <span class="flex items-center gap-1">
+              <%= lucide_icon "calendar", class: "w-4 h-4" %>
+              <%= t('hub_skills.show.updated') %> <%= time_ago_in_words(@skill.updated_at) %>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <%= render 'shared/safety_status', skill: @skill %>
+        <% if @skill.safely_downloadable? || @skill.visibility == 'public' %>
+          <% if @skill.safety_status == 'suspicious' %>
+            <button data-controller="download-confirm"
+                    data-action="click->download-confirm#open"
+                    data-download-confirm-url-value="<%= download_hub_skill_path(@skill.slug) %>"
+                    class="btn-base btn-primary">
+              <%= lucide_icon "download", class: "w-4 h-4 mr-1" %>
+              <%= t('hub_skills.show.download') %>
+            </button>
+          <% else %>
+            <%= button_to t('hub_skills.show.download'),
+                download_hub_skill_path(@skill.slug),
+                method: :post,
+                class: "btn-base btn-primary" %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <%# Version info %>
+  <% if @skill_version %>
+    <div class="card-base p-4 mb-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <%= lucide_icon "tag", class: "w-4 h-4 text-[hsl(var(--muted-foreground))]" %>
+          <span class="font-medium"><%= @skill_version.version %></span>
+          <span class="badge-base badge-secondary text-xs">latest</span>
+          <span class="text-sm text-[hsl(var(--muted-foreground))]">
+            &bull; <%= @skill_version.file_count %> <%= t('hub_skills.show.files') %>
+          </span>
+        </div>
+        <%= link_to versions_hub_skill_path(@skill.slug), class: "text-sm text-[hsl(var(--primary))] hover:underline" do %>
+          <%= t('hub_skills.show.all_versions') %>
+          <%= lucide_icon "chevron-right", class: "w-4 h-4 inline" %>
+        <% end %>
+      </div>
+    </div>
+
+    <%# File tree %>
+    <div class="card-base p-4 mb-6">
+      <h2 class="font-medium text-[hsl(var(--foreground))] mb-3"><%= t('hub_skills.show.files') %></h2>
+      <%= render 'file_tree', files: @skill_version.skill_files.order(:path) %>
+    </div>
+  <% end %>
+</div>

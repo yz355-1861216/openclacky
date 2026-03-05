@@ -1,0 +1,91 @@
+<div class="container mx-auto px-4 py-6 max-w-3xl">
+  <div class="mb-4">
+    <%= link_to admin_hub_users_path, class: "flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))]" do %>
+      <%= lucide_icon "arrow-left", class: "w-4 h-4" %>
+      User Management
+    <% end %>
+  </div>
+
+  <div class="card-base p-6 mb-6">
+    <div class="flex items-start justify-between">
+      <div>
+        <h1 class="text-xl font-semibold"><%= @user.name %></h1>
+        <p class="text-[hsl(var(--muted-foreground))]"><%= @user.email %></p>
+        <div class="flex gap-2 mt-2">
+          <span class="badge-base badge-secondary text-xs"><%= @user.role %></span>
+          <% if @user.banned? %>
+            <span class="badge-base badge-error text-xs">Banned since <%= @user.banned_at.strftime('%Y-%m-%d') %></span>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="flex gap-2 flex-wrap">
+        <% if @user.banned? %>
+          <%= button_to t('admin.hub_users.unban'), unban_admin_hub_user_path(@user),
+              method: :post, class: "btn-base btn-secondary btn-sm" %>
+        <% else %>
+          <%= button_to t('admin.hub_users.ban'), ban_admin_hub_user_path(@user),
+              method: :post, class: "btn-base btn-ghost btn-sm text-[hsl(var(--destructive))]" %>
+        <% end %>
+
+        <details class="relative">
+          <summary class="btn-base btn-secondary btn-sm cursor-pointer">Change Role</summary>
+          <div class="absolute right-0 mt-1 bg-[hsl(var(--background))] border border-[hsl(var(--border))] rounded shadow-lg z-10 p-2">
+            <% User::ROLES.each do |role| %>
+              <%= button_to role.capitalize,
+                  change_role_admin_hub_user_path(@user, role: role),
+                  method: :post,
+                  class: "block w-full text-left px-3 py-1 text-sm hover:bg-[hsl(var(--accent))] rounded #{@user.role == role ? 'font-bold' : ''}" %>
+            <% end %>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <%# Skills %>
+  <div class="card-base overflow-hidden mb-4">
+    <div class="p-4 border-b border-[hsl(var(--border))]">
+      <h2 class="font-medium">Skills (<%= @skills.count %>)</h2>
+    </div>
+    <table class="table-base w-full">
+      <tbody>
+        <% @skills.each do |skill| %>
+          <tr class="table-row">
+            <td class="table-td">
+              <div class="flex items-center gap-2">
+                <span><%= skill.emoji || '📦' %></span>
+                <span class="font-medium text-sm"><%= skill.slug || skill.name %></span>
+              </div>
+            </td>
+            <td class="table-td">
+              <span class="badge-base badge-secondary text-xs"><%= skill.visibility %></span>
+            </td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <%= time_ago_in_words(skill.created_at) %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <%# Recent audit logs %>
+  <div class="card-base overflow-hidden">
+    <div class="p-4 border-b border-[hsl(var(--border))]">
+      <h2 class="font-medium">Recent Activity</h2>
+    </div>
+    <table class="table-base w-full">
+      <tbody>
+        <% @audit_logs.each do |log| %>
+          <tr class="table-row">
+            <td class="table-td text-sm"><%= log.action %></td>
+            <td class="table-td text-sm text-[hsl(var(--muted-foreground))]">
+              <%= time_ago_in_words(log.created_at) %> ago
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

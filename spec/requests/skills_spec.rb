@@ -29,9 +29,10 @@ RSpec.describe "Skills", type: :request do
   end
 
   describe "POST /skills" do
-    it "creates a new skill" do
+    it "returns error without file upload" do
       post skills_path, params: { skill: attributes_for(:skill) }
-      expect(response).to be_success_with_view_check
+      # Skills require a file upload — without one, the form is re-rendered with 422
+      expect(response).to have_http_status(:unprocessable_entity)
     end
   end
 

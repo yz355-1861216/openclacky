@@ -1,6 +1,6 @@
 class LicensesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_license, only: [:show, :destroy]
+  before_action :set_license, only: [:show]
 
   def index
     @licenses = License.joins(:license_plan)
@@ -9,7 +9,7 @@ class LicensesController < ApplicationController
                        .order(created_at: :desc)
                        .page(params[:page])
                        .per(20)
-    
+
     @stats = {
       total: License.joins(:license_plan).where(license_plans: { user_id: current_user.id }).count,
       unused: License.joins(:license_plan).where(license_plans: { user_id: current_user.id }, status: 'unused').count,
@@ -19,35 +19,6 @@ class LicensesController < ApplicationController
   end
 
   def show
-  end
-
-  def new
-    @license_plan = current_user.license_plans.find(params[:license_plan_id])
-    @license = @license_plan.licenses.build
-  end
-
-  def create
-    @license_plan = current_user.license_plans.find(params[:license][:license_plan_id])
-    count = params[:license][:count].to_i || 1
-    count = [[count, 1].max, 100].min # Limit between 1 and 100
-    
-    created_licenses = []
-    count.times do
-      license = @license_plan.licenses.create!(
-        device_limit: @license_plan.seats,
-        status: 'unused'
-      )
-      created_licenses << license
-    end
-    
-    redirect_to license_plan_path(@license_plan), notice: t('licenses.flash.created', count: created_licenses.count)
-  rescue => e
-    redirect_to license_plan_path(@license_plan), alert: "Failed to generate licenses: #{e.message}"
-  end
-
-  def destroy
-    @license.destroy
-    redirect_to licenses_path, notice: t('licenses.flash.revoked')
   end
 
   private

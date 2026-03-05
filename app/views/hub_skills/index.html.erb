@@ -1,0 +1,47 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold text-[hsl(var(--foreground))]"><%= t('hub_skills.index.title') %></h1>
+    <p class="text-sm text-[hsl(var(--muted-foreground))] mt-1"><%= t('hub_skills.index.subtitle') %></p>
+  </div>
+
+  <div data-controller="skill-search" class="mb-6">
+    <div class="flex gap-4 items-center flex-wrap">
+      <div class="flex-1 min-w-64">
+        <input type="text"
+               data-skill-search-target="input"
+               data-action="input->skill-search#search"
+               value="<%= params[:q] %>"
+               placeholder="<%= t('hub_skills.index.search_placeholder') %>"
+               class="form-input w-full" />
+      </div>
+
+      <div class="flex gap-3 flex-wrap">
+        <select data-skill-search-target="sort"
+                data-action="change->skill-search#search"
+                class="form-select">
+          <option value="newest" <%= 'selected' if params[:sort].blank? || params[:sort] == 'newest' %>><%= t('hub_skills.index.sort.newest') %></option>
+          <option value="updated" <%= 'selected' if params[:sort] == 'updated' %>><%= t('hub_skills.index.sort.updated') %></option>
+          <option value="downloads" <%= 'selected' if params[:sort] == 'downloads' %>><%= t('hub_skills.index.sort.downloads') %></option>
+          <option value="trending" <%= 'selected' if params[:sort] == 'trending' %>><%= t('hub_skills.index.sort.trending') %></option>
+        </select>
+
+        <label class="flex items-center gap-2 text-sm text-[hsl(var(--foreground))]">
+          <input type="checkbox"
+                 data-skill-search-target="highlighted"
+                 data-action="change->skill-search#search"
+                 <%= 'checked' if params[:highlighted] == '1' %>
+                 class="rounded" />
+          <%= t('hub_skills.index.filter.highlighted_only') %>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div id="skills-list" data-turbo-target="skills-list">
+    <%= render 'skills_table', skills: @skills %>
+  </div>
+
+  <div class="mt-6">
+    <%= paginate @skills %>
+  </div>
+</div>
