@@ -69,6 +69,7 @@ Size:
 
         <!-- Mobile hamburger - DO NOT REMOVE -->
         <button type="button"
+                aria-label="打开菜单"
                 data-action="click->dropdown#toggle"
                 class="md:hidden p-2 text-secondary hover:bg-surface rounded-lg transition-colors">
           <%= lucide_icon "menu", class: "w-6 h-6" %>
@@ -87,6 +88,7 @@ Size:
       <div class="p-4">
         <!-- Close button -->
         <button type="button"
+                aria-label="关闭菜单"
                 data-action="click->dropdown#close"
                 class="mb-4 p-2 hover:bg-surface rounded-lg transition-colors">
           <%= lucide_icon "x", class: "w-6 h-6" %>
